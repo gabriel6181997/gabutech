@@ -50,6 +50,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
       tableOfContents: tableOfContents,
       parsedHtml: classNamesAddedHtml.html(),
     },
+    revalidate: 60,
   };
 };
 

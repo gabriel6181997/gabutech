@@ -38,6 +38,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
     props: {
       blogs: data,
     },
+    revalidate: 60,
   };
 };
 
