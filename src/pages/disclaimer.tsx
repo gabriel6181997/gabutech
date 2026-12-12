@@ -21,6 +21,7 @@ export const getStaticProps: GetStaticProps = async () => {
     props: {
       parsedHtml: classNamesAddedHtml.html(),
     },
+    revalidate: 60,
   };
 };
 
