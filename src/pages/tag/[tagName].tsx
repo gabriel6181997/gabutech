@@ -34,6 +34,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
 
   return {
     props: { data: data, tag: context.params?.tagName },
+    revalidate: 60,
   };
 };
 

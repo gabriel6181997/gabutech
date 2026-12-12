@@ -12,6 +12,7 @@ export const getStaticProps: GetStaticProps = async () => {
     props: {
       about: data,
     },
+    revalidate: 60,
   };
 };
 
