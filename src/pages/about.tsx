@@ -28,9 +28,13 @@ const About: NextPage<Props> = (props) => {
           About
         </Title>
 
-        <div className="text-center">
-          <Image src={props.about.thumbnail.url} alt="blog-picture" width={400} height={400} />
-        </div>
+        <Image
+          src={props.about.thumbnail.url}
+          alt="About"
+          width={400}
+          height={Math.round((400 * props.about.thumbnail.height) / props.about.thumbnail.width)}
+          className="mx-auto h-auto"
+        />
 
         <article
           className="my-6"

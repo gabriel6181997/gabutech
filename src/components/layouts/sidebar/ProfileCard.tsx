@@ -26,11 +26,13 @@ export const ProfileCard = memo(() => {
     <div>
       <h2 className="font-bold">プロフィール</h2>
       <div className="mt-2 rounded-md border-2 border-blue-200 p-5 text-center">
-        {info?.profileimage.url ? (
-          <Image className="rounded-full" src={info?.profileimage.url} alt="profile" width={150} height={150} />
-        ) : (
-          <Image className="rounded-full" src="/public/img/selflogo.png" alt="profile" width={150} height={150} />
-        )}
+        <Image
+          className="mx-auto size-[150px] rounded-full object-cover"
+          src={info?.profileimage.url ?? "/img/selflogo.png"}
+          alt="profile"
+          width={150}
+          height={150}
+        />
         <p className="mt-3 font-bold">ガブリエル</p>
         <p className="mt-1 text-sm">NAIST M1生・越境駆け出しエンジニア</p>
 
