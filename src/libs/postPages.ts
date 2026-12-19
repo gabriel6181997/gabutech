@@ -1,4 +1,5 @@
 import * as cheerio from "cheerio";
+import { isMicroCMSRequestError } from "microcms-js-sdk";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
 import { addClassNames } from "src/libs/addClassNames";
 import type { PostEndpoint } from "src/libs/microcms";
@@ -45,11 +46,19 @@ export const getPostDetailProps = async (
   endpoint: PostEndpoint,
   id: string,
 ): Promise<GetStaticPropsResult<PostDetailProps>> => {
-  const post = await getPost(endpoint, id);
-  return {
-    props: { post, ...parsePostContent(post.content) },
-    revalidate: REVALIDATE_SECONDS,
-  };
+  try {
+    const post = await getPost(endpoint, id);
+    return {
+      props: { post, ...parsePostContent(post.content) },
+      revalidate: REVALIDATE_SECONDS,
+    };
+  } catch (e) {
+    // 存在しない記事は 404 にする（それ以外のエラーはそのまま投げる）
+    if (isMicroCMSRequestError(e) && e.status === 404) {
+      return { notFound: true, revalidate: REVALIDATE_SECONDS };
+    }
+    throw e;
+  }
 };
 
 // ---------- 記事の一覧ページ（/blog, /blog/page/[id] など） ----------
