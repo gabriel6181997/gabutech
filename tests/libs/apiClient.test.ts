@@ -18,10 +18,10 @@ afterEach(() => {
 
 describe("apiClient", () => {
   it.each([
-    ["fetchProfileCard", fetchProfileCard, "/api/profile-card"],
-    ["fetchTags", fetchTags, "/api/tags"],
-    ["fetchPostDates", fetchPostDates, "/api/post-dates"],
-  ])("%s は %s を呼び、JSON を返す", async (_, fetcher, path) => {
+    { name: "fetchProfileCard", fetcher: fetchProfileCard, path: "/api/profile-card" },
+    { name: "fetchTags", fetcher: fetchTags, path: "/api/tags" },
+    { name: "fetchPostDates", fetcher: fetchPostDates, path: "/api/post-dates" },
+  ])("$name は $path を呼び、JSON を返す", async ({ fetcher, path }) => {
     mockedFetch.mockResolvedValue(jsonResponse({ ok: true }));
 
     await expect(fetcher()).resolves.toEqual({ ok: true });
