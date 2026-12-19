@@ -2,7 +2,7 @@ import type { NextPage } from "next";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { TagButton } from "src/components/shared/TagButton";
-import { client } from "src/libs/client";
+import { getTags } from "src/libs/microcms";
 import type { Tags } from "src/types/types";
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
 };
 
 export const getStaticProps = async () => {
-  const data = await client.get({ endpoint: "tags" });
+  const data = await getTags();
 
   return {
     props: {

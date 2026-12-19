@@ -1,27 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { GitHubSvg } from "src/components/icons/svg/GitHubSvg";
 import { LinkedInSvg } from "src/components/icons/svg/LinkedInSvg";
 import { MoreButton } from "src/components/shared/MoreButton";
-import { client } from "src/libs/client";
+import { getProfileCard } from "src/libs/microcms";
 import type { ProfileCardType } from "src/types/types";
 
 export const ProfileCard = memo(() => {
   const [info, setInfo] = useState<ProfileCardType>();
 
-  const getInfo = useCallback(async () => {
-    try {
-      const res: ProfileCardType = await client.get({ endpoint: "profilecard" });
-      setInfo(res);
-    } catch {
-      throw new Error(`ブログ運営者の情報のデータを取得できませんでした！`);
-    }
-  }, []);
-
   useEffect(() => {
-    getInfo();
-  }, [getInfo]);
+    let isCancelled = false;
+    getProfileCard()
+      .then((data) => {
+        if (!isCancelled) setInfo(data);
+      })
+      .catch((e) => {
+        console.error("ブログ運営者の情報のデータを取得できませんでした！", e);
+      });
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   return (
     <div>

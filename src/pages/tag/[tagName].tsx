@@ -2,11 +2,11 @@ import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
 import { Card } from "src/components/blogandwork/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import { client } from "src/libs/client";
-import type { Blog, Blogs, Tags, Work, Works } from "src/types/types";
+import { getPostsByTag, getTags } from "src/libs/microcms";
+import type { Blog, Work } from "src/types/types";
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const tags: Tags = await client.get({ endpoint: "tags" });
+  const tags = await getTags();
 
   const paths = tags.contents.map((tag) => {
     return `/tag/${tag.tagName}`;
@@ -16,21 +16,17 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async (context) => {
-  const tags: Tags = await client.get({ endpoint: "tags" });
+  const tags = await getTags();
 
   const tag = tags.contents.find((tag) => {
     return context.params?.tagName === tag.tagName;
   });
 
-  const blogData: Blogs = await client.get({
-    endpoint: `blogs?filters=tags[contains]${tag?.id}`,
-  });
+  if (!tag) {
+    return { notFound: true, revalidate: 60 };
+  }
 
-  const workData: Works = await client.get({
-    endpoint: `works?filters=tags[contains]${tag?.id}`,
-  });
-
-  const data = [...blogData.contents, ...workData.contents];
+  const data = await getPostsByTag(tag.id);
 
   return {
     props: { data: data, tag: context.params?.tagName },
@@ -39,7 +35,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
 };
 
 type Props = {
-  data: Blog[] | Work[];
+  data: (Blog | Work)[];
   tag: string;
 };
 

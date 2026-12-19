@@ -3,15 +3,14 @@ import type { GetStaticProps, NextPage } from "next";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { addClassNames } from "src/libs/addClassNames";
-import { client } from "src/libs/client";
-import type { DisclaimerType } from "src/types/types";
+import { getDisclaimer } from "src/libs/microcms";
 
 type Props = {
   parsedHtml: HTMLElement;
 };
 
 export const getStaticProps: GetStaticProps = async () => {
-  const data: DisclaimerType = await client.get({ endpoint: "disclaimer" });
+  const data = await getDisclaimer();
 
   const disclaimerContent = data.content;
   const $ = cheerio.load(disclaimerContent);

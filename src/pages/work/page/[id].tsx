@@ -3,17 +3,15 @@ import { Card } from "src/components/blogandwork/Card";
 import { Pagination } from "src/components/blogandwork/Pagination";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import { client } from "src/libs/client";
+import { getPostList, getPostsPage, POSTS_PER_PAGE } from "src/libs/microcms";
 import type { Works } from "src/types/types";
-
-const PER_PAGE = 9;
 
 type Props = {
   works: Works;
 };
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const data: Works = await client.get({ endpoint: "works" });
+  const data = await getPostList("works", { limit: 0 });
 
   const range = (start: number, end: number) => {
     return [...Array(end - start + 1)].map((_, i) => {
@@ -21,7 +19,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     });
   };
 
-  const paths = range(1, Math.ceil(data.totalCount / PER_PAGE)).map((repo) => {
+  const paths = range(1, Math.ceil(data.totalCount / POSTS_PER_PAGE)).map((repo) => {
     return `/work/page/${repo}`;
   });
 
@@ -32,7 +30,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
   const id = context.params?.id;
   const numberId = Number(id);
 
-  const data: Works = await client.get({ endpoint: `works?offset=${(numberId - 1) * 9}&limit=9` });
+  const data = await getPostsPage("works", numberId);
 
   return {
     props: {

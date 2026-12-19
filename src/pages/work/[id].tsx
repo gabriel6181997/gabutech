@@ -8,9 +8,9 @@ import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { Tag } from "src/components/shared/Tag";
 import { addClassNames } from "src/libs/addClassNames";
-import { client } from "src/libs/client";
 import { fixDateFormat } from "src/libs/fixDateFormat";
-import type { TableOfContentsType, Work, Works } from "src/types/types";
+import { getPost, getPostList } from "src/libs/microcms";
+import type { TableOfContentsType, Work } from "src/types/types";
 
 type Props = {
   work: Work;
@@ -19,7 +19,7 @@ type Props = {
 };
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const data: Works = await client.get({ endpoint: "works" });
+  const data = await getPostList("works", { fields: "id" });
   const paths = data.contents.map((content) => {
     return `/work/${content.id}`;
   });
@@ -28,7 +28,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps = async (context) => {
   const id = context.params?.id as string;
-  const work: Work = await client.get({ endpoint: "works", contentId: id });
+  const work = await getPost("works", id);
   const blogDetail = work.content;
 
   const $ = cheerio.load(blogDetail);

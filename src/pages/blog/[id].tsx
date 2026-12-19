@@ -8,9 +8,9 @@ import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { Tag } from "src/components/shared/Tag";
 import { addClassNames } from "src/libs/addClassNames";
-import { client } from "src/libs/client";
 import { fixDateFormat } from "src/libs/fixDateFormat";
-import type { Blog, Blogs, TableOfContentsType } from "src/types/types";
+import { getPost, getPostList } from "src/libs/microcms";
+import type { Blog, TableOfContentsType } from "src/types/types";
 
 type Props = {
   blog: Blog;
@@ -19,7 +19,7 @@ type Props = {
 };
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const data: Blogs = await client.get({ endpoint: "blogs" });
+  const data = await getPostList("blogs", { fields: "id" });
   const paths = data.contents.map((content) => {
     return `/blog/${content.id}`;
   });
@@ -28,7 +28,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 export const getStaticProps: GetStaticProps = async (context) => {
   const id = context.params?.id as string;
-  const blog: Blog = await client.get({ endpoint: "blogs", contentId: id });
+  const blog = await getPost("blogs", id);
   const blogDetail = blog.content;
 
   const $ = cheerio.load(blogDetail);

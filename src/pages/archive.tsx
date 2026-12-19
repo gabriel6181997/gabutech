@@ -4,30 +4,12 @@ import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandwork/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import { client } from "src/libs/client";
-import type { Blog, Blogs, Work, Works } from "src/types/types";
+import { getPostsByMonth } from "src/libs/microcms";
+import type { Blog, Work } from "src/types/types";
 
 type FetchedPosts = {
   publishedDate: string;
   posts: (Blog | Work)[];
-};
-
-const fetchPostsByDate = async (publishedDate: string): Promise<(Blog | Work)[]> => {
-  try {
-    const blogData: Blogs = await client.get({
-      endpoint: "blogs",
-      queries: { limit: 1000, filters: `publishedAt[contains]${publishedDate}` },
-    });
-
-    const workData: Works = await client.get({
-      endpoint: "works",
-      queries: { limit: 1000, filters: `publishedAt[contains]${publishedDate}` },
-    });
-
-    return [...blogData.contents, ...workData.contents];
-  } catch {
-    throw new Error(`記事の情報を取得できませんでした！`);
-  }
 };
 
 const Archive = () => {
@@ -38,9 +20,13 @@ const Archive = () => {
   useEffect(() => {
     if (!router.isReady || !publishedDate) return;
     let isCancelled = false;
-    fetchPostsByDate(publishedDate).then((posts) => {
-      if (!isCancelled) setFetched({ publishedDate, posts });
-    });
+    getPostsByMonth(publishedDate)
+      .then((posts) => {
+        if (!isCancelled) setFetched({ publishedDate, posts });
+      })
+      .catch((e) => {
+        console.error("記事の情報を取得できませんでした！", e);
+      });
     return () => {
       isCancelled = true;
     };

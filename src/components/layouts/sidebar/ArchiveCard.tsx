@@ -1,40 +1,20 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { client } from "src/libs/client";
-import type { DateInfo, DateInfoContent } from "src/types/types";
-
-const fetchPostDates = async (): Promise<DateInfoContent[]> => {
-  try {
-    const blogDateInfo: DateInfo = await client.get({
-      endpoint: "blogs",
-      queries: {
-        limit: 1000,
-        fields: "id,publishedAt",
-      },
-    });
-
-    const workDateInfo: DateInfo = await client.get({
-      endpoint: "works",
-      queries: {
-        limit: 1000,
-        fields: "id,publishedAt",
-      },
-    });
-
-    return [...blogDateInfo.contents, ...workDateInfo.contents];
-  } catch {
-    throw new Error(`記事の情報を取得できませんでした！`);
-  }
-};
+import { getPostDates } from "src/libs/microcms";
+import type { DateInfoContent } from "src/types/types";
 
 export const ArchiveCard = () => {
   const [postInfo, setPostInfo] = useState<DateInfoContent[]>([]);
 
   useEffect(() => {
     let isCancelled = false;
-    fetchPostDates().then((data) => {
-      if (!isCancelled) setPostInfo(data);
-    });
+    getPostDates()
+      .then((data) => {
+        if (!isCancelled) setPostInfo(data);
+      })
+      .catch((e) => {
+        console.error("記事の情報を取得できませんでした！", e);
+      });
     return () => {
       isCancelled = true;
     };

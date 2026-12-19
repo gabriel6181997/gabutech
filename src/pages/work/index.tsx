@@ -3,11 +3,11 @@ import { Card } from "src/components/blogandwork/Card";
 import { Pagination } from "src/components/blogandwork/Pagination";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import { client } from "src/libs/client";
+import { getPostsPage } from "src/libs/microcms";
 import type { Works } from "src/types/types";
 
 export const getStaticProps: GetStaticProps = async () => {
-  const data: Works = await client.get({ endpoint: `works?offset=0&limit=9` });
+  const data = await getPostsPage("works", 1);
 
   return {
     props: {

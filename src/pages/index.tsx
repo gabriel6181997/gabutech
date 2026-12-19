@@ -9,15 +9,15 @@ import { Footer } from "src/components/layouts/Footer";
 import { Header } from "src/components/layouts/Header";
 import { Title } from "src/components/layouts/Title";
 import { MoreButton } from "src/components/shared/MoreButton";
-import { client } from "src/libs/client";
+import { getLatestPosts, getTop } from "src/libs/microcms";
 import type { Blogs, Top, Works } from "src/types/types";
 
 export const getStaticProps: GetStaticProps = async () => {
-  const data: Top = await client.get({ endpoint: "top" });
-
-  const blogData: Blogs = await client.get({ endpoint: `blogs?limit=3&orders=-publishedAt` });
-
-  const workData: Works = await client.get({ endpoint: `works?limit=3&orders=-publishedAt` });
+  const [data, blogData, workData] = await Promise.all([
+    getTop(),
+    getLatestPosts("blogs", 3),
+    getLatestPosts("works", 3),
+  ]);
 
   return {
     props: {
