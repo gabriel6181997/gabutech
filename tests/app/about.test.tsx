@@ -69,6 +69,21 @@ describe("About ページ", () => {
     expect(screen.getByText("香港で生まれる。")).toBeInTheDocument();
   });
 
+  it.each([
+    ["空文字のとき", ""],
+    ["ないとき", undefined],
+  ])("月が%sは、年だけを表示し「.」を付けない", async (_, month) => {
+    vi.mocked(getAbout).mockResolvedValue({
+      ...ABOUT,
+      history: [{ fieldId: "history", year: "2020", month, title: "Web制作をスタート", description: "" }],
+    });
+
+    await renderAboutPage();
+
+    expect(screen.getByText("2020")).toBeInTheDocument();
+    expect(screen.queryByText("2020.")).not.toBeInTheDocument();
+  });
+
   it("「現在」の経歴には、年のあとに「.」を付けない", async () => {
     vi.mocked(getAbout).mockResolvedValue(ABOUT);
 

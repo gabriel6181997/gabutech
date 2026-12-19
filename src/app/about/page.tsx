@@ -39,9 +39,8 @@ const AboutPage = async () => {
           return (
             <li className="flex items-center" key={history.title}>
               <p className="mr-4 box-border block rounded-xl bg-blue-200 p-2 text-center text-sm font-bold md:mr-8">
-                {history.year}
-                {history.year === "現在" ? null : "."}
-                {history.month}
+                {/* 月があるときだけ「年.月」にする（「現在」の経歴は月が空なので年だけになる） */}
+                {history.month ? `${history.year}.${history.month}` : history.year}
               </p>
               <div className="rounded-[10px] bg-blue-200 p-2">
                 <p className="font-bold">{history.title}</p>
