@@ -1,28 +1,13 @@
 import { render, screen, within } from "@testing-library/react";
-import type { ReactNode } from "react";
 import { PostList } from "src/components/blogandwork/PostList";
 import type { Blog, Blogs } from "src/types/types";
 import { describe, expect, it, vi } from "vitest";
 
-// ヘッダーやサイドバー（データを取得する）は、このテストでは描画しない
 vi.mock("src/components/layouts/Layout", () => {
-  return {
-    // 差し替える元のコンポーネント名に合わせるので、PascalCase のままにする
-    // eslint-disable-next-line @typescript-eslint/naming-convention
-    Layout: (props: { children: ReactNode }) => {
-      return <main>{props.children}</main>;
-    },
-  };
+  return import("../../helpers/mocks/Layout");
 });
-
-// next/image は画像の最適化の設定が必要なので、ただの img にする
 vi.mock("next/image", () => {
-  return {
-    default: (props: { src: string; alt: string }) => {
-      // eslint-disable-next-line @next/next/no-img-element
-      return <img src={props.src} alt={props.alt} />;
-    },
-  };
+  return import("../../helpers/mocks/nextImage");
 });
 
 const createPost = (id: string): Blog => {
