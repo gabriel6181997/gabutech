@@ -1,0 +1,154 @@
+import { getPost, getPostList, getPostsPage } from "src/libs/microcms";
+import { getPostDetailPaths, getPostDetailProps, getPostListPaths, getPostListProps } from "src/libs/postPages";
+import type { Blog, Blogs } from "src/types/types";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("src/libs/microcms", () => {
+  return { getPost: vi.fn(), getPostList: vi.fn(), getPostsPage: vi.fn() };
+});
+
+const mockedGetPost = vi.mocked(getPost);
+const mockedGetPostList = vi.mocked(getPostList);
+const mockedGetPostsPage = vi.mocked(getPostsPage);
+
+const createPost = (content: string) => {
+  return { id: "post-1", title: "記事", content } as Blog;
+};
+
+const createPostList = (overrides: Partial<Blogs>) => {
+  return { contents: [], limit: 10, offset: 0, totalCount: 0, ...overrides } as Blogs;
+};
+
+/** microcms-js-sdk が投げるリクエストエラーと同じ形のエラー */
+const createMicroCMSError = (status: number) => {
+  return Object.assign(new Error(`fetch API response status: ${status}`), {
+    status,
+    url: "https://example.microcms.io/api/v1/blogs/unknown",
+    originalError: undefined,
+  });
+};
+
+afterEach(() => {
+  vi.resetAllMocks();
+});
+
+describe("getPostDetailProps", () => {
+  it("記事と、h2 から作った目次を返す", async () => {
+    mockedGetPost.mockResolvedValue(createPost('<h2 id="intro">はじめに</h2><p>本文</p><h2 id="summary">まとめ</h2>'));
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(mockedGetPost).toHaveBeenCalledWith("blogs", "post-1");
+    expect(result).toMatchObject({
+      props: {
+        post: { id: "post-1" },
+        tableOfContents: [
+          { text: "はじめに", id: "intro", level: "h2" },
+          { text: "まとめ", id: "summary", level: "h2" },
+        ],
+      },
+      revalidate: 60,
+    });
+  });
+
+  it("本文に表示用のクラスを付ける", async () => {
+    mockedGetPost.mockResolvedValue(createPost('<h2 id="intro">はじめに</h2>'));
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.parsedHtml", expect.stringContaining("border-l-4"));
+  });
+
+  it("h3 以下の見出しは目次に入れない", async () => {
+    mockedGetPost.mockResolvedValue(createPost('<h2 id="a">A</h2><h3 id="b">B</h3>'));
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.tableOfContents", [{ text: "A", id: "a", level: "h2" }]);
+  });
+
+  it("id のない見出しは、id を空文字にする", async () => {
+    mockedGetPost.mockResolvedValue(createPost("<h2>はじめに</h2>"));
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.tableOfContents", [{ text: "はじめに", id: "", level: "h2" }]);
+  });
+
+  it("見出しの中にタグがあっても、見出しの文字を目次に入れる", async () => {
+    mockedGetPost.mockResolvedValue(createPost('<h2 id="intro"><strong>はじめに</strong></h2>'));
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.tableOfContents", [{ text: "はじめに", id: "intro", level: "h2" }]);
+  });
+
+  it("中身が空の見出しがあっても、ページを生成できる", async () => {
+    mockedGetPost.mockResolvedValue(createPost('<h2 id="empty"></h2>'));
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.tableOfContents", [{ text: "", id: "empty", level: "h2" }]);
+  });
+
+  it("存在しない記事（microCMS の 404）は notFound にする", async () => {
+    mockedGetPost.mockRejectedValue(createMicroCMSError(404));
+
+    const result = await getPostDetailProps("blogs", "unknown");
+
+    expect(result).toEqual({ notFound: true, revalidate: 60 });
+  });
+
+  it("404 以外のエラーは、そのまま投げる", async () => {
+    const error = createMicroCMSError(500);
+    mockedGetPost.mockRejectedValue(error);
+
+    await expect(getPostDetailProps("blogs", "post-1")).rejects.toBe(error);
+  });
+
+  it("microCMS 以外のエラーも、そのまま投げる", async () => {
+    const error = new Error("network down");
+    mockedGetPost.mockRejectedValue(error);
+
+    await expect(getPostDetailProps("blogs", "post-1")).rejects.toBe(error);
+  });
+});
+
+describe("getPostDetailPaths", () => {
+  it("記事の id から、詳細ページのパスを作る", async () => {
+    mockedGetPostList.mockResolvedValue(createPostList({ contents: [{ id: "a" }, { id: "b" }] as Blog[] }));
+
+    const result = await getPostDetailPaths("works");
+
+    expect(mockedGetPostList).toHaveBeenCalledWith("works", { fields: "id" });
+    expect(result).toEqual({ paths: ["/work/a", "/work/b"], fallback: "blocking" });
+  });
+});
+
+describe("getPostListPaths", () => {
+  it.each([
+    [0, []],
+    [9, ["/blog/page/1"]],
+    [10, ["/blog/page/1", "/blog/page/2"]],
+    [20, ["/blog/page/1", "/blog/page/2", "/blog/page/3"]],
+  ])("記事が %i 件のときは、1ページ9件でパスを作る", async (totalCount, paths) => {
+    mockedGetPostList.mockResolvedValue(createPostList({ totalCount }));
+
+    const result = await getPostListPaths("blogs");
+
+    expect(mockedGetPostList).toHaveBeenCalledWith("blogs", { limit: 0 });
+    expect(result).toEqual({ paths, fallback: "blocking" });
+  });
+});
+
+describe("getPostListProps", () => {
+  it("指定したページの記事を返す", async () => {
+    const posts = createPostList({ totalCount: 20, offset: 9 });
+    mockedGetPostsPage.mockResolvedValue(posts);
+
+    const result = await getPostListProps("blogs", 2);
+
+    expect(mockedGetPostsPage).toHaveBeenCalledWith("blogs", 2);
+    expect(result).toEqual({ props: { posts }, revalidate: 60 });
+  });
+});

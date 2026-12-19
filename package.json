@@ -11,10 +11,10 @@
     "start": "next start",
     "test": "vitest",
     "test:run": "vitest run",
-    "lint": "eslint src",
+    "lint": "eslint src tests",
     "prettier": "prettier --check .",
     "fix": "run-s -l -c fix:lint fix:prettier",
-    "fix:lint": "eslint src --fix",
+    "fix:lint": "eslint src tests --fix",
     "fix:prettier": "prettier --write .",
     "prepare": "husky"
   },
