@@ -2,7 +2,15 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+First, set the microCMS credentials. Copy `.env.example` to `.env.local` and fill in the values:
+
+```bash
+cp .env.example .env.local
+```
+
+These variables are used only on the server (`getStaticProps` and API routes), so the API key is never sent to the browser. On Vercel, set the same variables in Project Settings → Environment Variables.
+
+Then, run the development server:
 
 ```bash
 npm run dev

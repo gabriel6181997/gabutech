@@ -5,7 +5,7 @@ import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandwork/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import { searchPosts } from "src/libs/microcms";
+import { fetchSearchResults } from "src/libs/apiClient";
 import type { Blog, Work } from "src/types/types";
 
 type FetchedResults = {
@@ -21,7 +21,7 @@ const ResultsPage: NextPage = () => {
   useEffect(() => {
     if (!router.isReady || !searchKeyword) return;
     let isCancelled = false;
-    searchPosts(searchKeyword)
+    fetchSearchResults(searchKeyword)
       .then((results) => {
         if (!isCancelled) setFetched({ keyword: searchKeyword, results });
       })
