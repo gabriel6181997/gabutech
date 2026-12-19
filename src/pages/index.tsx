@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card } from "src/components/blogandwork/Card";
 import { GitHubSvg } from "src/components/icons/svg/GitHubSvg";
-import { TwitterSvg } from "src/components/icons/svg/TwitterSvg";
+import { LinkedInSvg } from "src/components/icons/svg/LinkedInSvg";
 import { ButtonNavigation } from "src/components/layouts/ButtonNavigation";
 import { Footer } from "src/components/layouts/Footer";
 import { Header } from "src/components/layouts/Header";
@@ -82,16 +82,16 @@ const Home: NextPage<Props> = (props) => {
                 </Link>
               )}
 
-              {props.top.twitterlink ? (
-                <Link href={props.top.twitterlink}>
+              {props.top.linkedInlink ? (
+                <Link href={props.top.linkedInlink}>
                   <a>
-                    <TwitterSvg className="block w-6 h-6 text-gray-400 fill-current" />
+                    <LinkedInSvg className="block w-6 h-6 text-gray-400 fill-current" />
                   </a>
                 </Link>
               ) : (
-                <Link href="https://twitter.com/gabu_webdev">
+                <Link href="https://www.linkedin.com/in/gabriel6181997/">
                   <a>
-                    <TwitterSvg className="block w-6 h-6 text-gray-400 fill-current" />
+                    <LinkedInSvg className="block w-6 h-6 text-gray-400 fill-current" />
                   </a>
                 </Link>
               )}
