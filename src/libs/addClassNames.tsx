@@ -29,7 +29,7 @@ export const addClassNames = ($: CheerioAPI) => {
   });
 
   $("pre").each((_, element) => {
-    $(element).addClass("hljs block bg-blue-100 rounded-sm overflow-x-auto");
+    $(element).addClass("hljs block bg-blue-100 rounded-xs overflow-x-auto");
   });
 
   $("pre code").each((_, element) => {
