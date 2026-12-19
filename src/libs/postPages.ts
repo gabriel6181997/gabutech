@@ -77,11 +77,32 @@ export const getPostListPaths = async (endpoint: PostEndpoint): Promise<GetStati
   return { paths, fallback: "blocking" };
 };
 
+/** URL のページ番号（"1" や "2"）を数値にする。正しいページ番号でなければ null を返す */
+const parsePageNumber = (pageParam: string | string[] | undefined) => {
+  // "0" "01" "1.5" "abc" などは、同じ内容のページが複数できたり microCMS がエラーを返したりするので受け付けない
+  if (typeof pageParam !== "string" || !/^[1-9]\d*$/.test(pageParam)) {
+    return null;
+  }
+  return Number(pageParam);
+};
+
 export const getPostListProps = async (
   endpoint: PostEndpoint,
-  page: number,
+  pageParam: string | string[] | undefined,
 ): Promise<GetStaticPropsResult<PostListProps>> => {
+  const page = parsePageNumber(pageParam);
+  if (page === null) {
+    return { notFound: true, revalidate: REVALIDATE_SECONDS };
+  }
+
   const posts = await getPostsPage(endpoint, page);
+
+  // 記事がない範囲のページは 404 にする（記事が0件でも1ページ目は空の一覧として表示する）
+  const pageCount = Math.max(1, Math.ceil(posts.totalCount / POSTS_PER_PAGE));
+  if (page > pageCount) {
+    return { notFound: true, revalidate: REVALIDATE_SECONDS };
+  }
+
   return {
     props: { posts },
     revalidate: REVALIDATE_SECONDS,

@@ -4,7 +4,7 @@ import type { PostListProps } from "src/libs/postPages";
 import { getPostListProps } from "src/libs/postPages";
 
 export const getStaticProps: GetStaticProps<PostListProps> = () => {
-  return getPostListProps("blogs", 1);
+  return getPostListProps("blogs", "1");
 };
 
 const Blog: NextPage<PostListProps> = (props) => {
