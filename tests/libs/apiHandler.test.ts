@@ -1,27 +1,7 @@
-import type { NextApiRequest, NextApiResponse } from "next";
 import { BadRequestError, createGetHandler, getQueryString } from "src/libs/apiHandler";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const createReq = (method: string, query: NextApiRequest["query"] = {}) => {
-  return { method, query } as NextApiRequest;
-};
-
-const createRes = () => {
-  const res = {
-    status: vi.fn(),
-    json: vi.fn(),
-    setHeader: vi.fn(),
-  };
-  res.status.mockReturnValue(res);
-  res.json.mockReturnValue(res);
-  return res;
-};
-
-const callHandler = async (handler: ReturnType<typeof createGetHandler>, req: NextApiRequest) => {
-  const res = createRes();
-  await handler(req, res as unknown as NextApiResponse);
-  return res;
-};
+import { callHandler, createReq } from "../helpers/nextApi";
 
 describe("getQueryString", () => {
   it("文字列はそのまま返す", () => {
