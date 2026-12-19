@@ -1,9 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { memo, useEffect, useState } from "react";
-import { GitHubSvg } from "src/components/icons/svg/GitHubSvg";
-import { LinkedInSvg } from "src/components/icons/svg/LinkedInSvg";
 import { MoreButton } from "src/components/shared/MoreButton";
+import { SocialLinks } from "src/components/shared/SocialLinks";
 import { getProfileCard } from "src/libs/microcms";
 import type { ProfileCardType } from "src/types/types";
 
@@ -38,27 +36,12 @@ export const ProfileCard = memo(() => {
 
         <hr className="mx-auto mt-5 h-1 w-24 border-0 border-t-2 border-blue-200" />
 
-        <div className="mt-5 flex justify-center gap-4">
-          {info?.github ? (
-            <Link href={info?.github}>
-              <GitHubSvg className="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200" />
-            </Link>
-          ) : (
-            <Link href="https://github.com/gabriel6181997?tab=repositories">
-              <GitHubSvg className="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200" />
-            </Link>
-          )}
-
-          {info?.LinkedIn ? (
-            <Link href={info?.LinkedIn}>
-              <LinkedInSvg className="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200" />
-            </Link>
-          ) : (
-            <Link href="https://www.linkedin.com/in/gabriel6181997/">
-              <LinkedInSvg className="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200" />
-            </Link>
-          )}
-        </div>
+        <SocialLinks
+          githubUrl={info?.github}
+          linkedInUrl={info?.LinkedIn}
+          className="mt-5 justify-center"
+          iconClassName="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200"
+        />
 
         <div className="mt-4">
           <MoreButton href="/about" />
