@@ -1,11 +1,20 @@
+import { render, screen } from "@testing-library/react";
 import type { GetStaticPathsContext, GetStaticPropsContext } from "next";
 import { getPostsByTag, getTags } from "src/libs/microcms";
-import { getStaticPaths, getStaticProps } from "src/pages/tag/[tagName]";
+import TagNamePage, { getStaticPaths, getStaticProps } from "src/pages/tag/[tagName]";
 import type { Tags } from "src/types/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { createPost } from "../../helpers/posts";
+
 vi.mock("src/libs/microcms", () => {
   return { getTags: vi.fn(), getPostsByTag: vi.fn() };
+});
+vi.mock("src/components/layouts/Layout", () => {
+  return import("../../helpers/mocks/Layout");
+});
+vi.mock("next/image", () => {
+  return import("../../helpers/mocks/nextImage");
 });
 
 const mockedGetTags = vi.mocked(getTags);
@@ -58,5 +67,35 @@ describe("タグページの getStaticProps", () => {
 
     expect(result).toEqual({ notFound: true, revalidate: 60 });
     expect(mockedGetPostsByTag).not.toHaveBeenCalled();
+  });
+});
+
+describe("タグページの画面", () => {
+  it("見出しに、タグ名を表示する", () => {
+    render(<TagNamePage tag="TypeScript" data={[]} />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "TypeScriptのタグ一覧" })).toBeInTheDocument();
+  });
+
+  it("タグの記事を、ブログと作品でそれぞれのページへのリンクとして並べる", () => {
+    render(<TagNamePage tag="TypeScript" data={[createPost("a"), createPost("b", { isWork: true })]} />);
+
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByRole("link", { name: /記事 a/ })).toHaveAttribute("href", "/blog/a");
+    expect(screen.getByRole("link", { name: /記事 b/ })).toHaveAttribute("href", "/work/b");
+  });
+
+  it("記事のカードに、日本時間の公開日を表示する", () => {
+    render(<TagNamePage tag="TypeScript" data={[createPost("a")]} />);
+
+    // 公開日は UTC 2025年12月31日 20:00 = 日本時間 2026年1月1日 5:00
+    expect(screen.getByText("2026年1月1日")).toBeInTheDocument();
+  });
+
+  it("記事が0件なら「見つからない」と表示する", () => {
+    render(<TagNamePage tag="Rust" data={[]} />);
+
+    expect(screen.getByText("該当記事は見つかりませんでした！")).toBeInTheDocument();
+    expect(screen.queryAllByRole("link")).toHaveLength(0);
   });
 });
