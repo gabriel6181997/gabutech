@@ -57,8 +57,6 @@ export default defineConfig([
       "react/destructuring-assignment": ["error", "never"],
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
-      // useEffect 内でのデータ取得を指摘する React Compiler 向けの新ルール。取得処理を見直すまでは警告にとどめる
-      "react-hooks/set-state-in-effect": "warn",
       "import/newline-after-import": "error",
       "import/no-default-export": "error",
       "simple-import-sort/imports": "error",
