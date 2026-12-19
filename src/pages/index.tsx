@@ -48,7 +48,7 @@ const Home: NextPage<Props> = (props) => {
             className="mx-auto md:mx-0"
           />
           <div className="mt-5 md:mt-0 md:mr-5 lg:mr-0">
-            <p className="pb-2 text-3xl font-bold sm:text-4xl lg:text-5xl">ガブリエル</p>
+            <h1 className="pb-2 text-3xl font-bold sm:text-4xl lg:text-5xl">ガブリエル</h1>
             <p className="mb-6 text-sm md:mb-16 md:text-base">{props.top.title}</p>
 
             <article

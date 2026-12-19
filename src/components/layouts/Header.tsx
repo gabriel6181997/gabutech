@@ -6,11 +6,12 @@ export const Header = () => {
   return (
     <header className="fixed top-0 right-0 left-0 z-50 h-10 bg-white md:h-[60px]">
       <div className="container mx-auto flex items-center">
-        <h1 className="md:py-2">
+        {/* ページの見出し（h1）は各ページに1つだけ置くので、ロゴは h1 にしない */}
+        <div className="md:py-2">
           <Link href="/">
             <Image src="/img/logo.png" alt="Gabutech" width={120} height={30} />
           </Link>
-        </h1>
+        </div>
         <div className="ml-auto flex items-center pr-9">
           <nav>
             <ul className="flex gap-10">
