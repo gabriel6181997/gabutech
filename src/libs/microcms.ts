@@ -14,12 +14,10 @@ import type {
   Work,
   Works,
 } from "src/types/types";
+import type { PostEndpoint } from "src/utils/postutil";
+import { POSTS_PER_PAGE } from "src/utils/postutil";
 
-/** 一覧ページの1ページあたりの記事数 */
-export const POSTS_PER_PAGE = 9;
-
-/** 記事のエンドポイント（ブログと作品） */
-export type PostEndpoint = "blogs" | "works";
+export type { PostEndpoint } from "src/utils/postutil";
 
 type PostListByEndpoint = { blogs: Blogs; works: Works };
 type PostByEndpoint = { blogs: Blog; works: Work };

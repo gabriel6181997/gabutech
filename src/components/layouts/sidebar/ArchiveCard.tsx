@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getPostDates } from "src/libs/microcms";
+import { fetchPostDates } from "src/libs/apiClient";
 import type { DateInfoContent } from "src/types/types";
 
 export const ArchiveCard = () => {
@@ -8,7 +8,7 @@ export const ArchiveCard = () => {
 
   useEffect(() => {
     let isCancelled = false;
-    getPostDates()
+    fetchPostDates()
       .then((data) => {
         if (!isCancelled) setPostInfo(data);
       })

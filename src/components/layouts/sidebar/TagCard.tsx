@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { TagButton } from "src/components/shared/TagButton";
-import { getTags } from "src/libs/microcms";
+import { fetchTags } from "src/libs/apiClient";
 import type { Tags } from "src/types/types";
 
 export const TagCard = () => {
@@ -8,7 +8,7 @@ export const TagCard = () => {
 
   useEffect(() => {
     let isCancelled = false;
-    getTags()
+    fetchTags()
       .then((data) => {
         if (!isCancelled) setTags(data);
       })

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { FC } from "react";
-import { POSTS_PER_PAGE } from "src/libs/microcms";
+import { POSTS_PER_PAGE } from "src/utils/postutil";
 
 type Props = {
   totalCount: number;

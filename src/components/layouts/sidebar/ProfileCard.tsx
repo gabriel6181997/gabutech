@@ -2,7 +2,7 @@ import Image from "next/image";
 import { memo, useEffect, useState } from "react";
 import { MoreButton } from "src/components/shared/MoreButton";
 import { SocialLinks } from "src/components/shared/SocialLinks";
-import { getProfileCard } from "src/libs/microcms";
+import { fetchProfileCard } from "src/libs/apiClient";
 import type { ProfileCardType } from "src/types/types";
 
 export const ProfileCard = memo(() => {
@@ -10,7 +10,7 @@ export const ProfileCard = memo(() => {
 
   useEffect(() => {
     let isCancelled = false;
-    getProfileCard()
+    fetchProfileCard()
       .then((data) => {
         if (!isCancelled) setInfo(data);
       })

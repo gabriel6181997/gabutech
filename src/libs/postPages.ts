@@ -2,10 +2,10 @@ import * as cheerio from "cheerio";
 import { isMicroCMSRequestError } from "microcms-js-sdk";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
 import { addClassNames } from "src/libs/addClassNames";
-import type { PostEndpoint } from "src/libs/microcms";
-import { getPost, getPostList, getPostsPage, POSTS_PER_PAGE } from "src/libs/microcms";
+import { getPost, getPostList, getPostsPage } from "src/libs/microcms";
 import type { Blog, Blogs, TableOfContentsType, Work, Works } from "src/types/types";
-import { POST_BASE_PATH } from "src/utils/postPathutil";
+import type { PostEndpoint } from "src/utils/postutil";
+import { POST_BASE_PATH, POSTS_PER_PAGE } from "src/utils/postutil";
 
 const REVALIDATE_SECONDS = 60;
 

@@ -4,7 +4,7 @@ import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandwork/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import { getPostsByMonth } from "src/libs/microcms";
+import { fetchPostsByMonth } from "src/libs/apiClient";
 import type { Blog, Work } from "src/types/types";
 
 type FetchedPosts = {
@@ -20,7 +20,7 @@ const Archive = () => {
   useEffect(() => {
     if (!router.isReady || !publishedDate) return;
     let isCancelled = false;
-    getPostsByMonth(publishedDate)
+    fetchPostsByMonth(publishedDate)
       .then((posts) => {
         if (!isCancelled) setFetched({ publishedDate, posts });
       })

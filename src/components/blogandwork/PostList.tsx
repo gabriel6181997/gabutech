@@ -3,10 +3,10 @@ import { Card } from "src/components/blogandwork/Card";
 import { Pagination } from "src/components/blogandwork/Pagination";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import type { PostEndpoint } from "src/libs/microcms";
-import { POSTS_PER_PAGE } from "src/libs/microcms";
 import type { PostListProps } from "src/libs/postPages";
-import { POST_BASE_PATH } from "src/utils/postPathutil";
+import type { PostEndpoint } from "src/utils/postutil";
+import { POSTS_PER_PAGE } from "src/utils/postutil";
+import { POST_BASE_PATH } from "src/utils/postutil";
 
 type Props = PostListProps & {
   endpoint: PostEndpoint;
