@@ -40,7 +40,13 @@ const Home: NextPage<Props> = (props) => {
       <Header />
       <main className="mx-auto mt-10 md:mt-[60px]">
         <div className="container mx-auto block items-center md:flex md:flex-row-reverse md:justify-center lg:justify-around">
-          <Image src={props.top.firstviewimage.url} alt="firstview" width={550} height={550} />
+          <Image
+            src={props.top.firstviewimage.url}
+            alt="firstview"
+            width={550}
+            height={550}
+            className="mx-auto md:mx-0"
+          />
           <div className="mt-5 md:mt-0 md:mr-5 lg:mr-0">
             <p className="pb-2 text-3xl font-bold sm:text-4xl lg:text-5xl">ガブリエル</p>
             <p className="mb-6 text-sm md:mb-16 md:text-base">{props.top.title}</p>
@@ -82,7 +88,13 @@ const Home: NextPage<Props> = (props) => {
           </div>
 
           <div className="mt-8 text-center md:mt-0 md:text-left">
-            <Image src={props.top.selfportrait.url} alt="self" width={200} height={300} />
+            <Image
+              src={props.top.selfportrait.url}
+              alt="self"
+              width={200}
+              height={Math.round((200 * props.top.selfportrait.height) / props.top.selfportrait.width)}
+              className="mx-auto md:mx-0"
+            />
           </div>
         </section>
 

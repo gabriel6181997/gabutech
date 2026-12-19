@@ -15,9 +15,15 @@ export const PostDetail: FC<PostDetailProps> = (props) => {
       <Title bigTitle variant="box" className="mb-6 text-3xl md:text-4xl">
         {props.post.title}
       </Title>
-      <div className="text-center">
-        <Image src={props.post.image.url} alt={props.post.title} width={350} height={350} />
-      </div>
+      <Image
+        src={props.post.image.url}
+        alt={props.post.title}
+        width={props.post.image.width}
+        height={props.post.image.height}
+        sizes="(min-width: 768px) 768px, 100vw"
+        priority
+        className="mx-auto h-auto w-full max-w-3xl"
+      />
       <ul className="mt-6 flex flex-wrap gap-3">
         {props.post.tags?.map((tag, index) => {
           return (
