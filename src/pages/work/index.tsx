@@ -1,55 +1,14 @@
 import type { GetStaticProps, NextPage } from "next";
-import { Card } from "src/components/blogandwork/Card";
-import { Pagination } from "src/components/blogandwork/Pagination";
-import { Layout } from "src/components/layouts/Layout";
-import { Title } from "src/components/layouts/Title";
-import { getPostsPage } from "src/libs/microcms";
-import type { Works } from "src/types/types";
+import { PostList } from "src/components/blogandwork/PostList";
+import type { PostListProps } from "src/libs/postPages";
+import { getPostListProps } from "src/libs/postPages";
 
-export const getStaticProps: GetStaticProps = async () => {
-  const data = await getPostsPage("works", 1);
-
-  return {
-    props: {
-      works: data,
-    },
-    revalidate: 60,
-  };
+export const getStaticProps: GetStaticProps<PostListProps> = () => {
+  return getPostListProps("works", 1);
 };
 
-type Props = {
-  works: Works;
-};
-
-const Work: NextPage<Props> = (props) => {
-  return (
-    <Layout>
-      <Title bigTitle variant="box" className="text-3xl md:text-4xl">
-        Work
-      </Title>
-
-      <ul className="mt-10 flex flex-wrap justify-center gap-10">
-        {props.works.contents.map((work) => {
-          return (
-            <Card
-              key={work.title}
-              href={`/work/${work.id}`}
-              image={work.image.url}
-              title={work.title}
-              publishedAt={work.publishedAt}
-              revisedAt={work.revisedAt}
-            />
-          );
-        })}
-      </ul>
-
-      {props.works.totalCount > 9 ? (
-        <div className="mt-16">
-          <Pagination totalCount={props.works.totalCount} />
-        </div>
-      ) : null}
-    </Layout>
-  );
+const Work: NextPage<PostListProps> = (props) => {
+  return <PostList endpoint="works" title="Work" posts={props.posts} />;
 };
 
 export default Work;
