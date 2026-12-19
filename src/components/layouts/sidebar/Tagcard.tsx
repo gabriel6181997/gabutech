@@ -10,8 +10,8 @@ export const Tagcard = () => {
     try {
       const res: Tags = await client.get({ endpoint: "tags" });
       setTags(res);
-    } catch (e) {
-      throw new Error(`タグのデータを取得できませんでした！`)
+    } catch {
+      throw new Error(`タグのデータを取得できませんでした！`);
     }
   }, []);
 
@@ -22,7 +22,7 @@ export const Tagcard = () => {
   return (
     <div>
       <h2 className="font-bold">タグ</h2>
-      <ul className="flex flex-wrap gap-4 p-5 mt-2 rounded-md border-2 border-blue-200">
+      <ul className="mt-2 flex flex-wrap gap-4 rounded-md border-2 border-blue-200 p-5">
         {tags?.contents.map((tag, index) => {
           return <TagButton key={index} href={`/tag/${tag.tagName}`} title={tag.tagName} />;
         })}

@@ -1,4 +1,4 @@
-import cheerio from "cheerio";
+import * as cheerio from "cheerio";
 import type { GetStaticProps, NextPage } from "next";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
@@ -26,7 +26,6 @@ export const getStaticProps: GetStaticProps = async () => {
 };
 
 const Privacy: NextPage<Props> = (props) => {
-
   return (
     <Layout>
       <Title bigTitle variant="box" className="text-3xl md:text-4xl">

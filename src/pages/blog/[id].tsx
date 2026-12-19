@@ -1,4 +1,4 @@
-import cheerio from "cheerio";
+import * as cheerio from "cheerio";
 import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
 import Image from "next/image";
 import { BiTime } from "react-icons/bi";
@@ -64,7 +64,7 @@ const BlogId: NextPage<Props> = (props) => {
         <div className="text-center">
           <Image src={props.blog.image.url} alt="blog-picture" width={350} height={350} />
         </div>
-        <ul className="flex flex-wrap gap-3 mt-6">
+        <ul className="mt-6 flex flex-wrap gap-3">
           {props.blog.tags?.map((tag, index) => {
             return (
               <li key={index}>
@@ -73,19 +73,19 @@ const BlogId: NextPage<Props> = (props) => {
             );
           })}
         </ul>
-        <div className="flex items-center mt-3">
+        <div className="mt-3 flex items-center">
           <div className="flex items-center">
             <BiTime className="pr-1 text-gray-600" size="20px" />
             <p className="font-bold">{fixDateFormat(props.blog.publishedAt)}</p>
           </div>
-          <div className="flex items-center ml-3">
+          <div className="ml-3 flex items-center">
             <MdOutlineAutorenew className="pr-1 text-gray-600" size="20px" />
             <p className="font-bold">{fixDateFormat(props.blog.revisedAt)}</p>
           </div>
         </div>
         {props.tableOfContents.length > 0 ? (
           <div className="my-4">
-            <h3 className="pb-2 font-bold text-center">目次</h3>
+            <h3 className="pb-2 text-center font-bold">目次</h3>
             <TableOfContents tableOfContents={props.tableOfContents} />
           </div>
         ) : null}

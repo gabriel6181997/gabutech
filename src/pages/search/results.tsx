@@ -1,5 +1,5 @@
 import type { NextPage } from "next";
-import { useRouter } from "next/dist/client/router";
+import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandwork/Card";
@@ -24,7 +24,7 @@ const ResultsPage: NextPage = () => {
       });
       const data = [...blogData.contents, ...workData.contents];
       setResults(data);
-    } catch (e) {
+    } catch {
       throw new Error(`記事の情報を取得できませんでした！`);
     }
     setIsLoading(false);
@@ -39,7 +39,7 @@ const ResultsPage: NextPage = () => {
       <Title variant="box" className="text-3xl md:text-4xl" bigTitle>
         {searchKeyword}の検索結果
       </Title>
-      <ul className="flex flex-wrap gap-10 justify-center mt-10">
+      <ul className="mt-10 flex flex-wrap justify-center gap-10">
         {isLoading ? (
           <ReactLoading type="spin" color="#BFDBFE" height={"10%"} width={"10%"} />
         ) : (results?.length ?? 0) > 0 ? (

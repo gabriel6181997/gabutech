@@ -48,12 +48,12 @@ const About: NextPage<Props> = (props) => {
           {props.about.history.map((history) => {
             return (
               <li className="flex items-center" key={history.title}>
-                <p className="box-border block p-2 mr-4 md:mr-8 text-sm font-bold text-center bg-blue-200 rounded-xl">
+                <p className="mr-4 box-border block rounded-xl bg-blue-200 p-2 text-center text-sm font-bold md:mr-8">
                   {history.year}
                   {history.year === "現在" ? null : "."}
                   {history.month}
                 </p>
-                <div className="p-2 bg-blue-200 rounded-[10px]">
+                <div className="rounded-[10px] bg-blue-200 p-2">
                   <p className="font-bold">{history.title}</p>
                   <p className="mt-2 text-sm">{history.description}</p>
                 </div>
