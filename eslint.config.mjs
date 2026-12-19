@@ -97,7 +97,7 @@ export default defineConfig([
   },
 
   {
-    files: ["src/pages/**/*.{ts,tsx}", "src/app/**/*.{ts,tsx}"],
+    files: ["src/pages/**/*.{ts,tsx}", "src/app/**/*.{ts,tsx}", "*.config.{ts,mts}"],
     rules: { "import/no-default-export": "off" },
   },
 

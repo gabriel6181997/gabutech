@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { fetchPostDates } from "src/libs/apiClient";
+import { toJstMonth } from "src/libs/jstMonth";
 import type { DateInfoContent } from "src/types/types";
 
 export const ArchiveCard = () => {
@@ -23,11 +24,7 @@ export const ArchiveCard = () => {
   }, []);
 
   const postDate = postInfo.map((post) => {
-    const date = new Date(post.publishedAt);
-    const year = date.getFullYear();
-    const month = date.getMonth() + 1 < 10 ? "0" + (date.getMonth() + 1) : date.getMonth() + 1;
-    const fixedMonth = `${year}-${month}`;
-    return fixedMonth;
+    return toJstMonth(post.publishedAt);
   });
 
   const extractedPostDate = postDate?.filter((x, i, self) => {
