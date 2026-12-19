@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { memo, useCallback, useEffect, useState } from "react";
 import { GitHubSvg } from "src/components/icons/svg/GitHubSvg";
-import { TwitterSvg } from "src/components/icons/svg/TwitterSvg";
+import { LinkedInSvg } from "src/components/icons/svg/LinkedInSvg";
 import { MoreButton } from "src/components/shared/MoreButton";
 import { client } from "src/libs/client";
 import type { ProfileCard } from "src/types/types";
@@ -52,16 +52,16 @@ export const Profilecard = memo(() => {
             </Link>
           )}
 
-          {info?.twitter ? (
-            <Link href={info?.twitter}>
+          {info?.LinkedIn ? (
+            <Link href={info?.LinkedIn}>
               <a>
-                <TwitterSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
+                <LinkedInSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
               </a>
             </Link>
           ) : (
-            <Link href="https://twitter.com/gabu_ITengineer">
+            <Link href="https://www.linkedin.com/in/gabriel6181997/">
               <a>
-                <TwitterSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
+                <LinkedInSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
               </a>
             </Link>
           )}
