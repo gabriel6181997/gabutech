@@ -1,4 +1,4 @@
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 
 export const useSearch = () => {
@@ -16,10 +16,7 @@ export const useSearch = () => {
         alert("キーワードを入力してください！");
         return;
       }
-      router.push({
-        pathname: "/search/results",
-        query: { keyword: searchKeyword },
-      });
+      router.push(`/search/results?${new URLSearchParams({ keyword: searchKeyword })}`);
     },
     [router, searchKeyword],
   );

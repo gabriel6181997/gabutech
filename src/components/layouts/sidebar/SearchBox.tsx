@@ -1,3 +1,5 @@
+"use client";
+
 import { memo } from "react";
 import { SearchSvg } from "src/components/icons/svg/SearchSvg";
 import { useSearch } from "src/libs/hooks/useSearch";
