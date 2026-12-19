@@ -2,22 +2,21 @@ import type { GetStaticProps, NextPage } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Card } from "src/components/blogandwork/Card";
-import { GitHubSvg } from "src/components/icons/svg/GitHubSvg";
-import { LinkedInSvg } from "src/components/icons/svg/LinkedInSvg";
 import { ButtonNavigation } from "src/components/layouts/ButtonNavigation";
 import { Footer } from "src/components/layouts/Footer";
 import { Header } from "src/components/layouts/Header";
 import { Title } from "src/components/layouts/Title";
 import { MoreButton } from "src/components/shared/MoreButton";
-import { client } from "src/libs/client";
+import { SocialLinks } from "src/components/shared/SocialLinks";
+import { getLatestPosts, getTop } from "src/libs/microcms";
 import type { Blogs, Top, Works } from "src/types/types";
 
 export const getStaticProps: GetStaticProps = async () => {
-  const data: Top = await client.get({ endpoint: "top" });
-
-  const blogData: Blogs = await client.get({ endpoint: `blogs?limit=3&orders=-publishedAt` });
-
-  const workData: Works = await client.get({ endpoint: `works?limit=3&orders=-publishedAt` });
+  const [data, blogData, workData] = await Promise.all([
+    getTop(),
+    getLatestPosts("blogs", 3),
+    getLatestPosts("works", 3),
+  ]);
 
   return {
     props: {
@@ -67,27 +66,11 @@ const Home: NextPage<Props> = (props) => {
                 __html: `${props.top.aboutdescription}`,
               }}
             />
-            <div className="flex gap-4">
-              {props.top.githublink ? (
-                <Link href={props.top.githublink}>
-                  <GitHubSvg className="block h-6 w-6 fill-current text-gray-400" />
-                </Link>
-              ) : (
-                <Link href="https://github.com/gabriel6181997">
-                  <GitHubSvg className="block h-6 w-6 fill-current text-gray-400" />
-                </Link>
-              )}
-
-              {props.top.linkedInlink ? (
-                <Link href={props.top.linkedInlink}>
-                  <LinkedInSvg className="block h-6 w-6 fill-current text-gray-400" />
-                </Link>
-              ) : (
-                <Link href="https://www.linkedin.com/in/gabriel6181997/">
-                  <LinkedInSvg className="block h-6 w-6 fill-current text-gray-400" />
-                </Link>
-              )}
-            </div>
+            <SocialLinks
+              githubUrl={props.top.githublink}
+              linkedInUrl={props.top.linkedInlink}
+              iconClassName="block h-6 w-6 fill-current text-gray-400"
+            />
 
             <Link
               href="/about"

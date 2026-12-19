@@ -1,24 +1,20 @@
 import { useEffect, useState } from "react";
 import { TagButton } from "src/components/shared/TagButton";
-import { client } from "src/libs/client";
+import { getTags } from "src/libs/microcms";
 import type { Tags } from "src/types/types";
 
-const fetchTags = async (): Promise<Tags> => {
-  try {
-    return await client.get({ endpoint: "tags" });
-  } catch {
-    throw new Error(`タグのデータを取得できませんでした！`);
-  }
-};
-
-export const Tagcard = () => {
+export const TagCard = () => {
   const [tags, setTags] = useState<Tags>();
 
   useEffect(() => {
     let isCancelled = false;
-    fetchTags().then((data) => {
-      if (!isCancelled) setTags(data);
-    });
+    getTags()
+      .then((data) => {
+        if (!isCancelled) setTags(data);
+      })
+      .catch((e) => {
+        console.error("タグのデータを取得できませんでした！", e);
+      });
     return () => {
       isCancelled = true;
     };

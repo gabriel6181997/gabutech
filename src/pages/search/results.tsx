@@ -5,22 +5,12 @@ import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandwork/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import { client } from "src/libs/client";
-import type { Blog, Blogs, Work, Works } from "src/types/types";
+import { searchPosts } from "src/libs/microcms";
+import type { Blog, Work } from "src/types/types";
 
 type FetchedResults = {
   keyword: string;
   results: (Blog | Work)[];
-};
-
-const fetchSearchResults = async (keyword: string): Promise<(Blog | Work)[]> => {
-  try {
-    const blogData: Blogs = await client.get({ endpoint: "blogs", queries: { q: keyword } });
-    const workData: Works = await client.get({ endpoint: "works", queries: { q: keyword } });
-    return [...blogData.contents, ...workData.contents];
-  } catch {
-    throw new Error(`記事の情報を取得できませんでした！`);
-  }
 };
 
 const ResultsPage: NextPage = () => {
@@ -31,9 +21,13 @@ const ResultsPage: NextPage = () => {
   useEffect(() => {
     if (!router.isReady || !searchKeyword) return;
     let isCancelled = false;
-    fetchSearchResults(searchKeyword).then((results) => {
-      if (!isCancelled) setFetched({ keyword: searchKeyword, results });
-    });
+    searchPosts(searchKeyword)
+      .then((results) => {
+        if (!isCancelled) setFetched({ keyword: searchKeyword, results });
+      })
+      .catch((e) => {
+        console.error("記事の情報を取得できませんでした！", e);
+      });
     return () => {
       isCancelled = true;
     };

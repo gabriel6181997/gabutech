@@ -2,7 +2,7 @@ import { memo } from "react";
 import { SearchSvg } from "src/components/icons/svg/SearchSvg";
 import { useSearch } from "src/libs/hooks/useSearch";
 
-export const Searchbox = memo(() => {
+export const SearchBox = memo(() => {
   const { searchKeyword, handleSearchKeyword, handleSearch } = useSearch();
 
   return (
@@ -21,4 +21,4 @@ export const Searchbox = memo(() => {
   );
 });
 
-Searchbox.displayName = "Searchbox";
+SearchBox.displayName = "SearchBox";

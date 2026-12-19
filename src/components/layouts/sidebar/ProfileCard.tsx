@@ -1,0 +1,54 @@
+import Image from "next/image";
+import { memo, useEffect, useState } from "react";
+import { MoreButton } from "src/components/shared/MoreButton";
+import { SocialLinks } from "src/components/shared/SocialLinks";
+import { getProfileCard } from "src/libs/microcms";
+import type { ProfileCardType } from "src/types/types";
+
+export const ProfileCard = memo(() => {
+  const [info, setInfo] = useState<ProfileCardType>();
+
+  useEffect(() => {
+    let isCancelled = false;
+    getProfileCard()
+      .then((data) => {
+        if (!isCancelled) setInfo(data);
+      })
+      .catch((e) => {
+        console.error("ブログ運営者の情報のデータを取得できませんでした！", e);
+      });
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
+  return (
+    <div>
+      <h2 className="font-bold">プロフィール</h2>
+      <div className="mt-2 rounded-md border-2 border-blue-200 p-5 text-center">
+        {info?.profileimage.url ? (
+          <Image className="rounded-full" src={info?.profileimage.url} alt="profile" width={150} height={150} />
+        ) : (
+          <Image className="rounded-full" src="/public/img/selflogo.png" alt="profile" width={150} height={150} />
+        )}
+        <p className="mt-3 font-bold">ガブリエル</p>
+        <p className="mt-1 text-sm">NAIST M1生・越境駆け出しエンジニア</p>
+
+        <hr className="mx-auto mt-5 h-1 w-24 border-0 border-t-2 border-blue-200" />
+
+        <SocialLinks
+          githubUrl={info?.github}
+          linkedInUrl={info?.LinkedIn}
+          className="mt-5 justify-center"
+          iconClassName="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200"
+        />
+
+        <div className="mt-4">
+          <MoreButton href="/about" />
+        </div>
+      </div>
+    </div>
+  );
+});
+
+ProfileCard.displayName = "ProfileCard";

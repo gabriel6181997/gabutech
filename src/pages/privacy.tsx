@@ -3,15 +3,14 @@ import type { GetStaticProps, NextPage } from "next";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { addClassNames } from "src/libs/addClassNames";
-import { client } from "src/libs/client";
-import type { PrivacyType } from "src/types/types";
+import { getPrivacy } from "src/libs/microcms";
 
 type Props = {
   parsedHtml: HTMLElement;
 };
 
 export const getStaticProps: GetStaticProps = async () => {
-  const data: PrivacyType = await client.get({ endpoint: "privacy" });
+  const data = await getPrivacy();
 
   const privacyContent = data.content;
   const $ = cheerio.load(privacyContent);

@@ -1,27 +1,27 @@
-import { Archivecard } from "src/components/layouts/sidebar/Archivecard";
-import { Profilecard } from "src/components/layouts/sidebar/Profilecard";
-import { Searchbox } from "src/components/layouts/sidebar/Searchbox";
-import { Tagcard } from "src/components/layouts/sidebar/Tagcard";
+import { ArchiveCard } from "src/components/layouts/sidebar/ArchiveCard";
+import { ProfileCard } from "src/components/layouts/sidebar/ProfileCard";
+import { SearchBox } from "src/components/layouts/sidebar/SearchBox";
+import { TagCard } from "src/components/layouts/sidebar/TagCard";
 
 export const Sidebar = () => {
   return (
     <aside className="block">
       <div className="flex flex-col-reverse md:flex-col">
         <div className="mt-10 md:mt-0">
-          <Searchbox />
+          <SearchBox />
         </div>
 
         <div className="mt-10">
-          <Profilecard />
+          <ProfileCard />
         </div>
       </div>
 
       <div className="mt-10">
-        <Tagcard />
+        <TagCard />
       </div>
 
       <div className="mt-10">
-        <Archivecard />
+        <ArchiveCard />
       </div>
     </aside>
   );
