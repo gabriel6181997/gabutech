@@ -67,6 +67,13 @@ describe("トップページ", () => {
     return screen.getByRole("heading", { level: 2, name: heading }).closest("section") as HTMLElement;
   };
 
+  it("名前をページの見出し（h1）にし、h1 はそれだけにする", () => {
+    renderHome();
+
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("ガブリエル");
+  });
+
   it("肩書き・キャッチコピー・自己紹介を表示する", () => {
     renderHome();
 
