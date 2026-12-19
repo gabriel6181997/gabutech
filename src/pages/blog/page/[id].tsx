@@ -8,7 +8,7 @@ export const getStaticPaths: GetStaticPaths = () => {
 };
 
 export const getStaticProps: GetStaticProps<PostListProps> = (context) => {
-  return getPostListProps("blogs", Number(context.params?.id));
+  return getPostListProps("blogs", context.params?.id);
 };
 
 const BlogPageId: NextPage<PostListProps> = (props) => {

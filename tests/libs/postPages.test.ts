@@ -142,13 +142,59 @@ describe("getPostListPaths", () => {
 });
 
 describe("getPostListProps", () => {
-  it("指定したページの記事を返す", async () => {
+  it("URL のページ番号のページの記事を返す", async () => {
     const posts = createPostList({ totalCount: 20, offset: 9 });
     mockedGetPostsPage.mockResolvedValue(posts);
 
-    const result = await getPostListProps("blogs", 2);
+    const result = await getPostListProps("blogs", "2");
 
     expect(mockedGetPostsPage).toHaveBeenCalledWith("blogs", 2);
     expect(result).toEqual({ props: { posts }, revalidate: 60 });
+  });
+
+  it("最後のページも表示する", async () => {
+    const posts = createPostList({ totalCount: 20, offset: 18 });
+    mockedGetPostsPage.mockResolvedValue(posts);
+
+    const result = await getPostListProps("blogs", "3");
+
+    expect(result).toEqual({ props: { posts }, revalidate: 60 });
+  });
+
+  it("記事が0件でも、1ページ目は空の一覧として表示する", async () => {
+    const posts = createPostList({ totalCount: 0 });
+    mockedGetPostsPage.mockResolvedValue(posts);
+
+    const result = await getPostListProps("works", "1");
+
+    expect(result).toEqual({ props: { posts }, revalidate: 60 });
+  });
+
+  it.each([
+    ["0のとき", "0"],
+    ["マイナスのとき", "-1"],
+    ["小数のとき", "1.5"],
+    ["数字でないとき", "abc"],
+    ["先頭が0のとき", "01"],
+    ["空文字のとき", ""],
+    ["ないとき", undefined],
+    ["複数あるとき", ["1", "2"]],
+  ])("ページ番号が%sは notFound にし、microCMS を呼ばない", async (_, pageParam) => {
+    const result = await getPostListProps("blogs", pageParam);
+
+    expect(result).toEqual({ notFound: true, revalidate: 60 });
+    expect(mockedGetPostsPage).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [20, "4"],
+    [9, "2"],
+    [0, "2"],
+  ])("記事が %i 件のとき、%s ページ目は存在しないので notFound にする", async (totalCount, pageParam) => {
+    mockedGetPostsPage.mockResolvedValue(createPostList({ totalCount }));
+
+    const result = await getPostListProps("blogs", pageParam);
+
+    expect(result).toEqual({ notFound: true, revalidate: 60 });
   });
 });
