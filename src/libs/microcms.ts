@@ -1,5 +1,6 @@
 import type { MicroCMSQueries } from "microcms-js-sdk";
 import { client } from "src/libs/client";
+import { getJstMonthRange } from "src/libs/jstMonth";
 import type {
   AboutType,
   Blog,
@@ -80,9 +81,15 @@ export const getPostsByTag = (tagId: string) => {
   return getBlogsAndWorks({ filters: `tags[contains]${tagId}` });
 };
 
-/** publishedMonth は "2026-12" の形式 */
+/** publishedMonth は "2026-12" の形式。日本時間でその月に公開された記事を返す */
 export const getPostsByMonth = (publishedMonth: string) => {
-  return getBlogsAndWorks({ limit: 1000, filters: `publishedAt[contains]${publishedMonth}` });
+  const { start, end } = getJstMonthRange(publishedMonth);
+  // microCMS の greater_than は「より後」なので、月の始まりちょうどの記事も含めるために 1ms 前を渡す
+  const justBeforeStart = new Date(Date.parse(start) - 1).toISOString();
+  return getBlogsAndWorks({
+    limit: 1000,
+    filters: `publishedAt[greater_than]${justBeforeStart}[and]publishedAt[less_than]${end}`,
+  });
 };
 
 export const searchPosts = (keyword: string) => {
