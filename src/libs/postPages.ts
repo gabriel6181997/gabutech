@@ -23,11 +23,12 @@ const parsePostContent = (html: string) => {
 
   const tableOfContents = $("h2")
     .toArray()
-    .map((heading: any) => {
+    .map((heading) => {
       return {
-        text: heading.children[0].data ? heading.children[0].data : "",
-        id: heading.attribs.id ? heading.attribs.id : "",
-        level: heading.name ? heading.name : "",
+        // <strong> などで囲まれていても、中が空でも、見出しの文字をすべて取り出す
+        text: $(heading).text(),
+        id: $(heading).attr("id") ?? "",
+        level: heading.name,
       };
     });
 
