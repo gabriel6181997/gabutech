@@ -27,7 +27,7 @@ export const Archivecard = () => {
       const data = [...blogDateInfo.contents, ...workDateInfo.contents];
 
       setPostInfo(data);
-    } catch (e) {
+    } catch {
       throw new Error(`記事の情報を取得できませんでした！`);
     }
   }, []);

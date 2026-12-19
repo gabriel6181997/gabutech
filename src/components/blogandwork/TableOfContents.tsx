@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-html-link-for-pages */
+ 
 import type { FC } from "react";
 import type { TableOfContentsType } from "src/types/types";
 

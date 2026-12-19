@@ -1,4 +1,4 @@
-import type { ReactNode, FC } from "react";
+import type { FC,ReactNode } from "react";
 import { ButtonNavigation } from "src/components/layouts/ButtonNavigation";
 import { Footer } from "src/components/layouts/Footer";
 import { Header } from "src/components/layouts/Header";

@@ -10,7 +10,7 @@ export const Tagcard = () => {
     try {
       const res: Tags = await client.get({ endpoint: "tags" });
       setTags(res);
-    } catch (e) {
+    } catch {
       throw new Error(`タグのデータを取得できませんでした！`)
     }
   }, []);

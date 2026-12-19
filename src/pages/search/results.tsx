@@ -24,7 +24,7 @@ const ResultsPage: NextPage = () => {
       });
       const data = [...blogData.contents, ...workData.contents];
       setResults(data);
-    } catch (e) {
+    } catch {
       throw new Error(`記事の情報を取得できませんでした！`);
     }
     setIsLoading(false);

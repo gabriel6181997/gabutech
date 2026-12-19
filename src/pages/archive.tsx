@@ -27,7 +27,7 @@ const Archive = () => {
 
       const data = [...blogData.contents, ...workData.contents];
       setPostInfo(data);
-    } catch (e) {
+    } catch {
       throw new Error(`記事の情報を取得できませんでした！`);
     }
     setIsLoading(false);

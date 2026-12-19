@@ -14,7 +14,7 @@ export const Profilecard = memo(() => {
     try {
       const res: ProfileCard = await client.get({ endpoint: "profilecard" });
       setInfo(res);
-    } catch (e) {
+    } catch {
       throw new Error(`ブログ運営者の情報のデータを取得できませんでした！`);
     }
   }, []);

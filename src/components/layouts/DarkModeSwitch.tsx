@@ -7,7 +7,7 @@ export const DarkModeSwitch = () => {
   const { theme, setTheme } = useTheme();
 
   const handleChangeTheme = useCallback(() => {
-    theme === "light" ? setTheme("dark") : setTheme("light");
+    setTheme(theme === "light" ? "dark" : "light");
   }, [theme, setTheme]);
 
   return (
