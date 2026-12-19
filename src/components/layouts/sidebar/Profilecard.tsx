@@ -40,29 +40,21 @@ export const Profilecard = memo(() => {
         <div className="flex gap-4 justify-center mt-5">
           {info?.github ? (
             <Link href={info?.github}>
-              <a>
-                <GitHubSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
-              </a>
+              <GitHubSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
             </Link>
           ) : (
             <Link href="https://github.com/gabriel6181997?tab=repositories">
-              <a>
-                <GitHubSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
-              </a>
+              <GitHubSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
             </Link>
           )}
 
           {info?.LinkedIn ? (
             <Link href={info?.LinkedIn}>
-              <a>
-                <LinkedInSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
-              </a>
+              <LinkedInSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
             </Link>
           ) : (
             <Link href="https://www.linkedin.com/in/gabriel6181997/">
-              <a>
-                <LinkedInSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
-              </a>
+              <LinkedInSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
             </Link>
           )}
         </div>

@@ -8,9 +8,7 @@ export const Header = () => {
       <div className="container flex items-center mx-auto">
         <h1 className="md:py-2">
           <Link href="/">
-            <a>
-              <Image src="/img/logo.png" alt="Gabutech" width={120} height={30} />
-            </a>
+            <Image src="/img/logo.png" alt="Gabutech" width={120} height={30} />
           </Link>
         </h1>
         <div className="flex items-center pr-9 ml-auto">
@@ -19,10 +17,11 @@ export const Header = () => {
               {NAVITEMS.map((navitem) => {
                 return (
                   <li key={navitem.title} className="hidden md:block">
-                    <Link href={navitem.link}>
-                      <a className="hover:text-blue-300 hover:border-b-2 hover:border-blue-300 transition-all duration-300">
-                        {navitem.title}
-                      </a>
+                    <Link
+                      href={navitem.link}
+                      className="hover:text-blue-300 hover:border-b-2 hover:border-blue-300 transition-all duration-300"
+                    >
+                      {navitem.title}
                     </Link>
                   </li>
                 );

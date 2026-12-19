@@ -1,5 +1,5 @@
 import type { NextPage } from "next";
-import { useRouter } from "next/dist/client/router";
+import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandwork/Card";

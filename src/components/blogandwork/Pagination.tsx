@@ -1,12 +1,12 @@
-import { useRouter } from "next/dist/client/router";
+import { useRouter } from "next/router";
 import Link from "next/link";
-import type { VFC } from "react";
+import type { FC } from "react";
 
 type Props = {
   totalCount: number;
 };
 
-export const Pagination: VFC<Props> = (props) => {
+export const Pagination: FC<Props> = (props) => {
   const router = useRouter();
   const pathname = router.pathname;
 
@@ -26,16 +26,8 @@ export const Pagination: VFC<Props> = (props) => {
             key={index}
             className="block w-10 h-10 leading-10 text-center text-blue-300 hover:text-white hover:bg-blue-200 border-2 border-blue-200 transition-colors duration-300"
           >
-            {pathname.includes("blog") ? (
-              <Link href={`/blog/page/${number}`}>
-                <a>{number}</a>
-              </Link>
-            ) : null}
-            {pathname.includes("work") ? (
-              <Link href={`/work/page/${number}`}>
-                <a>{number}</a>
-              </Link>
-            ) : null}
+            {pathname.includes("blog") ? <Link href={`/blog/page/${number}`}>{number}</Link> : null}
+            {pathname.includes("work") ? <Link href={`/work/page/${number}`}>{number}</Link> : null}
           </li>
         );
       })}

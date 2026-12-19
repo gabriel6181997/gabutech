@@ -22,18 +22,19 @@ export const Footer = () => {
         {NAVITEMS.map((navitem) => {
           return (
             <li key={navitem.title}>
-              <Link href={navitem.href}>
-                <a className="hover:font-bold hover:text-blue-900 hover:border-b-2 hover:border-blue-900 transition-all duration-300">
-                  {navitem.title}
-                </a>
+              <Link
+                href={navitem.href}
+                className="hover:font-bold hover:text-blue-900 hover:border-b-2 hover:border-blue-900 transition-all duration-300"
+              >
+                {navitem.title}
               </Link>
             </li>
           );
         })}
       </ul>
-        <p className="pt-2 text-center">
-          <small lang="en">© 2021 Gabutech</small>
-        </p>
+      <p className="pt-2 text-center">
+        <small lang="en">© 2021 Gabutech</small>
+      </p>
     </footer>
   );
 };

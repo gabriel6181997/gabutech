@@ -1,4 +1,4 @@
-import type { ReactNode, VFC } from "react";
+import type { ReactNode, FC } from "react";
 import { ButtonNavigation } from "src/components/layouts/ButtonNavigation";
 import { Footer } from "src/components/layouts/Footer";
 import { Header } from "src/components/layouts/Header";
@@ -8,7 +8,7 @@ type Props = {
   children: ReactNode;
 };
 
-export const Layout: VFC<Props> = (props) => {
+export const Layout: FC<Props> = (props) => {
   return (
     <>
       <Header />

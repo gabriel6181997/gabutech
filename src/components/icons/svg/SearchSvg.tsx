@@ -1,11 +1,11 @@
-import type { VFC } from "react";
+import type { FC } from "react";
 import { memo } from "react";
 
 type Props = {
   className: string;
 };
 
-export const SearchSvg: VFC<Props> = memo((props) => {
+export const SearchSvg: FC<Props> = memo((props) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

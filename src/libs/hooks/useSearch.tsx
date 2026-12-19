@@ -1,4 +1,4 @@
-import { useRouter } from "next/dist/client/router";
+import { useRouter } from "next/router";
 import { useCallback, useState } from "react";
 
 export const useSearch = () => {

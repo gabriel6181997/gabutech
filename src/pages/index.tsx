@@ -70,38 +70,31 @@ const Home: NextPage<Props> = (props) => {
             <div className="flex gap-4">
               {props.top.githublink ? (
                 <Link href={props.top.githublink}>
-                  <a>
-                    <GitHubSvg className="block w-6 h-6 text-gray-400 fill-current" />
-                  </a>
+                  <GitHubSvg className="block w-6 h-6 text-gray-400 fill-current" />
                 </Link>
               ) : (
                 <Link href="https://github.com/gabriel6181997">
-                  <a>
-                    <GitHubSvg className="block w-6 h-6 text-gray-400 fill-current" />
-                  </a>
+                  <GitHubSvg className="block w-6 h-6 text-gray-400 fill-current" />
                 </Link>
               )}
 
               {props.top.linkedInlink ? (
                 <Link href={props.top.linkedInlink}>
-                  <a>
-                    <LinkedInSvg className="block w-6 h-6 text-gray-400 fill-current" />
-                  </a>
+                  <LinkedInSvg className="block w-6 h-6 text-gray-400 fill-current" />
                 </Link>
               ) : (
                 <Link href="https://www.linkedin.com/in/gabriel6181997/">
-                  <a>
-                    <LinkedInSvg className="block w-6 h-6 text-gray-400 fill-current" />
-                  </a>
+                  <LinkedInSvg className="block w-6 h-6 text-gray-400 fill-current" />
                 </Link>
               )}
             </div>
 
-            <Link href="/about">
-              <a className="flex justify-end items-center mt-4 font-bold text-blue-900 hover:text-white duration-300">
-                <p>~ MORE</p>
-                <span className="mb-1 ml-1 text-3xl">&#10230;</span>
-              </a>
+            <Link
+              href="/about"
+              className="flex justify-end items-center mt-4 font-bold text-blue-900 hover:text-white duration-300"
+            >
+              <p>~ MORE</p>
+              <span className="mb-1 ml-1 text-3xl">&#10230;</span>
             </Link>
           </div>
 

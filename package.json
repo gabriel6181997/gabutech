@@ -6,8 +6,8 @@
     "node": "26.x"
   },
   "scripts": {
-    "dev": "NODE_OPTIONS=--openssl-legacy-provider next dev",
-    "build": "NODE_OPTIONS=--openssl-legacy-provider next build",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "prettier": "prettier --check .",
@@ -25,22 +25,23 @@
     "printWidth": 120
   },
   "dependencies": {
-    "@types/node": "^16.4.4",
-    "cheerio": "^1.0.0-rc.10",
-    "classcat": "^5.0.3",
-    "highlight.js": "^11.1.0",
-    "microcms-js-sdk": "^1.2.0",
-    "next": "11.0.1",
-    "next-seo": "^4.26.0",
-    "next-themes": "^0.0.15",
-    "react": "17.0.2",
-    "react-dom": "17.0.2",
-    "react-icons": "^4.3.1",
-    "react-loading": "^2.0.3"
+    "@types/node": "26",
+    "cheerio": "1.2.0",
+    "classcat": "5.0.5",
+    "highlight.js": "11.13.0",
+    "microcms-js-sdk": "3.6.0",
+    "next": "16.5.3",
+    "next-seo": "7.3.0",
+    "next-themes": "0.4.6",
+    "prop-types": "^15.8.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "5.7.0",
+    "react-loading": "2.0.6"
   },
   "devDependencies": {
-    "@types/highlightjs": "^9.12.2",
-    "@types/react": "17.0.13",
+    "@types/react": "19",
+    "@types/react-dom": "19",
     "@typescript-eslint/eslint-plugin": "^4.28.1",
     "@typescript-eslint/parser": "^4.28.1",
     "autoprefixer": "^10.2.6",
@@ -56,7 +57,7 @@
     "postcss": "^8.3.5",
     "prettier": "^2.3.2",
     "tailwindcss": "^2.2.4",
-    "typescript": "4.3.5"
+    "typescript": "6.0.3"
   },
   "lint-staged": {
     "*.{ts,tsx}": "yarn fix:eslint",

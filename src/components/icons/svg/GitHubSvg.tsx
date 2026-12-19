@@ -1,19 +1,13 @@
-import type { VFC } from "react";
+import type { FC } from "react";
 import { memo } from "react";
 
 type Props = {
   className: string;
-}
+};
 
-export const GitHubSvg:VFC<Props> = memo((props) => {
+export const GitHubSvg: FC<Props> = memo((props) => {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      className={props.className}
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" className={props.className}>
       <path
         d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207
       11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729

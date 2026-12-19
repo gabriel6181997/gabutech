@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
-import type { VFC } from "react";
+import type { FC } from "react";
 import type { TableOfContentsType } from "src/types/types";
 
 type Props = {
   tableOfContents: TableOfContentsType;
 };
 
-export const TableOfContents: VFC<Props> = (props) => {
+export const TableOfContents: FC<Props> = (props) => {
   return (
     <ul className="p-4 mx-auto w-1/2 rounded-md border border-blue-200">
       {props.tableOfContents.map((contents, index) => {
