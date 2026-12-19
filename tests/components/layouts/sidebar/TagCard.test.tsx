@@ -35,13 +35,24 @@ describe("TagCard", () => {
     expect(screen.getByRole("link", { name: "AI" })).toHaveAttribute("href", "/tag/AI");
   });
 
-  it("日本語のタグもリンクにする", async () => {
+  it("日本語のタグは、エンコードしてリンクにする", async () => {
     mockedFetchTags.mockResolvedValue(createTags(["大学院"]));
 
     render(<TagCard />);
 
-    // 日本語は、ブラウザが移動するときにエンコードする
-    expect(await screen.findByRole("link", { name: "大学院" })).toHaveAttribute("href", "/tag/大学院");
+    expect(await screen.findByRole("link", { name: "大学院" })).toHaveAttribute(
+      "href",
+      "/tag/%E5%A4%A7%E5%AD%A6%E9%99%A2",
+    );
+  });
+
+  it("タグ名に / や # が入っていても、リンクが壊れないようにエンコードする", async () => {
+    mockedFetchTags.mockResolvedValue(createTags(["CI/CD", "C#"]));
+
+    render(<TagCard />);
+
+    expect(await screen.findByRole("link", { name: "CI/CD" })).toHaveAttribute("href", "/tag/CI%2FCD");
+    expect(screen.getByRole("link", { name: "C#" })).toHaveAttribute("href", "/tag/C%23");
   });
 
   it("取得するまでは、見出しだけを表示する", () => {

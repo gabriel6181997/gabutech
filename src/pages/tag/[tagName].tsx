@@ -8,8 +8,9 @@ import type { Blog, Work } from "src/types/types";
 export const getStaticPaths: GetStaticPaths = async () => {
   const tags = await getTags();
 
+  // 文字列ではなく params で渡すと、タグ名に "/" や "#" が入っていても Next.js がエンコードしてくれる
   const paths = tags.contents.map((tag) => {
-    return `/tag/${tag.tagName}`;
+    return { params: { tagName: tag.tagName } };
   });
 
   return { paths: paths, fallback: "blocking" };
