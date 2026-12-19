@@ -26,7 +26,7 @@ export const Profilecard = memo(() => {
   return (
     <div>
       <h2 className="font-bold">プロフィール</h2>
-      <div className="p-5 mt-2 text-center rounded-md border-2 border-blue-200">
+      <div className="mt-2 rounded-md border-2 border-blue-200 p-5 text-center">
         {info?.profileimage.url ? (
           <Image className="rounded-full" src={info?.profileimage.url} alt="profile" width={150} height={150} />
         ) : (
@@ -35,26 +35,26 @@ export const Profilecard = memo(() => {
         <p className="mt-3 font-bold">ガブリエル</p>
         <p className="mt-1 text-sm">NAIST M1生・越境駆け出しエンジニア</p>
 
-        <hr className="mx-auto mt-5 w-24 h-1 border-0 border-t-2 border-blue-200" />
+        <hr className="mx-auto mt-5 h-1 w-24 border-0 border-t-2 border-blue-200" />
 
-        <div className="flex gap-4 justify-center mt-5">
+        <div className="mt-5 flex justify-center gap-4">
           {info?.github ? (
             <Link href={info?.github}>
-              <GitHubSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
+              <GitHubSvg className="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200" />
             </Link>
           ) : (
             <Link href="https://github.com/gabriel6181997?tab=repositories">
-              <GitHubSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
+              <GitHubSvg className="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200" />
             </Link>
           )}
 
           {info?.LinkedIn ? (
             <Link href={info?.LinkedIn}>
-              <LinkedInSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
+              <LinkedInSvg className="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200" />
             </Link>
           ) : (
             <Link href="https://www.linkedin.com/in/gabriel6181997/">
-              <LinkedInSvg className="block w-6 h-6 text-gray-400 dark:text-gray-200 fill-current" />
+              <LinkedInSvg className="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200" />
             </Link>
           )}
         </div>

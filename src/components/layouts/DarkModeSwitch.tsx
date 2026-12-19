@@ -12,8 +12,8 @@ export const DarkModeSwitch = () => {
 
   return (
     <button onClick={handleChangeTheme}>
-      {theme === "light" && <SunSvg className="w-10 h-10" />}
-      {theme === "dark" && <MoonSvg className="w-10 h-10" />}
+      {theme === "light" && <SunSvg className="h-10 w-10" />}
+      {theme === "dark" && <MoonSvg className="h-10 w-10" />}
     </button>
   );
 };

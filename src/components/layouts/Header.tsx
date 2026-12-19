@@ -4,14 +4,14 @@ import { NAVITEMS } from "src/utils/navitemutil";
 
 export const Header = () => {
   return (
-    <header className="fixed top-0 right-0 left-0 z-50 h-10 md:h-[60px] bg-white">
-      <div className="container flex items-center mx-auto">
+    <header className="fixed top-0 right-0 left-0 z-50 h-10 bg-white md:h-[60px]">
+      <div className="container mx-auto flex items-center">
         <h1 className="md:py-2">
           <Link href="/">
             <Image src="/img/logo.png" alt="Gabutech" width={120} height={30} />
           </Link>
         </h1>
-        <div className="flex items-center pr-9 ml-auto">
+        <div className="ml-auto flex items-center pr-9">
           <nav>
             <ul className="flex gap-10">
               {NAVITEMS.map((navitem) => {
@@ -19,7 +19,7 @@ export const Header = () => {
                   <li key={navitem.title} className="hidden md:block">
                     <Link
                       href={navitem.link}
-                      className="hover:text-blue-300 hover:border-b-2 hover:border-blue-300 transition-all duration-300"
+                      className="transition-all duration-300 hover:border-b-2 hover:border-blue-300 hover:text-blue-300"
                     >
                       {navitem.title}
                     </Link>

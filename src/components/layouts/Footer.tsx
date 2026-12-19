@@ -17,14 +17,14 @@ const NAVITEMS = [
 
 export const Footer = () => {
   return (
-    <footer className="pt-6 pb-12 md:pb-8 bg-blue-200">
-      <ul className="xl:container flex gap-6 justify-center">
+    <footer className="bg-blue-200 pt-6 pb-12 md:pb-8">
+      <ul className="flex justify-center gap-6 xl:container">
         {NAVITEMS.map((navitem) => {
           return (
             <li key={navitem.title}>
               <Link
                 href={navitem.href}
-                className="hover:font-bold hover:text-blue-900 hover:border-b-2 hover:border-blue-900 transition-all duration-300"
+                className="transition-all duration-300 hover:border-b-2 hover:border-blue-900 hover:font-bold hover:text-blue-900"
               >
                 {navitem.title}
               </Link>

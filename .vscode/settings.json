@@ -11,5 +11,5 @@
   "files.eol": "\n",
   "typescript.preferences.importModuleSpecifier": "non-relative",
   "typescript.tsdk": "node_modules/typescript/lib",
-  "path-autocomplete.pathMappings": { "~": "${folder}/src" },
+  "path-autocomplete.pathMappings": { "~": "${folder}/src" }
 }

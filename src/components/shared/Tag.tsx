@@ -6,7 +6,7 @@ type Props = {
 
 export const Tag: FC<Props> = (props) => {
   return (
-    <div className="p-2 text-sm md:text-base font-bold text-blue-900 rounded-xl border-2 border-blue-900">
+    <div className="rounded-xl border-2 border-blue-900 p-2 text-sm font-bold text-blue-900 md:text-base">
       {props.tagName}
     </div>
   );

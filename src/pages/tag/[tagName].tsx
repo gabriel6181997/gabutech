@@ -49,7 +49,7 @@ export const tagName: NextPage<Props> = (props) => {
       <Title variant="box" className="text-3xl md:text-4xl" bigTitle>
         {props.tag}のタグ一覧
       </Title>
-      <ul className="flex flex-wrap gap-10 justify-center mt-10">
+      <ul className="mt-10 flex flex-wrap justify-center gap-10">
         {props.data.length > 0 ? (
           props.data.map((datum, index) => {
             return datum.isWork ? (

@@ -39,7 +39,7 @@ const ResultsPage: NextPage = () => {
       <Title variant="box" className="text-3xl md:text-4xl" bigTitle>
         {searchKeyword}の検索結果
       </Title>
-      <ul className="flex flex-wrap gap-10 justify-center mt-10">
+      <ul className="mt-10 flex flex-wrap justify-center gap-10">
         {isLoading ? (
           <ReactLoading type="spin" color="#BFDBFE" height={"10%"} width={"10%"} />
         ) : (results?.length ?? 0) > 0 ? (

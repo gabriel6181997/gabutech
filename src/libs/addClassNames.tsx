@@ -24,7 +24,7 @@ export const addClassNames = ($: CheerioAPI) => {
 
   $("ul").each((_, element) => {
     $(element).addClass(
-      "py-4 px-8 m-4 bg-blue-50 border border-black border-dashed list-disc dark:bg-gray-800 dark:border-white"
+      "py-4 px-8 m-4 bg-blue-50 border border-black border-dashed list-disc dark:bg-gray-800 dark:border-white",
     );
   });
 
@@ -37,6 +37,6 @@ export const addClassNames = ($: CheerioAPI) => {
     $(element).html(result.value);
     $(element).addClass("p-2 block");
   });
-  
+
   return $;
 };

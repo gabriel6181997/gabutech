@@ -26,7 +26,7 @@ const TagPage: NextPage<Props> = (props) => {
       <Title variant="box" className="text-3xl md:text-4xl" bigTitle>
         タグ一覧
       </Title>
-      <ul className="flex flex-wrap gap-6 justify-center mt-10">
+      <ul className="mt-10 flex flex-wrap justify-center gap-6">
         {props.tags.contents.map((tag) => {
           return <TagButton href={`/tag/${tag.tagName}`} title={tag.tagName} key={tag.tagName} />;
         })}

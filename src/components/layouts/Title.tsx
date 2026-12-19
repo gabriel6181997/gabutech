@@ -1,5 +1,5 @@
 import cc from "classcat";
-import type { FC,ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 
 type Props = {
   bigTitle?: boolean;

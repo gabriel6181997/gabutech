@@ -48,7 +48,7 @@ const BlogPageId: NextPage<Props> = (props) => {
       <Title bigTitle variant="box" className="text-3xl md:text-4xl">
         Blog
       </Title>
-      <ul className="flex flex-wrap gap-10 justify-center mt-10">
+      <ul className="mt-10 flex flex-wrap justify-center gap-10">
         {props.blogs.contents.map((blog) => {
           return (
             <Card

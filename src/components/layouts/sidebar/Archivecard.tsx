@@ -56,7 +56,7 @@ export const Archivecard = () => {
           return (
             <li
               key={index}
-              className="p-3 hover:text-blue-300 border-b-2 last:border-b-0 border-blue-200 transition-colors duration-300"
+              className="border-b-2 border-blue-200 p-3 transition-colors duration-300 last:border-b-0 hover:text-blue-300"
             >
               <Link href={{ pathname: "/archive", query: { publishedAt: date } }}>&gt; {date}</Link>
             </li>

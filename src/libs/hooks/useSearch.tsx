@@ -21,7 +21,7 @@ export const useSearch = () => {
         query: { keyword: searchKeyword },
       });
     },
-    [router, searchKeyword]
+    [router, searchKeyword],
   );
 
   return { searchKeyword, handleSearchKeyword, handleSearch };

@@ -15,7 +15,7 @@ type Props = {
 
 export const Card: FC<Props> = (props) => {
   return (
-    <li className="mx-auto md:mx-0 max-w-[250px] bg-white rounded-[10px] shadow-md">
+    <li className="mx-auto max-w-[250px] rounded-[10px] bg-white shadow-md md:mx-0">
       <Link href={props.href}>
         <Image src={props.image} alt={props.title} width={250} height={250} className="rounded-t-[10px]" />
         <div className="pb-2 pl-3">

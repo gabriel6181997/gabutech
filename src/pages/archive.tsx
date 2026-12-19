@@ -42,7 +42,7 @@ const Archive = () => {
       <Title bigTitle variant="box" className="mb-6 text-3xl md:text-4xl">
         {publishedDate}
       </Title>
-      <ul className="flex flex-wrap gap-10 justify-center mt-10">
+      <ul className="mt-10 flex flex-wrap justify-center gap-10">
         {isLoading ? (
           <ReactLoading type="spin" color="#BFDBFE" height={"10%"} width={"10%"} />
         ) : (

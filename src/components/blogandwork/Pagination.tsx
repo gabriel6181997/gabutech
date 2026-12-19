@@ -19,12 +19,12 @@ export const Pagination: FC<Props> = (props) => {
   };
 
   return (
-    <ul className="flex gap-3 justify-center mt-16 text-center">
+    <ul className="mt-16 flex justify-center gap-3 text-center">
       {range(1, Math.ceil(props.totalCount / PER_PAGE)).map((number, index) => {
         return (
           <li
             key={index}
-            className="block w-10 h-10 leading-10 text-center text-blue-300 hover:text-white hover:bg-blue-200 border-2 border-blue-200 transition-colors duration-300"
+            className="block h-10 w-10 border-2 border-blue-200 text-center leading-10 text-blue-300 transition-colors duration-300 hover:bg-blue-200 hover:text-white"
           >
             {pathname.includes("blog") ? <Link href={`/blog/page/${number}`}>{number}</Link> : null}
             {pathname.includes("work") ? <Link href={`/work/page/${number}`}>{number}</Link> : null}
