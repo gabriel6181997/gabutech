@@ -1,23 +1,28 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { TagButton } from "src/components/shared/TagButton";
 import { client } from "src/libs/client";
 import type { Tags } from "src/types/types";
 
+const fetchTags = async (): Promise<Tags> => {
+  try {
+    return await client.get({ endpoint: "tags" });
+  } catch {
+    throw new Error(`タグのデータを取得できませんでした！`);
+  }
+};
+
 export const Tagcard = () => {
   const [tags, setTags] = useState<Tags>();
 
-  const getTags = useCallback(async () => {
-    try {
-      const res: Tags = await client.get({ endpoint: "tags" });
-      setTags(res);
-    } catch {
-      throw new Error(`タグのデータを取得できませんでした！`);
-    }
-  }, []);
-
   useEffect(() => {
-    getTags();
-  }, [getTags]);
+    let isCancelled = false;
+    fetchTags().then((data) => {
+      if (!isCancelled) setTags(data);
+    });
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   return (
     <div>

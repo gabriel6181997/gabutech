@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandwork/Card";
 import { Layout } from "src/components/layouts/Layout";
@@ -7,35 +7,48 @@ import { Title } from "src/components/layouts/Title";
 import { client } from "src/libs/client";
 import type { Blog, Blogs, Work, Works } from "src/types/types";
 
+type FetchedPosts = {
+  publishedDate: string;
+  posts: (Blog | Work)[];
+};
+
+const fetchPostsByDate = async (publishedDate: string): Promise<(Blog | Work)[]> => {
+  try {
+    const blogData: Blogs = await client.get({
+      endpoint: "blogs",
+      queries: { limit: 1000, filters: `publishedAt[contains]${publishedDate}` },
+    });
+
+    const workData: Works = await client.get({
+      endpoint: "works",
+      queries: { limit: 1000, filters: `publishedAt[contains]${publishedDate}` },
+    });
+
+    return [...blogData.contents, ...workData.contents];
+  } catch {
+    throw new Error(`記事の情報を取得できませんでした！`);
+  }
+};
+
 const Archive = () => {
-  const [postInfo, setPostInfo] = useState<Blog[] | Work[]>([]);
   const router = useRouter();
-  const publishedDate = router.query.publishedAt;
-  const [isLoading, setIsLoading] = useState(true);
-
-  const getPostInfo = useCallback(async () => {
-    try {
-      const blogData: Blogs = await client.get({
-        endpoint: "blogs",
-        queries: { limit: 1000, filters: `publishedAt[contains]${publishedDate}` },
-      });
-
-      const workData: Works = await client.get({
-        endpoint: "works",
-        queries: { limit: 1000, filters: `publishedAt[contains]${publishedDate}` },
-      });
-
-      const data = [...blogData.contents, ...workData.contents];
-      setPostInfo(data);
-    } catch {
-      throw new Error(`記事の情報を取得できませんでした！`);
-    }
-    setIsLoading(false);
-  }, [publishedDate]);
+  const publishedDate = typeof router.query.publishedAt === "string" ? router.query.publishedAt : "";
+  const [fetched, setFetched] = useState<FetchedPosts>();
 
   useEffect(() => {
-    getPostInfo();
-  }, [getPostInfo]);
+    if (!router.isReady || !publishedDate) return;
+    let isCancelled = false;
+    fetchPostsByDate(publishedDate).then((posts) => {
+      if (!isCancelled) setFetched({ publishedDate, posts });
+    });
+    return () => {
+      isCancelled = true;
+    };
+  }, [router.isReady, publishedDate]);
+
+  // 今の publishedDate の結果がまだ届いていない間はローディング中とする
+  const isLoading = !router.isReady || (publishedDate !== "" && fetched?.publishedDate !== publishedDate);
+  const postInfo = fetched?.publishedDate === publishedDate ? fetched.posts : [];
 
   return (
     <Layout>
