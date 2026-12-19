@@ -1,6 +1,6 @@
 import { defineConfig } from "vitest/config";
 
-// 日付の表示がテストを動かすマシンのタイムゾーンで変わらないように、UTC に固定する
+// 本番（Vercel）と同じ UTC で動かし、テストを動かすマシンのタイムゾーンで結果が変わらないようにする
 process.env.TZ = "UTC";
 
 export default defineConfig({
