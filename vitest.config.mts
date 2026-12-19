@@ -11,21 +11,20 @@ export default defineConfig({
   test: {
     projects: [
       {
-        // 関数や API Routes のテストは Node で動かす
+        // 関数や API Routes のテスト（.ts）は Node で動かす
         extends: true,
         test: {
           name: "unit",
           include: ["tests/**/*.test.ts"],
-          exclude: ["tests/components/**"],
           environment: "node",
         },
       },
       {
-        // コンポーネントのテストはブラウザの代わりに jsdom で動かす
+        // コンポーネントやページを描画するテスト（.tsx）は、ブラウザの代わりに jsdom で動かす
         extends: true,
         test: {
           name: "components",
-          include: ["tests/components/**/*.test.tsx"],
+          include: ["tests/**/*.test.tsx"],
           environment: "jsdom",
           setupFiles: ["tests/setup/components.ts"],
         },
