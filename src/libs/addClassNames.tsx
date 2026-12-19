@@ -1,4 +1,5 @@
 import type { CheerioAPI } from "cheerio";
+import * as cheerio from "cheerio";
 import hljs from "highlight.js";
 
 export const addClassNames = ($: CheerioAPI) => {
@@ -39,4 +40,9 @@ export const addClassNames = ($: CheerioAPI) => {
   });
 
   return $;
+};
+
+/** microCMS のリッチエディタの HTML に表示用のクラスを付けて返す */
+export const toStyledHtml = (html: string) => {
+  return addClassNames(cheerio.load(html)).html();
 };

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { TagButton } from "src/components/shared/TagButton";
 import { fetchTags } from "src/libs/apiClient";
