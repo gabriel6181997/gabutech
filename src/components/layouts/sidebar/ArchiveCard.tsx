@@ -27,7 +27,7 @@ const fetchPostDates = async (): Promise<DateInfoContent[]> => {
   }
 };
 
-export const Archivecard = () => {
+export const ArchiveCard = () => {
   const [postInfo, setPostInfo] = useState<DateInfoContent[]>([]);
 
   useEffect(() => {

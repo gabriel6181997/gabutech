@@ -91,7 +91,7 @@ export type Tag = {
   updatedAt: string;
 };
 
-export type ProfileCard = {
+export type ProfileCardType = {
   createdAt: string;
   github: string;
   profileimage: Image;

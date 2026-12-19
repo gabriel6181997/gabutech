@@ -11,7 +11,7 @@ const fetchTags = async (): Promise<Tags> => {
   }
 };
 
-export const Tagcard = () => {
+export const TagCard = () => {
   const [tags, setTags] = useState<Tags>();
 
   useEffect(() => {

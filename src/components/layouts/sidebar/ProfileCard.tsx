@@ -5,14 +5,14 @@ import { GitHubSvg } from "src/components/icons/svg/GitHubSvg";
 import { LinkedInSvg } from "src/components/icons/svg/LinkedInSvg";
 import { MoreButton } from "src/components/shared/MoreButton";
 import { client } from "src/libs/client";
-import type { ProfileCard } from "src/types/types";
+import type { ProfileCardType } from "src/types/types";
 
-export const Profilecard = memo(() => {
-  const [info, setInfo] = useState<ProfileCard>();
+export const ProfileCard = memo(() => {
+  const [info, setInfo] = useState<ProfileCardType>();
 
   const getInfo = useCallback(async () => {
     try {
-      const res: ProfileCard = await client.get({ endpoint: "profilecard" });
+      const res: ProfileCardType = await client.get({ endpoint: "profilecard" });
       setInfo(res);
     } catch {
       throw new Error(`ブログ運営者の情報のデータを取得できませんでした！`);
@@ -67,4 +67,4 @@ export const Profilecard = memo(() => {
   );
 });
 
-Profilecard.displayName = "Profilecard";
+ProfileCard.displayName = "ProfileCard";
