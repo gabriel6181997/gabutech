@@ -1,42 +1,58 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+[![Gabutech](./public/img/readme.png)](https://gabutech.vercel.app)
 
-## Getting Started
+## 紹介
 
-First, set the microCMS credentials. Copy `.env.example` to `.env.local` and fill in the values:
+こちらは、ガブリエルが AI と Web 開発について発信するテックブログ「[Gabutech](https://gabutech.vercel.app)」のソースコードです。ブログ記事のほかに、制作したプロダクトも紹介しています。記事などのコンテンツは microCMS で管理しています。
+
+## 使用技術
+
+- [React](https://ja.react.dev/)
+- [Next.js](https://nextjs.org/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [microCMS](https://microcms.io/)
+- [Vitest](https://vitest.dev/) / [Testing Library](https://testing-library.com/)（単体・コンポーネントテスト）
+- [Playwright](https://playwright.dev/)（E2E テスト）
+
+## 開発手順
+
+Node.js 26 と Yarn（v1）を使用しています。
+
+### 1. 環境変数を設定する
+
+`.env.example` を `.env.local` にコピーし、microCMS の接続情報を入れます。
 
 ```bash
 cp .env.example .env.local
 ```
 
-These variables are used only on the server (`getStaticProps` and API routes), so the API key is never sent to the browser. On Vercel, set the same variables in Project Settings → Environment Variables.
+| 変数名                    | 内容                        |
+| ------------------------- | --------------------------- |
+| `MICROCMS_SERVICE_DOMAIN` | microCMS のサービスドメイン |
+| `MICROCMS_API_KEY`        | microCMS の API キー        |
 
-Then, run the development server:
+API キーをブラウザに渡さないため、変数名に `NEXT_PUBLIC_` を付けないでください。Vercel では、Project Settings → Environment Variables に同じ名前で登録します。
+
+### 2. 起動する
 
 ```bash
-npm run dev
-# or
-yarn dev
+yarn install
+yarn dev                  # 開発用（http://localhost:3000）
+yarn build && yarn start  # 本番確認用
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. テストとコードチェック
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+```bash
+yarn test      # 単体・コンポーネントテスト（変更を監視して再実行）
+yarn test:run  # 単体・コンポーネントテスト（1回だけ実行）
+yarn test:e2e  # E2E テスト（ビルドと起動も自動で行う）
+yarn lint      # ESLint
+yarn fix       # ESLint と Prettier による自動修正
+```
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.tsx`.
+E2E テストを初めて実行するときは、先にブラウザを入れてください。E2E テストは microCMS の実際のデータを読むので、環境変数の設定も必要です。
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```bash
+npx playwright install chromium
+```
