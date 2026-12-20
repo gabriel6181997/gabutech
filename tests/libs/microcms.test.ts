@@ -1,0 +1,111 @@
+import { client } from "src/libs/client";
+import {
+  getLatestPosts,
+  getPostDates,
+  getPostsByMonth,
+  getPostsByTag,
+  getPostsPage,
+  searchPosts,
+} from "src/libs/microcms";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+// 本物の microCMS には接続しない（API キーの環境変数もいらない）
+vi.mock("src/libs/client", () => {
+  return { client: { get: vi.fn() } };
+});
+
+const mockedGet = vi.mocked(client.get);
+
+/** エンドポイントごとに、"blogs-1" のような id の記事を1件返すようにする */
+const mockOnePostPerEndpoint = () => {
+  mockedGet.mockImplementation(async ({ endpoint }) => {
+    return { contents: [{ id: `${endpoint}-1` }] };
+  });
+};
+
+afterEach(() => {
+  vi.resetAllMocks();
+});
+
+describe("getPostsPage", () => {
+  it.each([
+    [1, 0],
+    [2, 9],
+    [3, 18],
+  ])("%i ページ目は offset %i から9件取得する", async (page, offset) => {
+    mockedGet.mockResolvedValue({ contents: [] });
+
+    await getPostsPage("blogs", page);
+
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { offset, limit: 9 } });
+  });
+});
+
+describe("getLatestPosts", () => {
+  it("新しい順に指定した件数を取得する", async () => {
+    mockedGet.mockResolvedValue({ contents: [] });
+
+    await getLatestPosts("works", 3);
+
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries: { limit: 3, orders: "-publishedAt" } });
+  });
+});
+
+describe("getPostsByTag", () => {
+  it("タグを含む記事を、ブログと作品の両方から取得してまとめる", async () => {
+    mockOnePostPerEndpoint();
+
+    const posts = await getPostsByTag("tag-1");
+
+    const queries = { filters: "tags[contains]tag-1" };
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries });
+    expect(posts).toEqual([{ id: "blogs-1" }, { id: "works-1" }]);
+  });
+});
+
+describe("searchPosts", () => {
+  it("キーワードで、ブログと作品の両方を検索してまとめる", async () => {
+    mockOnePostPerEndpoint();
+
+    const posts = await searchPosts("TypeScript");
+
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { q: "TypeScript" } });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries: { q: "TypeScript" } });
+    expect(posts).toEqual([{ id: "blogs-1" }, { id: "works-1" }]);
+  });
+});
+
+describe("getPostsByMonth", () => {
+  it("日本時間でその月に公開された記事を、ブログと作品の両方から取得する", async () => {
+    mockOnePostPerEndpoint();
+
+    const posts = await getPostsByMonth("2026-01");
+
+    const filters =
+      "publishedAt[greater_than]2025-12-31T14:59:59.999Z[and]publishedAt[less_than]2026-01-31T15:00:00.000Z";
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { limit: 1000, filters } });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries: { limit: 1000, filters } });
+    expect(posts).toEqual([{ id: "blogs-1" }, { id: "works-1" }]);
+  });
+
+  it("正しい年月でなければ、microCMS を呼ばずに例外を投げる", () => {
+    expect(() => {
+      return getPostsByMonth("2026-13");
+    }).toThrow();
+    expect(mockedGet).not.toHaveBeenCalled();
+  });
+});
+
+describe("getPostDates", () => {
+  it("全記事の id と公開日だけを、ブログと作品の両方から取得してまとめる", async () => {
+    mockOnePostPerEndpoint();
+
+    const dates = await getPostDates();
+
+    const queries = { limit: 1000, fields: "id,publishedAt" };
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries });
+    expect(dates).toEqual([{ id: "blogs-1" }, { id: "works-1" }]);
+  });
+});

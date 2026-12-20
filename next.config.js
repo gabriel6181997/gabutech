@@ -1,6 +1,9 @@
 module.exports = {
   reactStrictMode: true,
+  // next dev が AGENTS.md に自動生成のブロックを書き込まないようにする
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
-    domains: ["images.microcms-assets.io"],
+    remotePatterns: [{ protocol: "https", hostname: "images.microcms-assets.io" }],
   },
 };

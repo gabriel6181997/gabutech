@@ -1,49 +1,52 @@
 import type { NextPage } from "next";
-import { useRouter } from "next/dist/client/router";
-import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
 import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandwork/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import { client } from "src/libs/client";
-import type { Blog, Blogs, Work, Works } from "src/types/types";
+import { fetchSearchResults } from "src/libs/apiClient";
+import type { Blog, Work } from "src/types/types";
+
+type FetchedResults = {
+  keyword: string;
+  results: (Blog | Work)[];
+};
 
 const ResultsPage: NextPage = () => {
   const router = useRouter();
-  const searchKeyword = router.query.keyword;
-  const [results, setResults] = useState<Blog[] | Work[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  const getInfo = useCallback(async () => {
-    try {
-      const blogData: Blogs = await client.get({
-        endpoint: `blogs?q=${searchKeyword}`,
-      });
-      const workData: Works = await client.get({
-        endpoint: `works?q=${searchKeyword}`,
-      });
-      const data = [...blogData.contents, ...workData.contents];
-      setResults(data);
-    } catch (e) {
-      throw new Error(`記事の情報を取得できませんでした！`);
-    }
-    setIsLoading(false);
-  }, [searchKeyword]);
+  const searchKeyword = typeof router.query.keyword === "string" ? router.query.keyword : "";
+  const [fetched, setFetched] = useState<FetchedResults>();
 
   useEffect(() => {
-    getInfo();
-  }, [getInfo]);
+    if (!router.isReady || !searchKeyword) return;
+    let isCancelled = false;
+    fetchSearchResults(searchKeyword)
+      .then((results) => {
+        if (!isCancelled) setFetched({ keyword: searchKeyword, results });
+      })
+      .catch((e) => {
+        console.error("記事の情報を取得できませんでした！", e);
+      });
+    return () => {
+      isCancelled = true;
+    };
+  }, [router.isReady, searchKeyword]);
+
+  // 今の検索語の結果がまだ届いていない間はローディング中とする
+  const isLoading = !router.isReady || (searchKeyword !== "" && fetched?.keyword !== searchKeyword);
+  const results = fetched?.keyword === searchKeyword ? fetched.results : [];
 
   return (
     <Layout>
       <Title variant="box" className="text-3xl md:text-4xl" bigTitle>
         {searchKeyword}の検索結果
       </Title>
-      <ul className="flex flex-wrap gap-10 justify-center mt-10">
+      <ul className="mt-10 flex flex-wrap justify-center gap-10">
         {isLoading ? (
           <ReactLoading type="spin" color="#BFDBFE" height={"10%"} width={"10%"} />
-        ) : (results?.length ?? 0) > 0 ? (
-          results?.map((result) => {
+        ) : results.length > 0 ? (
+          results.map((result) => {
             return result.isWork ? (
               <Card
                 key={result.title}

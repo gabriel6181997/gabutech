@@ -43,7 +43,7 @@ export type Top = {
   selfportrait: Image;
   title: string;
   githublink: string;
-  twitterlink: string;
+  linkedInlink: string;
 };
 
 export type AboutType = {
@@ -91,13 +91,15 @@ export type Tag = {
   updatedAt: string;
 };
 
-export type ProfileCard = {
+export type ProfileCardType = {
   createdAt: string;
   github: string;
   profileimage: Image;
   publishedAt: string;
   revisedAt: string;
-  twitter: string;
+  // microCMS のフィールドIDに合わせているため
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  LinkedIn: string;
   updatedAt: string;
 };
 

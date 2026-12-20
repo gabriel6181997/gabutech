@@ -1,4 +1,5 @@
 import type { CheerioAPI } from "cheerio";
+import * as cheerio from "cheerio";
 import hljs from "highlight.js";
 
 export const addClassNames = ($: CheerioAPI) => {
@@ -24,12 +25,12 @@ export const addClassNames = ($: CheerioAPI) => {
 
   $("ul").each((_, element) => {
     $(element).addClass(
-      "py-4 px-8 m-4 bg-blue-50 border border-black border-dashed list-disc dark:bg-gray-800 dark:border-white"
+      "py-4 px-8 m-4 bg-blue-50 border border-black border-dashed list-disc dark:bg-gray-800 dark:border-white",
     );
   });
 
   $("pre").each((_, element) => {
-    $(element).addClass("hljs block bg-blue-100 rounded-sm overflow-x-auto");
+    $(element).addClass("hljs block bg-blue-100 rounded-xs overflow-x-auto");
   });
 
   $("pre code").each((_, element) => {
@@ -37,6 +38,11 @@ export const addClassNames = ($: CheerioAPI) => {
     $(element).html(result.value);
     $(element).addClass("p-2 block");
   });
-  
+
   return $;
+};
+
+/** microCMS のリッチエディタの HTML に表示用のクラスを付けて返す */
+export const toStyledHtml = (html: string) => {
+  return addClassNames(cheerio.load(html)).html();
 };

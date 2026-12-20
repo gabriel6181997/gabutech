@@ -7,10 +7,8 @@ export const ButtonNavigation = () => {
       <ul className="flex">
         {NAVITEMS.map((navitem) => {
           return (
-            <li className="flex-1 p-[6px] font-bold text-center bg-blue-300" key={navitem.title}>
-              <Link href={navitem.link}>
-                <a>{navitem.title}</a>
-              </Link>
+            <li className="flex-1 bg-blue-300 p-[6px] text-center font-bold" key={navitem.title}>
+              <Link href={navitem.link}>{navitem.title}</Link>
             </li>
           );
         })}

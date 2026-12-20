@@ -9,7 +9,7 @@
   "editor.quickSuggestions": { "strings": true },
   "files.encoding": "utf8",
   "files.eol": "\n",
-  "typescript.preferences.importModuleSpecifier": "non-relative",
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "path-autocomplete.pathMappings": { "~": "${folder}/src" },
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "path-autocomplete.pathMappings": { "~": "${folder}/src" }
 }

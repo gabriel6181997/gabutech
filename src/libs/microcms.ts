@@ -1,0 +1,107 @@
+import type { MicroCMSQueries } from "microcms-js-sdk";
+import { client } from "src/libs/client";
+import { getJstMonthRange } from "src/libs/jstMonth";
+import type {
+  AboutType,
+  Blog,
+  Blogs,
+  DateInfo,
+  DateInfoContent,
+  DisclaimerType,
+  PrivacyType,
+  ProfileCardType,
+  Tags,
+  Top,
+  Work,
+  Works,
+} from "src/types/types";
+import type { PostEndpoint } from "src/utils/postutil";
+import { POSTS_PER_PAGE } from "src/utils/postutil";
+
+export type { PostEndpoint } from "src/utils/postutil";
+
+type PostListByEndpoint = { blogs: Blogs; works: Works };
+type PostByEndpoint = { blogs: Blog; works: Work };
+
+// ---------- オブジェクト形式の API ----------
+
+export const getTop = () => {
+  return client.get<Top>({ endpoint: "top" });
+};
+
+export const getAbout = () => {
+  return client.get<AboutType>({ endpoint: "about" });
+};
+
+export const getPrivacy = () => {
+  return client.get<PrivacyType>({ endpoint: "privacy" });
+};
+
+export const getDisclaimer = () => {
+  return client.get<DisclaimerType>({ endpoint: "disclaimer" });
+};
+
+export const getProfileCard = () => {
+  return client.get<ProfileCardType>({ endpoint: "profilecard" });
+};
+
+// ---------- タグ ----------
+
+export const getTags = () => {
+  return client.get<Tags>({ endpoint: "tags" });
+};
+
+// ---------- 記事（ブログ・作品） ----------
+
+export const getPostList = <E extends PostEndpoint>(endpoint: E, queries: MicroCMSQueries = {}) => {
+  return client.get<PostListByEndpoint[E]>({ endpoint, queries });
+};
+
+export const getPost = <E extends PostEndpoint>(endpoint: E, id: string) => {
+  return client.get<PostByEndpoint[E]>({ endpoint, contentId: id });
+};
+
+/** 新しい順に limit 件の記事を取得する */
+export const getLatestPosts = <E extends PostEndpoint>(endpoint: E, limit: number) => {
+  return getPostList(endpoint, { limit, orders: "-publishedAt" });
+};
+
+/** 一覧ページの page ページ目（1始まり）の記事を取得する */
+export const getPostsPage = <E extends PostEndpoint>(endpoint: E, page: number) => {
+  return getPostList(endpoint, { offset: (page - 1) * POSTS_PER_PAGE, limit: POSTS_PER_PAGE });
+};
+
+/** ブログと作品の両方から、同じ条件で記事を取得してまとめる */
+const getBlogsAndWorks = async (queries: MicroCMSQueries): Promise<(Blog | Work)[]> => {
+  const [blogs, works] = await Promise.all([getPostList("blogs", queries), getPostList("works", queries)]);
+  return [...blogs.contents, ...works.contents];
+};
+
+export const getPostsByTag = (tagId: string) => {
+  return getBlogsAndWorks({ filters: `tags[contains]${tagId}` });
+};
+
+/** publishedMonth は "2026-12" の形式。日本時間でその月に公開された記事を返す */
+export const getPostsByMonth = (publishedMonth: string) => {
+  const { start, end } = getJstMonthRange(publishedMonth);
+  // microCMS の greater_than は「より後」なので、月の始まりちょうどの記事も含めるために 1ms 前を渡す
+  const justBeforeStart = new Date(Date.parse(start) - 1).toISOString();
+  return getBlogsAndWorks({
+    limit: 1000,
+    filters: `publishedAt[greater_than]${justBeforeStart}[and]publishedAt[less_than]${end}`,
+  });
+};
+
+export const searchPosts = (keyword: string) => {
+  return getBlogsAndWorks({ q: keyword });
+};
+
+/** アーカイブ用に、全記事の公開日だけを取得する */
+export const getPostDates = async (): Promise<DateInfoContent[]> => {
+  const queries = { limit: 1000, fields: "id,publishedAt" };
+  const [blogs, works] = await Promise.all([
+    client.get<DateInfo>({ endpoint: "blogs", queries }),
+    client.get<DateInfo>({ endpoint: "works", queries }),
+  ]);
+  return [...blogs.contents, ...works.contents];
+};
