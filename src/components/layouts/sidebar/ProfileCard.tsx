@@ -36,7 +36,7 @@ export const ProfileCard = memo(() => {
           height={150}
         />
         <p className="mt-3 font-bold">ガブリエル</p>
-        <p className="mt-1 text-sm">NAIST M1生・越境駆け出しエンジニア</p>
+        <p className="mt-1 text-sm">AI × プロダクトエンジニア</p>
 
         <hr className="mx-auto mt-5 h-1 w-24 border-0 border-t-2 border-blue-200" />
 
