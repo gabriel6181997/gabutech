@@ -31,6 +31,50 @@ describe("toStyledHtml", () => {
     expect($("pre code").text()).toBe("const answer = 42;");
   });
 
+  it("microCMS が指定した言語で色分けする", () => {
+    // 記事で実際に使った SQL。自動判定だと別の言語と見なされ、select に色が付かなかった
+    const sql = "-- get_author.sql\nselect u.id, count(p.id)::int as post_count\nfrom users u\nwhere u.id = :id::int";
+    const $ = render(`<pre><code class="language-sql">${sql}</code></pre>`);
+
+    expect($("pre code .hljs-keyword").first().text()).toBe("select");
+    expect($("pre code").hasClass("language-sql")).toBe(true);
+  });
+
+  it("知らない言語が指定されたときは、自動判定で色分けする", () => {
+    const $ = render('<pre><code class="language-unknownlang">const answer = 42;</code></pre>');
+
+    expect($("pre code span[class^='hljs-']").length).toBeGreaterThan(0);
+    expect($("pre code").text()).toBe("const answer = 42;");
+  });
+
+  it("コードブロックの背景を濃い色にする", () => {
+    const $ = render("<pre><code>const answer = 42;</code></pre>");
+
+    expect($("pre").hasClass("bg-blue-100")).toBe(false);
+    expect($("pre").hasClass("bg-[#1e2433]")).toBe(true);
+  });
+
+  it("インラインコードに背景と等幅フォントを付ける", () => {
+    const $ = render("<p><code>tsconfig.json</code>に登録します。</p><pre><code>const a = 1;</code></pre>");
+
+    expect($("p code").hasClass("font-mono")).toBe(true);
+    expect($("p code").hasClass("bg-[rgba(33,90,160,0.07)]")).toBe(true);
+  });
+
+  it("コードブロックの中の code には、インラインコードのクラスを付けない", () => {
+    const $ = render("<pre><code>const a = 1;</code></pre>");
+
+    expect($("pre code").hasClass("bg-[rgba(33,90,160,0.07)]")).toBe(false);
+  });
+
+  it("リンクを青色と下線で表示する", () => {
+    const $ = render('<p><a href="https://example.com">Reylo</a></p>');
+
+    expect($("a").hasClass("text-[#0f83fd]")).toBe(true);
+    expect($("a").hasClass("underline")).toBe(true);
+    expect($("a").attr("href")).toBe("https://example.com");
+  });
+
   describe("テーブル", () => {
     // microCMS のリッチエディタは、セルの中身を <p> で囲んだ HTML を返す
     const TABLE_HTML =

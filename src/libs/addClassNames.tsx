@@ -46,14 +46,34 @@ export const addClassNames = ($: CheerioAPI) => {
     );
   });
 
+  // 文字の色分けは globals.css の .hljs-* で付ける。ここでは背景と余白だけを決める
   $("pre").each((_, element) => {
-    $(element).addClass("hljs block bg-blue-100 rounded-xs overflow-x-auto");
+    $(element).addClass("hljs block mb-4 bg-[#1e2433] rounded-md overflow-x-auto");
   });
 
   $("pre code").each((_, element) => {
-    const result = hljs.highlightAuto($(element).text());
+    // microCMS は選んだ言語を language-xxx のクラスで渡す。自動判定はよく外れるので、指定があればそれを使う
+    const text = $(element).text();
+    const language = $(element)
+      .attr("class")
+      ?.match(/language-(\S+)/)?.[1];
+    const result =
+      language && hljs.getLanguage(language) ? hljs.highlight(text, { language }) : hljs.highlightAuto(text);
     $(element).html(result.value);
-    $(element).addClass("p-2 block");
+    $(element).addClass("block px-5 py-4 font-mono text-sm leading-relaxed");
+  });
+
+  // コードブロックの中の code は上で整えるので、文中のコードだけを対象にする
+  $("code")
+    .not("pre code")
+    .each((_, element) => {
+      $(element).addClass("rounded bg-[rgba(33,90,160,0.07)] px-1.5 py-0.5 font-mono text-[0.85em] text-gray-800");
+    });
+
+  // globals.css でリンクの色と下線を消しているので、本文のリンクだけ見分けられるようにする。
+  // 長い URL がはみ出さないよう、途中で折り返せるようにもする
+  $("a").each((_, element) => {
+    $(element).addClass("text-[#0f83fd] underline underline-offset-2 break-words hover:no-underline");
   });
 
   return $;
