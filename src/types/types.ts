@@ -49,7 +49,6 @@ export type Top = {
 export type AboutType = {
   conclusion: string;
   fieldId: string;
-  history: History[];
   shortdescription: string;
   skill: string;
   thumbnail: Image;
@@ -57,14 +56,6 @@ export type AboutType = {
   publishedAt: string;
   revisedAt: string;
   updatedAt: string;
-};
-
-export type History = {
-  description: string;
-  fieldId: string;
-  month?: string;
-  title: string;
-  year: string;
 };
 
 export type TableOfContent = {
