@@ -64,3 +64,73 @@
     }
   }
 }
+
+/*
+  記事のコードブロックの色分け（src/libs/addClassNames.tsx で highlight.js が付けるクラス）。
+  Zenn に近い濃い背景向けの配色。背景色は addClassNames.tsx 側で付けている
+*/
+@layer components {
+  .hljs {
+    color: #e5e7eb;
+  }
+
+  .hljs-comment,
+  .hljs-quote {
+    color: #8b98a8;
+    font-style: italic;
+  }
+
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-literal,
+  .hljs-doctag {
+    color: #c792ea;
+  }
+
+  .hljs-string,
+  .hljs-regexp,
+  .hljs-addition,
+  .hljs-symbol {
+    color: #c3e88d;
+  }
+
+  .hljs-number {
+    color: #f78c6c;
+  }
+
+  .hljs-attr,
+  .hljs-attribute,
+  .hljs-property,
+  .hljs-section,
+  .hljs-selector-class,
+  .hljs-selector-id {
+    color: #82aaff;
+  }
+
+  .hljs-title,
+  .hljs-built_in,
+  .hljs-type {
+    color: #ffcb6b;
+  }
+
+  .hljs-variable,
+  .hljs-template-variable,
+  .hljs-deletion,
+  .hljs-name {
+    color: #f07178;
+  }
+
+  .hljs-operator,
+  .hljs-meta,
+  .hljs-link {
+    color: #89ddff;
+  }
+
+  .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .hljs-strong {
+    font-weight: bold;
+  }
+}
