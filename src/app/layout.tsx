@@ -2,20 +2,23 @@ import "src/styles/globals.css";
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { DEFAULT_OG_IMAGE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TWITTER_HANDLE } from "src/utils/siteutil";
 
 // App Router のページ共通の <head>。Pages Router 側は引き続き src/pages/_app.tsx の内容が使われる。
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gabutech.vercel.app"),
-  title: "Gabutech",
-  description: "ガブリエルの自己紹介・ブログ・プロダクト紹介のまとめサイト",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
   openGraph: {
-    url: "https://gabutech.vercel.app/",
-    images: [{ url: "/img/logo.png", alt: "Gabutech" }],
+    type: "website",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    images: [{ url: DEFAULT_OG_IMAGE_URL, alt: SITE_NAME }],
   },
   twitter: {
     card: "summary",
-    creator: "@gabu_ITengineer",
-    site: "https://gabutech.vercel.app/",
+    creator: TWITTER_HANDLE,
+    site: TWITTER_HANDLE,
   },
 };
 

@@ -1,4 +1,6 @@
+import Head from "next/head";
 import Image from "next/image";
+import { generateNextSeo } from "next-seo/pages";
 import type { FC } from "react";
 import { BiTime } from "react-icons/bi";
 import { MdOutlineAutorenew } from "react-icons/md";
@@ -8,10 +10,15 @@ import { Title } from "src/components/layouts/Title";
 import { Tag } from "src/components/shared/Tag";
 import { fixDateFormat } from "src/libs/fixDateFormat";
 import type { PostDetailProps } from "src/libs/postPages";
+import { createPostSeo } from "src/libs/postSeo";
 
 export const PostDetail: FC<PostDetailProps> = (props) => {
   return (
     <Layout>
+      {/* _app.tsx のサイト共通の内容を、記事の内容で上書きする（next-seo のタグは key で重複を除かれる） */}
+      <Head>
+        {generateNextSeo(createPostSeo({ post: props.post, url: props.url, description: props.description }))}
+      </Head>
       <Title bigTitle variant="box" className="mb-6 text-3xl md:text-4xl">
         {props.post.title}
       </Title>
