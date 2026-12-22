@@ -91,6 +91,15 @@ describe("getPostDetailProps", () => {
     expect(result).toHaveProperty("props.tableOfContents", [{ text: "", id: "empty", level: "h2" }]);
   });
 
+  it("本文が空の記事（microCMS は content を返さない）も、空の本文としてページを生成する", async () => {
+    mockedGetPost.mockResolvedValue({ id: "post-1", title: "記事" } as Blog);
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.tableOfContents", []);
+    expect(result).toHaveProperty("props.parsedHtml");
+  });
+
   it("存在しない記事（microCMS の 404）は notFound にする", async () => {
     mockedGetPost.mockRejectedValue(createMicroCMSError(404));
 

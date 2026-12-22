@@ -50,7 +50,7 @@ export const getPostDetailProps = async (
   try {
     const post = await getPost(endpoint, id);
     return {
-      props: { post, ...parsePostContent(post.content) },
+      props: { post, ...parsePostContent(post.content ?? "") },
       revalidate: REVALIDATE_SECONDS,
     };
   } catch (e) {

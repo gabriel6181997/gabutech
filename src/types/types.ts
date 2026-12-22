@@ -15,7 +15,8 @@ export type Blog = {
   };
   tags?: Tag[];
   image: Image;
-  content: string;
+  // 本文が空の記事では、microCMS はこのフィールドを返さない
+  content?: string;
   createdAt: string;
   id: string;
   isWork: boolean;
@@ -123,7 +124,8 @@ export type DateInfoContent = {
 };
 
 export type Work = {
-  content: string;
+  // 本文が空の記事では、microCMS はこのフィールドを返さない
+  content?: string;
   createdAt: string;
   id: string;
   isWork: boolean;
