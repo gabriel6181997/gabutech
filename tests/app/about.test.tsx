@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import AboutPage from "src/app/about/page";
+import { CAREER_CHAPTERS } from "src/components/about/careerChapters";
 import { getAbout } from "src/libs/microcms";
 import type { AboutType } from "src/types/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -17,10 +18,6 @@ vi.mock("next/image", () => {
 const ABOUT = {
   thumbnail: { url: "https://images.example.com/about.png", width: 1200, height: 900 },
   shortdescription: "<p>はじめまして。</p>",
-  history: [
-    { fieldId: "history", year: "1997", month: "6", title: "誕生", description: "香港で生まれる。" },
-    { fieldId: "history", year: "現在", month: "", title: "勉強中", description: "プログラミングを勉強中。" },
-  ],
   skill: "<ul><li>TypeScript</li></ul>",
   conclusion: "<p>よろしくお願いします。</p>",
 } as AboutType;
@@ -59,37 +56,49 @@ describe("About ページ", () => {
     expect(thumbnail).toHaveAttribute("height", "300");
   });
 
-  it("経歴を「年.月」の形で並べる", async () => {
+  it("経歴は microCMS ではなくコードのデータから、章ごとに並べる", async () => {
     vi.mocked(getAbout).mockResolvedValue(ABOUT);
 
     await renderAboutPage();
 
-    expect(screen.getByText("1997.6")).toBeInTheDocument();
-    expect(screen.getByText("誕生")).toBeInTheDocument();
-    expect(screen.getByText("香港で生まれる。")).toBeInTheDocument();
+    const chapterHeadings = screen.getAllByRole("heading", { level: 3 });
+    expect(
+      chapterHeadings.map((heading) => {
+        return heading.textContent;
+      }),
+    ).toEqual(
+      CAREER_CHAPTERS.map((chapter) => {
+        return chapter.title;
+      }),
+    );
+    const eventCount = CAREER_CHAPTERS.reduce((count, chapter) => {
+      return count + chapter.events.length;
+    }, 0);
+    expect(screen.getAllByRole("heading", { level: 4 })).toHaveLength(eventCount);
   });
 
-  it.each([
-    ["空文字のとき", ""],
-    ["ないとき", undefined],
-  ])("月が%sは、年だけを表示し「.」を付けない", async (_, month) => {
-    vi.mocked(getAbout).mockResolvedValue({
-      ...ABOUT,
-      history: [{ fieldId: "history", year: "2020", month, title: "Web制作をスタート", description: "" }],
-    });
-
-    await renderAboutPage();
-
-    expect(screen.getByText("2020")).toBeInTheDocument();
-    expect(screen.queryByText("2020.")).not.toBeInTheDocument();
-  });
-
-  it("「現在」の経歴には、年のあとに「.」を付けない", async () => {
+  it("経歴に日付・分類・タイトル・説明を表示し、期間は終わりの年月も出す", async () => {
     vi.mocked(getAbout).mockResolvedValue(ABOUT);
 
     await renderAboutPage();
 
-    expect(screen.getByText("現在")).toBeInTheDocument();
-    expect(screen.queryByText("現在.")).not.toBeInTheDocument();
+    const item = screen.getByRole("heading", { level: 4, name: "早稲田大学 商学部へ交換留学" }).closest("li");
+    expect(item).not.toBeNull();
+    const scope = within(item as HTMLElement);
+    expect(scope.getByText("2017.9")).toBeInTheDocument();
+    expect(scope.getByText("– 2018.8")).toBeInTheDocument();
+    expect(scope.getByText("学び")).toBeInTheDocument();
+    expect(scope.getByText(/組織行動論や貿易慣習論/)).toBeInTheDocument();
+  });
+
+  it("最後の経歴は「NOW」として「いま」の分類で表示する", async () => {
+    vi.mocked(getAbout).mockResolvedValue(ABOUT);
+
+    await renderAboutPage();
+
+    const items = screen.getAllByRole("heading", { level: 4 });
+    const lastItem = within(items[items.length - 1].closest("li") as HTMLElement);
+    expect(lastItem.getByText("NOW")).toBeInTheDocument();
+    expect(lastItem.getByText("いま")).toBeInTheDocument();
   });
 });
