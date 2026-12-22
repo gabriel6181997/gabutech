@@ -3,6 +3,7 @@ import "src/styles/globals.css";
 import type { AppProps } from "next/app";
 import Head from "next/head";
 import { generateNextSeo } from "next-seo/pages";
+import { DEFAULT_OG_IMAGE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TWITTER_HANDLE } from "src/utils/siteutil";
 
 // eslint-disable-next-line react/destructuring-assignment
 const MyApp = ({ Component, pageProps }: AppProps) => {
@@ -10,15 +11,17 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
     <>
       <Head>
         {generateNextSeo({
-          title: "Gabutech",
-          description: "ガブリエルの自己紹介・ブログ・プロダクト紹介のまとめサイト",
+          title: SITE_NAME,
+          description: SITE_DESCRIPTION,
           openGraph: {
-            url: `https://gabutech.vercel.app/`,
-            images: [{ url: "/img/logo.png", alt: "Gabutech" }],
+            type: "website",
+            url: `${SITE_URL}/`,
+            siteName: SITE_NAME,
+            images: [{ url: DEFAULT_OG_IMAGE_URL, alt: SITE_NAME }],
           },
           twitter: {
-            handle: "@gabu_ITengineer",
-            site: "https://gabutech.vercel.app/",
+            handle: TWITTER_HANDLE,
+            site: TWITTER_HANDLE,
             cardType: "summary",
           },
         })}

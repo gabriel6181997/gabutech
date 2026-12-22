@@ -100,6 +100,47 @@ describe("getPostDetailProps", () => {
     expect(result).toHaveProperty("props.parsedHtml");
   });
 
+  it("ブログと作品で、それぞれの記事の絶対 URL を返す", async () => {
+    mockedGetPost.mockResolvedValue(createPost("<p>本文</p>"));
+
+    expect(await getPostDetailProps("blogs", "post-1")).toHaveProperty(
+      "props.url",
+      "https://gabutech.vercel.app/blog/post-1",
+    );
+    expect(await getPostDetailProps("works", "post-1")).toHaveProperty(
+      "props.url",
+      "https://gabutech.vercel.app/work/post-1",
+    );
+  });
+
+  it("説明文は、見出しと表を除いた本文の段落から作る", async () => {
+    mockedGetPost.mockResolvedValue(
+      createPost(
+        "<h2>はじめに</h2><p>1つ目の段落。</p><table><tbody><tr><td><p>セル</p></td></tr></tbody></table><p>2つ目の\n段落。</p>",
+      ),
+    );
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.description", "1つ目の段落。 2つ目の 段落。");
+  });
+
+  it("説明文は120文字で切り、「…」を付ける", async () => {
+    mockedGetPost.mockResolvedValue(createPost(`<p>${"あ".repeat(130)}</p>`));
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.description", `${"あ".repeat(120)}…`);
+  });
+
+  it("本文に段落がないときは、サイトの説明文を使う", async () => {
+    mockedGetPost.mockResolvedValue({ id: "post-1", title: "記事" } as Blog);
+
+    const result = await getPostDetailProps("blogs", "post-1");
+
+    expect(result).toHaveProperty("props.description", "ガブリエルの自己紹介・ブログ・プロダクト紹介のまとめサイト");
+  });
+
   it("存在しない記事（microCMS の 404）は notFound にする", async () => {
     mockedGetPost.mockRejectedValue(createMicroCMSError(404));
 

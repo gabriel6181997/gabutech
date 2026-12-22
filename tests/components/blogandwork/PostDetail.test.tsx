@@ -27,6 +27,8 @@ const renderPostDetail = (props: { tableOfContents?: TableOfContentsType; parsed
       post={post}
       tableOfContents={props.tableOfContents ?? TABLE_OF_CONTENTS}
       parsedHtml={props.parsedHtml ?? '<h2 id="intro">はじめに</h2><p>本文です。</p>'}
+      url="https://gabutech.vercel.app/blog/a"
+      description="本文です。"
     />,
   );
 };
