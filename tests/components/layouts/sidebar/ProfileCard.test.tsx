@@ -52,6 +52,15 @@ describe("ProfileCard", () => {
     );
   });
 
+  it("名前と肩書きを表示する", () => {
+    mockedFetchProfileCard.mockReturnValue(new Promise(() => {}));
+
+    render(<ProfileCard />);
+
+    expect(screen.getByText("ガブリエル")).toBeInTheDocument();
+    expect(screen.getByText("AI × プロダクトエンジニア")).toBeInTheDocument();
+  });
+
   it("「MORE」から About ページに移動できる", () => {
     mockedFetchProfileCard.mockReturnValue(new Promise(() => {}));
 
