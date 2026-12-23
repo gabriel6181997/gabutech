@@ -40,10 +40,28 @@ export const addClassNames = ($: CheerioAPI) => {
     $(element).addClass("min-w-36 border border-gray-300 px-3 py-2 align-top");
   });
 
-  $("ul").each((_, element) => {
-    $(element).addClass(
-      "py-4 px-8 m-4 bg-blue-50 border border-black border-dashed list-disc dark:bg-gray-800 dark:border-white",
-    );
+  // 入れ子の箇条書きまで枠で囲むと枠が二重になるので、枠を付けるのは一番外側だけにする
+  $("ul")
+    .not("li ul")
+    .each((_, element) => {
+      $(element).addClass(
+        "py-4 px-8 m-4 bg-blue-50 border border-black border-dashed list-disc dark:bg-gray-800 dark:border-white",
+      );
+    });
+
+  $("li ul").each((_, element) => {
+    $(element).addClass("mt-1 pl-6 list-[circle]");
+  });
+
+  // Tailwind CSS の初期スタイルがリストの番号を消すので、ここで表示し直す
+  $("ol")
+    .not("li ol")
+    .each((_, element) => {
+      $(element).addClass("mb-4 pl-8 list-decimal");
+    });
+
+  $("li ol").each((_, element) => {
+    $(element).addClass("mt-1 pl-6 list-decimal");
   });
 
   // 文字の色分けは globals.css の .hljs-* で付ける。ここでは背景と余白だけを決める

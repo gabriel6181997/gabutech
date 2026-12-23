@@ -75,6 +75,38 @@ describe("toStyledHtml", () => {
     expect($("a").attr("href")).toBe("https://example.com");
   });
 
+  describe("リスト", () => {
+    it("番号付きリストに番号を表示する", () => {
+      const $ = render("<ol><li>React</li><li>OWASP</li></ol>");
+
+      expect($("ol").hasClass("list-decimal")).toBe(true);
+      expect($("ol").hasClass("pl-8")).toBe(true);
+    });
+
+    it("箇条書きを点線の枠で囲む", () => {
+      const $ = render("<ul><li>項目</li></ul>");
+
+      expect($("ul").hasClass("border-dashed")).toBe(true);
+      expect($("ul").hasClass("list-disc")).toBe(true);
+    });
+
+    it("入れ子の箇条書きには枠を付けない", () => {
+      const $ = render("<ul><li>読者が今日できること<ul><li>HTML</li></ul></li></ul>");
+
+      expect($("body > ul").hasClass("border-dashed")).toBe(true);
+      expect($("li ul").hasClass("border-dashed")).toBe(false);
+      expect($("li ul").hasClass("bg-blue-50")).toBe(false);
+      expect($("li ul").hasClass("list-[circle]")).toBe(true);
+    });
+
+    it("入れ子の番号付きリストにも番号を表示する", () => {
+      const $ = render("<ul><li>手順<ol><li>一つ目</li></ol></li></ul>");
+
+      expect($("li ol").hasClass("list-decimal")).toBe(true);
+      expect($("li ol").hasClass("border-dashed")).toBe(false);
+    });
+  });
+
   describe("テーブル", () => {
     // microCMS のリッチエディタは、セルの中身を <p> で囲んだ HTML を返す
     const TABLE_HTML =
