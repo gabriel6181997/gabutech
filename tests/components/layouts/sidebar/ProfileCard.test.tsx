@@ -16,6 +16,7 @@ const mockedFetchProfileCard = vi.mocked(fetchProfileCard);
 const PROFILE = {
   profileimage: { url: "https://images.example.com/profile.png", width: 150, height: 150 },
   github: "https://github.com/example",
+  title: "AI × ソフトウェアエンジニア",
   // eslint-disable-next-line @typescript-eslint/naming-convention
   LinkedIn: "https://www.linkedin.com/in/example/",
 } as ProfileCardType;
@@ -52,13 +53,28 @@ describe("ProfileCard", () => {
     );
   });
 
-  it("名前と肩書きを表示する", () => {
+  it("名前を表示する", () => {
     mockedFetchProfileCard.mockReturnValue(new Promise(() => {}));
 
     render(<ProfileCard />);
 
     expect(screen.getByText("ガブリエル")).toBeInTheDocument();
-    expect(screen.getByText("AI × プロダクトエンジニア")).toBeInTheDocument();
+  });
+
+  it("肩書きは microCMS の title を表示する", async () => {
+    mockedFetchProfileCard.mockResolvedValue(PROFILE);
+
+    render(<ProfileCard />);
+
+    expect(await screen.findByText("AI × ソフトウェアエンジニア")).toBeInTheDocument();
+  });
+
+  it("取得するまでは、肩書きを表示しない（コードに書いた古い肩書きを出さないため）", () => {
+    mockedFetchProfileCard.mockReturnValue(new Promise(() => {}));
+
+    render(<ProfileCard />);
+
+    expect(screen.queryByText(/エンジニア/)).not.toBeInTheDocument();
   });
 
   it("「MORE」から About ページに移動できる", () => {

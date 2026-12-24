@@ -89,6 +89,8 @@ export type ProfileCardType = {
   profileimage: Image;
   publishedAt: string;
   revisedAt: string;
+  // 名前の下に出す肩書き
+  title: string;
   // microCMS のフィールドIDに合わせているため
   // eslint-disable-next-line @typescript-eslint/naming-convention
   LinkedIn: string;
