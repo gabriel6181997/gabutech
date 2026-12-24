@@ -67,6 +67,16 @@ describe("トップページ", () => {
     return screen.getByRole("heading", { level: 2, name: heading }).closest("section") as HTMLElement;
   };
 
+  it("About・Blog・Product の見出しは、下線の幅を固定しない（文字が長いと下線が途中で切れるため）", () => {
+    renderHome();
+
+    for (const name of ["About", "Blog", "Product"]) {
+      const heading = screen.getByRole("heading", { level: 2, name });
+      expect(heading.className).not.toMatch(/max-w-\[/);
+      expect(heading).toHaveClass("w-fit");
+    }
+  });
+
   it("名前をページの見出し（h1）にし、h1 はそれだけにする", () => {
     renderHome();
 

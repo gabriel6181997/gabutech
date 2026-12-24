@@ -62,9 +62,7 @@ const Home: NextPage<Props> = (props) => {
 
         <section className="container my-16 items-center justify-center md:flex md:flex-row-reverse">
           <div className="w-full bg-blue-200 p-6 md:ml-24 md:max-w-[500px] md:p-12">
-            <h2 className="mx-auto max-w-[85px] border-b-4 border-blue-900 text-3xl font-bold md:ml-0 md:max-w-[100px] md:text-4xl">
-              About
-            </h2>
+            <h2 className="mx-auto w-fit border-b-4 border-blue-900 text-3xl font-bold md:ml-0 md:text-4xl">About</h2>
             <article
               className="py-6 text-sm leading-normal md:text-base"
               dangerouslySetInnerHTML={{
@@ -100,7 +98,7 @@ const Home: NextPage<Props> = (props) => {
 
         <section className="bg-blue-200 py-12">
           <div className="container">
-            <Title variant="underlined" className="max-w-[80px] text-center text-3xl md:text-4xl">
+            <Title variant="underlined" className="text-center text-3xl md:text-4xl">
               Blog
             </Title>
             <ul className="flex flex-col gap-6 pt-8 md:flex-row md:justify-center">
@@ -126,7 +124,7 @@ const Home: NextPage<Props> = (props) => {
 
         <section className="py-12">
           <div className="container">
-            <Title variant="underlined" className="max-w-[90px] text-center text-3xl md:text-4xl">
+            <Title variant="underlined" className="text-center text-3xl md:text-4xl">
               Product
             </Title>
 
