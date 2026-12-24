@@ -1,8 +1,8 @@
-[![Gabutech](./public/img/readme.png)](https://gabutech.vercel.app)
+[![Gabutech](./public/img/readme.jpg)](https://gabutech.vercel.app)
 
 ## 紹介
 
-こちらは、ガブリエルが AI と Web 開発について発信するテックブログ「[Gabutech](https://gabutech.vercel.app)」のソースコードです。ブログ記事のほかに、制作したプロダクトも紹介しています。記事などのコンテンツは microCMS で管理しています。
+こちらは、ガブリエルが AI とソフトウェア開発について発信するテックブログ「[Gabutech](https://gabutech.vercel.app)」のソースコードです。ブログ記事のほかに、制作したプロダクトも紹介しています。記事などのコンテンツは microCMS で管理しています。
 
 ## 使用技術
 
