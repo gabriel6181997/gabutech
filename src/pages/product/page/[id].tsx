@@ -1,18 +1,18 @@
 import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
-import { PostList } from "src/components/blogandwork/PostList";
+import { PostList } from "src/components/blogandproduct/PostList";
 import type { PostListProps } from "src/libs/postPages";
 import { getPostListPaths, getPostListProps } from "src/libs/postPages";
 
 export const getStaticPaths: GetStaticPaths = () => {
-  return getPostListPaths("works");
+  return getPostListPaths("product");
 };
 
 export const getStaticProps: GetStaticProps<PostListProps> = (context) => {
-  return getPostListProps("works", context.params?.id);
+  return getPostListProps("product", context.params?.id);
 };
 
-const WorkPageId: NextPage<PostListProps> = (props) => {
-  return <PostList endpoint="works" title="Work" posts={props.posts} />;
+const ProductPageId: NextPage<PostListProps> = (props) => {
+  return <PostList endpoint="product" title="Product" posts={props.posts} />;
 };
 
-export default WorkPageId;
+export default ProductPageId;

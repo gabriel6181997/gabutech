@@ -1,7 +1,7 @@
 import type { GetStaticProps, NextPage } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Card } from "src/components/blogandwork/Card";
+import { Card } from "src/components/blogandproduct/Card";
 import { ButtonNavigation } from "src/components/layouts/ButtonNavigation";
 import { Footer } from "src/components/layouts/Footer";
 import { Header } from "src/components/layouts/Header";
@@ -9,20 +9,20 @@ import { Title } from "src/components/layouts/Title";
 import { MoreButton } from "src/components/shared/MoreButton";
 import { SocialLinks } from "src/components/shared/SocialLinks";
 import { getLatestPosts, getTop } from "src/libs/microcms";
-import type { Blogs, Top, Works } from "src/types/types";
+import type { Blogs, Products, Top } from "src/types/types";
 
 export const getStaticProps: GetStaticProps = async () => {
-  const [data, blogData, workData] = await Promise.all([
+  const [data, blogData, productData] = await Promise.all([
     getTop(),
     getLatestPosts("blogs", 3),
-    getLatestPosts("works", 3),
+    getLatestPosts("product", 3),
   ]);
 
   return {
     props: {
       top: data,
       blogData: blogData,
-      workData: workData,
+      productData: productData,
     },
     revalidate: 60,
   };
@@ -31,7 +31,7 @@ export const getStaticProps: GetStaticProps = async () => {
 type Props = {
   top: Top;
   blogData: Blogs;
-  workData: Works;
+  productData: Products;
 };
 
 const Home: NextPage<Props> = (props) => {
@@ -62,9 +62,7 @@ const Home: NextPage<Props> = (props) => {
 
         <section className="container my-16 items-center justify-center md:flex md:flex-row-reverse">
           <div className="w-full bg-blue-200 p-6 md:ml-24 md:max-w-[500px] md:p-12">
-            <h2 className="mx-auto max-w-[85px] border-b-4 border-blue-900 text-3xl font-bold md:ml-0 md:max-w-[100px] md:text-4xl">
-              About
-            </h2>
+            <h2 className="mx-auto w-fit border-b-4 border-blue-900 text-3xl font-bold md:ml-0 md:text-4xl">About</h2>
             <article
               className="py-6 text-sm leading-normal md:text-base"
               dangerouslySetInnerHTML={{
@@ -100,7 +98,7 @@ const Home: NextPage<Props> = (props) => {
 
         <section className="bg-blue-200 py-12">
           <div className="container">
-            <Title variant="underlined" className="max-w-[80px] text-center text-3xl md:text-4xl">
+            <Title variant="underlined" className="text-center text-3xl md:text-4xl">
               Blog
             </Title>
             <ul className="flex flex-col gap-6 pt-8 md:flex-row md:justify-center">
@@ -126,26 +124,26 @@ const Home: NextPage<Props> = (props) => {
 
         <section className="py-12">
           <div className="container">
-            <Title variant="underlined" className="max-w-[90px] text-center text-3xl md:text-4xl">
-              Work
+            <Title variant="underlined" className="text-center text-3xl md:text-4xl">
+              Product
             </Title>
 
             <ul className="flex flex-col gap-6 pt-8 md:flex-row md:justify-center">
-              {props.workData.contents.map((work, index) => {
+              {props.productData.contents.map((product, index) => {
                 return (
                   <Card
                     key={index}
-                    href={`/work/${work.id}`}
-                    image={work.image.url}
-                    title={work.title}
-                    publishedAt={work.publishedAt}
-                    revisedAt={work.revisedAt}
+                    href={`/product/${product.id}`}
+                    image={product.image.url}
+                    title={product.title}
+                    publishedAt={product.publishedAt}
+                    revisedAt={product.revisedAt}
                   />
                 );
               })}
             </ul>
             <div className="pt-8 text-center">
-              <MoreButton href="/work" />
+              <MoreButton href="/product" />
             </div>
           </div>
         </section>

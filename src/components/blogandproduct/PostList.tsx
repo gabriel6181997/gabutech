@@ -1,6 +1,6 @@
 import type { FC } from "react";
-import { Card } from "src/components/blogandwork/Card";
-import { Pagination } from "src/components/blogandwork/Pagination";
+import { Card } from "src/components/blogandproduct/Card";
+import { Pagination } from "src/components/blogandproduct/Pagination";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import type { PostListProps } from "src/libs/postPages";

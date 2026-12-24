@@ -78,11 +78,11 @@ describe("タグページの画面", () => {
   });
 
   it("タグの記事を、ブログと作品でそれぞれのページへのリンクとして並べる", () => {
-    render(<TagNamePage tag="TypeScript" data={[createPost("a"), createPost("b", { isWork: true })]} />);
+    render(<TagNamePage tag="TypeScript" data={[createPost("a"), createPost("b", { isProduct: true })]} />);
 
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getByRole("link", { name: /記事 a/ })).toHaveAttribute("href", "/blog/a");
-    expect(screen.getByRole("link", { name: /記事 b/ })).toHaveAttribute("href", "/work/b");
+    expect(screen.getByRole("link", { name: /記事 b/ })).toHaveAttribute("href", "/product/b");
   });
 
   it("記事のカードに、日本時間の公開日を表示する", () => {

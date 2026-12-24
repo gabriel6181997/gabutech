@@ -8,7 +8,7 @@ test.describe("ヘッダーとフッターからの移動", () => {
   for (const { name, path, heading } of [
     { name: "About", path: "/about", heading: "About" },
     { name: "Blog", path: "/blog", heading: "Blog" },
-    { name: "Work", path: "/work", heading: "Work" },
+    { name: "Product", path: "/product", heading: "Product" },
   ]) {
     test(`ヘッダーの「${name}」から ${path} に移動できる`, async ({ page }) => {
       await page.getByRole("banner").getByRole("link", { name, exact: true }).click();

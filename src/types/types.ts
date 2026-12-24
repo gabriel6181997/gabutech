@@ -19,7 +19,7 @@ export type Blog = {
   content?: string;
   createdAt: string;
   id: string;
-  isWork: boolean;
+  isProduct: boolean;
   publishedAt: string;
   revisedAt: string;
   title: string;
@@ -125,12 +125,12 @@ export type DateInfoContent = {
   publishedAt: string;
 };
 
-export type Work = {
+export type Product = {
   // 本文が空の記事では、microCMS はこのフィールドを返さない
   content?: string;
   createdAt: string;
   id: string;
-  isWork: boolean;
+  isProduct: boolean;
   image: Image;
   publishedAt: string;
   revisedAt: string;
@@ -139,8 +139,8 @@ export type Work = {
   updatedAt: string;
 };
 
-export type Works = {
-  contents: Work[];
+export type Products = {
+  contents: Product[];
   limit: number;
   offset: number;
   totalCount: number;

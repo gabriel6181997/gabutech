@@ -32,13 +32,13 @@ afterEach(() => {
 describe("検索結果のページ", () => {
   it("キーワードで検索し、ブログと作品をそれぞれのページへのリンクとして表示する", async () => {
     mockRouter({ isReady: true, query: { keyword: "TypeScript" } });
-    mockedFetchSearchResults.mockResolvedValue([createPost("a"), createPost("b", { isWork: true })]);
+    mockedFetchSearchResults.mockResolvedValue([createPost("a"), createPost("b", { isProduct: true })]);
 
     render(<ResultsPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "TypeScriptの検索結果" })).toBeInTheDocument();
     expect(await screen.findByRole("link", { name: /記事 a/ })).toHaveAttribute("href", "/blog/a");
-    expect(screen.getByRole("link", { name: /記事 b/ })).toHaveAttribute("href", "/work/b");
+    expect(screen.getByRole("link", { name: /記事 b/ })).toHaveAttribute("href", "/product/b");
     expect(mockedFetchSearchResults).toHaveBeenCalledWith("TypeScript");
   });
 

@@ -1,5 +1,5 @@
 import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
-import { PostDetail } from "src/components/blogandwork/PostDetail";
+import { PostDetail } from "src/components/blogandproduct/PostDetail";
 import type { PostDetailProps } from "src/libs/postPages";
 import { getPostDetailPaths, getPostDetailProps } from "src/libs/postPages";
 

@@ -1,5 +1,5 @@
 import type { NextSeoProps } from "next-seo/pages";
-import type { Blog, Work } from "src/types/types";
+import type { Blog, Product } from "src/types/types";
 import { SITE_NAME } from "src/utils/siteutil";
 
 /** Slack や X が推奨する OGP 画像の大きさ（1.91:1） */
@@ -16,7 +16,7 @@ export const toOgImageUrl = (imageUrl: string) => {
 };
 
 type PostSeoParams = {
-  post: Blog | Work;
+  post: Blog | Product;
   url: string;
   description: string;
 };

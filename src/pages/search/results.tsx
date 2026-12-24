@@ -2,15 +2,15 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import ReactLoading from "react-loading";
-import { Card } from "src/components/blogandwork/Card";
+import { Card } from "src/components/blogandproduct/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { fetchSearchResults } from "src/libs/apiClient";
-import type { Blog, Work } from "src/types/types";
+import type { Blog, Product } from "src/types/types";
 
 type FetchedResults = {
   keyword: string;
-  results: (Blog | Work)[];
+  results: (Blog | Product)[];
 };
 
 const ResultsPage: NextPage = () => {
@@ -47,10 +47,10 @@ const ResultsPage: NextPage = () => {
           <ReactLoading type="spin" color="#BFDBFE" height={"10%"} width={"10%"} />
         ) : results.length > 0 ? (
           results.map((result) => {
-            return result.isWork ? (
+            return result.isProduct ? (
               <Card
                 key={result.title}
-                href={`/work/${result.id}`}
+                href={`/product/${result.id}`}
                 image={result.image.url}
                 title={result.title}
                 publishedAt={result.publishedAt}

@@ -6,7 +6,7 @@ test.describe("ページの見出し（h1）", () => {
     { path: "/", heading: "ガブリエル" },
     { path: "/about", heading: "About" },
     { path: "/blog", heading: "Blog" },
-    { path: "/work", heading: "Work" },
+    { path: "/product", heading: "Product" },
     { path: "/tag", heading: "タグ一覧" },
     { path: "/privacy", heading: "プライバシーポリシー" },
     { path: "/disclaimer", heading: "免責事項" },

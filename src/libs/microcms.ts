@@ -9,19 +9,19 @@ import type {
   DateInfoContent,
   DisclaimerType,
   PrivacyType,
+  Product,
+  Products,
   ProfileCardType,
   Tags,
   Top,
-  Work,
-  Works,
 } from "src/types/types";
 import type { PostEndpoint } from "src/utils/postutil";
 import { POSTS_PER_PAGE } from "src/utils/postutil";
 
 export type { PostEndpoint } from "src/utils/postutil";
 
-type PostListByEndpoint = { blogs: Blogs; works: Works };
-type PostByEndpoint = { blogs: Blog; works: Work };
+type PostListByEndpoint = { blogs: Blogs; product: Products };
+type PostByEndpoint = { blogs: Blog; product: Product };
 
 // ---------- オブジェクト形式の API ----------
 
@@ -72,13 +72,13 @@ export const getPostsPage = <E extends PostEndpoint>(endpoint: E, page: number) 
 };
 
 /** ブログと作品の両方から、同じ条件で記事を取得してまとめる */
-const getBlogsAndWorks = async (queries: MicroCMSQueries): Promise<(Blog | Work)[]> => {
-  const [blogs, works] = await Promise.all([getPostList("blogs", queries), getPostList("works", queries)]);
-  return [...blogs.contents, ...works.contents];
+const getBlogsAndProducts = async (queries: MicroCMSQueries): Promise<(Blog | Product)[]> => {
+  const [blogs, products] = await Promise.all([getPostList("blogs", queries), getPostList("product", queries)]);
+  return [...blogs.contents, ...products.contents];
 };
 
 export const getPostsByTag = (tagId: string) => {
-  return getBlogsAndWorks({ filters: `tags[contains]${tagId}` });
+  return getBlogsAndProducts({ filters: `tags[contains]${tagId}` });
 };
 
 /** publishedMonth は "2026-12" の形式。日本時間でその月に公開された記事を返す */
@@ -86,22 +86,22 @@ export const getPostsByMonth = (publishedMonth: string) => {
   const { start, end } = getJstMonthRange(publishedMonth);
   // microCMS の greater_than は「より後」なので、月の始まりちょうどの記事も含めるために 1ms 前を渡す
   const justBeforeStart = new Date(Date.parse(start) - 1).toISOString();
-  return getBlogsAndWorks({
+  return getBlogsAndProducts({
     limit: 1000,
     filters: `publishedAt[greater_than]${justBeforeStart}[and]publishedAt[less_than]${end}`,
   });
 };
 
 export const searchPosts = (keyword: string) => {
-  return getBlogsAndWorks({ q: keyword });
+  return getBlogsAndProducts({ q: keyword });
 };
 
 /** アーカイブ用に、全記事の公開日だけを取得する */
 export const getPostDates = async (): Promise<DateInfoContent[]> => {
   const queries = { limit: 1000, fields: "id,publishedAt" };
-  const [blogs, works] = await Promise.all([
+  const [blogs, products] = await Promise.all([
     client.get<DateInfo>({ endpoint: "blogs", queries }),
-    client.get<DateInfo>({ endpoint: "works", queries }),
+    client.get<DateInfo>({ endpoint: "product", queries }),
   ]);
-  return [...blogs.contents, ...works.contents];
+  return [...blogs.contents, ...products.contents];
 };
