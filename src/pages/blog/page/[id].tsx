@@ -1,5 +1,5 @@
 import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
-import { PostList } from "src/components/blogandwork/PostList";
+import { PostList } from "src/components/blogandproduct/PostList";
 import type { PostListProps } from "src/libs/postPages";
 import { getPostListPaths, getPostListProps } from "src/libs/postPages";
 

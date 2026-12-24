@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { Pagination } from "src/components/blogandwork/Pagination";
+import { Pagination } from "src/components/blogandproduct/Pagination";
 import { describe, expect, it } from "vitest";
 
 const getPageLinks = () => {
@@ -33,12 +33,12 @@ describe("Pagination", () => {
   });
 
   it("basePath に合わせてリンク先を作る", () => {
-    render(<Pagination totalCount={10} basePath="/work" />);
+    render(<Pagination totalCount={10} basePath="/product" />);
 
     expect(
       getPageLinks().map((link) => {
         return link.href;
       }),
-    ).toEqual(["/work/page/1", "/work/page/2"]);
+    ).toEqual(["/product/page/1", "/product/page/2"]);
   });
 });

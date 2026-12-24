@@ -8,7 +8,7 @@ export const NAVITEMS = [
     title: "Blog",
   },
   {
-    link: "/work",
-    title: "Work",
+    link: "/product",
+    title: "Product",
   },
 ];

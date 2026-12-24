@@ -12,7 +12,7 @@ const getMeta = async (page: Page, attribute: "property" | "name", key: string) 
 test.describe("OGP", () => {
   for (const { name, listPath } of [
     { name: "ブログ", listPath: "/blog" },
-    { name: "作品", listPath: "/work" },
+    { name: "作品", listPath: "/product" },
   ]) {
     test(`${name}の記事のページは、記事のタイトル・URL・サムネイルを OGP に使う`, async ({ page }) => {
       await page.goto(listPath);

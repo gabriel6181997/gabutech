@@ -4,7 +4,7 @@ import { generateNextSeo } from "next-seo/pages";
 import type { FC } from "react";
 import { BiTime } from "react-icons/bi";
 import { MdOutlineAutorenew } from "react-icons/md";
-import { TableOfContents } from "src/components/blogandwork/TableOfContents";
+import { TableOfContents } from "src/components/blogandproduct/TableOfContents";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { Tag } from "src/components/shared/Tag";

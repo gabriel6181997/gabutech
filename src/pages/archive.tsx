@@ -1,15 +1,15 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import ReactLoading from "react-loading";
-import { Card } from "src/components/blogandwork/Card";
+import { Card } from "src/components/blogandproduct/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { fetchPostsByMonth } from "src/libs/apiClient";
-import type { Blog, Work } from "src/types/types";
+import type { Blog, Product } from "src/types/types";
 
 type FetchedPosts = {
   publishedDate: string;
-  posts: (Blog | Work)[];
+  posts: (Blog | Product)[];
 };
 
 const Archive = () => {
@@ -46,10 +46,10 @@ const Archive = () => {
           <ReactLoading type="spin" color="#BFDBFE" height={"10%"} width={"10%"} />
         ) : (
           postInfo.map((post, index) => {
-            return post.isWork ? (
+            return post.isProduct ? (
               <Card
                 key={index}
-                href={`/work/${post.id}`}
+                href={`/product/${post.id}`}
                 image={post.image.url}
                 title={post.title}
                 publishedAt={post.publishedAt}

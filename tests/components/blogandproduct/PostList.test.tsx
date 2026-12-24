@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import { PostList } from "src/components/blogandwork/PostList";
+import { PostList } from "src/components/blogandproduct/PostList";
 import type { Blog, Blogs } from "src/types/types";
 import { describe, expect, it, vi } from "vitest";
 
@@ -41,7 +41,7 @@ describe("PostList", () => {
 
   it.each([
     ["blogs", "/blog/a"],
-    ["works", "/work/a"],
+    ["product", "/product/a"],
   ] as const)("%s の記事カードは %s にリンクする", (endpoint, href) => {
     render(<PostList endpoint={endpoint} title="一覧" posts={createPosts(["a"])} />);
 
@@ -63,9 +63,9 @@ describe("PostList", () => {
   });
 
   it("記事が10件以上のときは、ページ送りを表示する", () => {
-    render(<PostList endpoint="works" title="Work" posts={createPosts(["a"], 10)} />);
+    render(<PostList endpoint="product" title="Product" posts={createPosts(["a"], 10)} />);
 
     const pagination = screen.getAllByRole("list")[1];
-    expect(within(pagination).getByRole("link", { name: "2" })).toHaveAttribute("href", "/work/page/2");
+    expect(within(pagination).getByRole("link", { name: "2" })).toHaveAttribute("href", "/product/page/2");
   });
 });

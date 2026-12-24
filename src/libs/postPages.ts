@@ -3,7 +3,7 @@ import { isMicroCMSRequestError } from "microcms-js-sdk";
 import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
 import { addClassNames } from "src/libs/addClassNames";
 import { getPost, getPostList, getPostsPage } from "src/libs/microcms";
-import type { Blog, Blogs, TableOfContentsType, Work, Works } from "src/types/types";
+import type { Blog, Blogs, Product, Products, TableOfContentsType } from "src/types/types";
 import type { PostEndpoint } from "src/utils/postutil";
 import { POST_BASE_PATH, POSTS_PER_PAGE } from "src/utils/postutil";
 import { SITE_DESCRIPTION, SITE_URL } from "src/utils/siteutil";
@@ -13,10 +13,10 @@ const REVALIDATE_SECONDS = 60;
 /** Slack や X のカードで説明文として表示する最大の文字数 */
 const DESCRIPTION_MAX_LENGTH = 120;
 
-// ---------- 記事の詳細ページ（/blog/[id], /work/[id]） ----------
+// ---------- 記事の詳細ページ（/blog/[id], /product/[id]） ----------
 
 export type PostDetailProps = {
-  post: Blog | Work;
+  post: Blog | Product;
   tableOfContents: TableOfContentsType;
   parsedHtml: string;
   /** 記事の絶対 URL（OGP 用） */
@@ -89,7 +89,7 @@ export const getPostDetailProps = async (
 // ---------- 記事の一覧ページ（/blog, /blog/page/[id] など） ----------
 
 export type PostListProps = {
-  posts: Blogs | Works;
+  posts: Blogs | Products;
 };
 
 export const getPostListPaths = async (endpoint: PostEndpoint): Promise<GetStaticPathsResult> => {

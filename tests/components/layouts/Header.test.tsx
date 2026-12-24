@@ -19,11 +19,11 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Gabutech" })).toHaveAttribute("href", "/");
   });
 
-  it("About・Blog・Work へのリンクを並べる", () => {
+  it("About・Blog・Product へのリンクを並べる", () => {
     render(<Header />);
 
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
     expect(screen.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
-    expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/work");
+    expect(screen.getByRole("link", { name: "Product" })).toHaveAttribute("href", "/product");
   });
 });

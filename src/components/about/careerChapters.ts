@@ -113,7 +113,7 @@ export const CAREER_CHAPTERS: CareerChapter[] = [
       {
         category: "now",
         date: "NOW",
-        title: "AI × プロダクトエンジニアとして",
+        title: "AI × ソフトウェアエンジニアとして",
         description: "AIを活用した開発と発信を続けながら、次のプロダクトに挑戦中。",
       },
     ],

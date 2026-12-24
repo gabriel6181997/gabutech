@@ -4,7 +4,7 @@
 
 ## プロジェクト概要
 
-**Gabutech** は、ガブリエルが AI と Web 開発について発信するテックブログです。制作したプロダクトも紹介しています。
+**Gabutech** は、ガブリエルが AI とソフトウェア開発について発信するテックブログです。制作したプロダクトも紹介しています。
 
 - **URL**: https://gabutech.vercel.app
 - **ホスティング**: Vercel（サーバーのタイムゾーンは UTC）
@@ -58,7 +58,7 @@ gabutech/
 │   ├── pages/           # Pages Router（上記以外のページ）
 │   │   └── api/         # API Routes（ブラウザから呼ぶ、microCMS への窓口）
 │   ├── components/
-│   │   ├── blogandwork/ # ブログと作品で共通の部品
+│   │   ├── blogandproduct/ # ブログと作品で共通の部品
 │   │   ├── icons/svg/   # SVG アイコン
 │   │   ├── layouts/     # ヘッダー・フッター・サイドバーなど
 │   │   └── shared/      # 汎用の部品
@@ -79,22 +79,22 @@ gabutech/
 
 特に書いていないページは、60秒ごとの ISR（`revalidate: 60`）です。
 
-| パス              | ファイル                       | 説明                                               |
-| ----------------- | ------------------------------ | -------------------------------------------------- |
-| `/`               | `src/pages/index.tsx`          | トップページ（ブログと作品の最新3件ずつ）          |
-| `/about`          | `src/app/about/page.tsx`       | 自己紹介                                           |
-| `/blog`           | `src/pages/blog/index.tsx`     | ブログの一覧（1ページ目）                          |
-| `/blog/page/[id]` | `src/pages/blog/page/[id].tsx` | ブログの一覧（ページ番号つき、1ページ9件）         |
-| `/blog/[id]`      | `src/pages/blog/[id].tsx`      | ブログの記事                                       |
-| `/work` 以下      | `src/pages/work/`              | 作品。構成は `/blog` と同じ                        |
-| `/tag`            | `src/pages/tag/index.tsx`      | タグの一覧                                         |
-| `/tag/[tagName]`  | `src/pages/tag/[tagName].tsx`  | タグごとの記事の一覧                               |
-| `/archive`        | `src/pages/archive.tsx`        | 月別の記事の一覧。ブラウザでデータを取得する       |
-| `/search`         | `src/pages/search/index.tsx`   | 検索ページ（見出しとサイドバーの検索ボックスのみ） |
-| `/search/results` | `src/pages/search/results.tsx` | 検索結果。ブラウザでデータを取得する               |
-| `/privacy`        | `src/app/privacy/page.tsx`     | プライバシーポリシー                               |
-| `/disclaimer`     | `src/app/disclaimer/page.tsx`  | 免責事項                                           |
-| 404               | `src/app/not-found.tsx`        | Pages Router 側の 404 でもこのページが表示される   |
+| パス              | ファイル                       | 説明                                                                            |
+| ----------------- | ------------------------------ | ------------------------------------------------------------------------------- |
+| `/`               | `src/pages/index.tsx`          | トップページ（ブログと作品の最新3件ずつ）                                       |
+| `/about`          | `src/app/about/page.tsx`       | 自己紹介                                                                        |
+| `/blog`           | `src/pages/blog/index.tsx`     | ブログの一覧（1ページ目）                                                       |
+| `/blog/page/[id]` | `src/pages/blog/page/[id].tsx` | ブログの一覧（ページ番号つき、1ページ9件）                                      |
+| `/blog/[id]`      | `src/pages/blog/[id].tsx`      | ブログの記事                                                                    |
+| `/product` 以下   | `src/pages/product/`           | 作品。構成は `/blog` と同じ。旧 URL の `/work` 以下は `/product` 以下へ転送する |
+| `/tag`            | `src/pages/tag/index.tsx`      | タグの一覧                                                                      |
+| `/tag/[tagName]`  | `src/pages/tag/[tagName].tsx`  | タグごとの記事の一覧                                                            |
+| `/archive`        | `src/pages/archive.tsx`        | 月別の記事の一覧。ブラウザでデータを取得する                                    |
+| `/search`         | `src/pages/search/index.tsx`   | 検索ページ（見出しとサイドバーの検索ボックスのみ）                              |
+| `/search/results` | `src/pages/search/results.tsx` | 検索結果。ブラウザでデータを取得する                                            |
+| `/privacy`        | `src/app/privacy/page.tsx`     | プライバシーポリシー                                                            |
+| `/disclaimer`     | `src/app/disclaimer/page.tsx`  | 免責事項                                                                        |
+| 404               | `src/app/not-found.tsx`        | Pages Router 側の 404 でもこのページが表示される                                |
 
 ## 主なコンポーネント
 
@@ -103,13 +103,13 @@ gabutech/
 | `Layout`                                          | `src/components/layouts/`         | ヘッダー・サイドバー・フッターを含む共通レイアウト                     |
 | `Title`                                           | `src/components/layouts/`         | 見出し。`bigTitle` を付けると `h1`、付けないと `h2` になる             |
 | `SearchBox` `ProfileCard` `TagCard` `ArchiveCard` | `src/components/layouts/sidebar/` | サイドバーの部品。クライアントコンポーネント（`"use client"`）         |
-| `PostList`                                        | `src/components/blogandwork/`     | ブログと作品の一覧ページの中身。10件以上のときだけページ送りを出す     |
-| `PostDetail`                                      | `src/components/blogandwork/`     | ブログと作品の記事ページの中身。目次がないときは目次の見出しも出さない |
-| `Card`                                            | `src/components/blogandwork/`     | 記事のカード                                                           |
+| `PostList`                                        | `src/components/blogandproduct/`  | ブログと作品の一覧ページの中身。10件以上のときだけページ送りを出す     |
+| `PostDetail`                                      | `src/components/blogandproduct/`  | ブログと作品の記事ページの中身。目次がないときは目次の見出しも出さない |
+| `Card`                                            | `src/components/blogandproduct/`  | 記事のカード                                                           |
 
 ## データフロー
 
-ブログ（`blogs`）と作品（`works`）は同じ形のデータで、一覧と記事のページの処理を共通にしています。
+ブログ（`blogs`）と作品（`product`）は同じ形のデータで、一覧と記事のページの処理を共通にしています。
 
 ### サーバーで取得する場合
 

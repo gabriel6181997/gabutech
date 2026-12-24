@@ -5,7 +5,7 @@ const JAPANESE_DATE = /^\d{4}年\d{1,2}月\d{1,2}日$/;
 
 for (const { name, listPath } of [
   { name: "ブログ", listPath: "/blog" },
-  { name: "作品", listPath: "/work" },
+  { name: "作品", listPath: "/product" },
 ]) {
   test.describe(`${name}の一覧と詳細`, () => {
     test("一覧の記事カードから、その記事のページに移動できる", async ({ page }) => {
