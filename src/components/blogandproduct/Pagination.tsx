@@ -4,7 +4,7 @@ import { POSTS_PER_PAGE } from "src/utils/postutil";
 
 type Props = {
   totalCount: number;
-  /** "/blog" や "/work" など、一覧ページのURL */
+  /** "/blog" や "/product" など、一覧ページのURL */
   basePath: string;
 };
 

@@ -107,9 +107,9 @@ describe("getPostDetailProps", () => {
       "props.url",
       "https://gabutech.vercel.app/blog/post-1",
     );
-    expect(await getPostDetailProps("works", "post-1")).toHaveProperty(
+    expect(await getPostDetailProps("product", "post-1")).toHaveProperty(
       "props.url",
-      "https://gabutech.vercel.app/work/post-1",
+      "https://gabutech.vercel.app/product/post-1",
     );
   });
 
@@ -168,10 +168,10 @@ describe("getPostDetailPaths", () => {
   it("記事の id から、詳細ページのパスを作る", async () => {
     mockedGetPostList.mockResolvedValue(createPostList({ contents: [{ id: "a" }, { id: "b" }] as Blog[] }));
 
-    const result = await getPostDetailPaths("works");
+    const result = await getPostDetailPaths("product");
 
-    expect(mockedGetPostList).toHaveBeenCalledWith("works", { fields: "id" });
-    expect(result).toEqual({ paths: ["/work/a", "/work/b"], fallback: "blocking" });
+    expect(mockedGetPostList).toHaveBeenCalledWith("product", { fields: "id" });
+    expect(result).toEqual({ paths: ["/product/a", "/product/b"], fallback: "blocking" });
   });
 });
 
@@ -215,7 +215,7 @@ describe("getPostListProps", () => {
     const posts = createPostList({ totalCount: 0 });
     mockedGetPostsPage.mockResolvedValue(posts);
 
-    const result = await getPostListProps("works", "1");
+    const result = await getPostListProps("product", "1");
 
     expect(result).toEqual({ props: { posts }, revalidate: 60 });
   });

@@ -5,9 +5,9 @@ test.describe("存在しないページ", () => {
     "/blog/page/0",
     "/blog/page/abc",
     "/blog/page/999",
-    "/work/page/999",
+    "/product/page/999",
     "/blog/this-post-does-not-exist",
-    "/work/this-post-does-not-exist",
+    "/product/this-post-does-not-exist",
     "/tag/this-tag-does-not-exist",
     "/no-such-page",
   ]) {

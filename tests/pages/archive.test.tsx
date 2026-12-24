@@ -32,13 +32,13 @@ afterEach(() => {
 describe("アーカイブのページ", () => {
   it("指定した月の記事を取得し、ブログと作品をそれぞれのページへのリンクとして表示する", async () => {
     mockRouter({ isReady: true, query: { publishedAt: "2026-01" } });
-    mockedFetchPostsByMonth.mockResolvedValue([createPost("a"), createPost("b", { isWork: true })]);
+    mockedFetchPostsByMonth.mockResolvedValue([createPost("a"), createPost("b", { isProduct: true })]);
 
     render(<Archive />);
 
     expect(screen.getByRole("heading", { level: 1, name: "2026-01" })).toBeInTheDocument();
     expect(await screen.findByRole("link", { name: /記事 a/ })).toHaveAttribute("href", "/blog/a");
-    expect(screen.getByRole("link", { name: /記事 b/ })).toHaveAttribute("href", "/work/b");
+    expect(screen.getByRole("link", { name: /記事 b/ })).toHaveAttribute("href", "/product/b");
     expect(mockedFetchPostsByMonth).toHaveBeenCalledWith("2026-01");
   });
 

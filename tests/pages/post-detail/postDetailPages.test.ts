@@ -1,8 +1,8 @@
-// ブログと作品の詳細ページ（/blog/[id]・/work/[id]）の getStaticPaths と getStaticProps
+// ブログと作品の詳細ページ（/blog/[id]・/product/[id]）の getStaticPaths と getStaticProps
 import type { GetStaticPathsContext, GetStaticPropsContext } from "next";
 import { getPostDetailPaths, getPostDetailProps } from "src/libs/postPages";
 import * as blogDetail from "src/pages/blog/[id]";
-import * as workDetail from "src/pages/work/[id]";
+import * as productDetail from "src/pages/product/[id]";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("src/libs/postPages", () => {
@@ -15,7 +15,7 @@ afterEach(() => {
 
 describe.each([
   { path: "/blog/[id]", page: blogDetail, endpoint: "blogs" },
-  { path: "/work/[id]", page: workDetail, endpoint: "works" },
+  { path: "/product/[id]", page: productDetail, endpoint: "product" },
 ] as const)("$path", ({ page, endpoint }) => {
   it(`getStaticPaths は ${endpoint} の記事のパスを作る`, async () => {
     const paths = { paths: ["/x/a"], fallback: "blocking" as const };

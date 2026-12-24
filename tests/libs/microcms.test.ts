@@ -45,9 +45,9 @@ describe("getLatestPosts", () => {
   it("新しい順に指定した件数を取得する", async () => {
     mockedGet.mockResolvedValue({ contents: [] });
 
-    await getLatestPosts("works", 3);
+    await getLatestPosts("product", 3);
 
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries: { limit: 3, orders: "-publishedAt" } });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries: { limit: 3, orders: "-publishedAt" } });
   });
 });
 
@@ -59,8 +59,8 @@ describe("getPostsByTag", () => {
 
     const queries = { filters: "tags[contains]tag-1" };
     expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries });
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries });
-    expect(posts).toEqual([{ id: "blogs-1" }, { id: "works-1" }]);
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries });
+    expect(posts).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
   });
 });
 
@@ -71,8 +71,8 @@ describe("searchPosts", () => {
     const posts = await searchPosts("TypeScript");
 
     expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { q: "TypeScript" } });
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries: { q: "TypeScript" } });
-    expect(posts).toEqual([{ id: "blogs-1" }, { id: "works-1" }]);
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries: { q: "TypeScript" } });
+    expect(posts).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
   });
 });
 
@@ -85,8 +85,8 @@ describe("getPostsByMonth", () => {
     const filters =
       "publishedAt[greater_than]2025-12-31T14:59:59.999Z[and]publishedAt[less_than]2026-01-31T15:00:00.000Z";
     expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { limit: 1000, filters } });
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries: { limit: 1000, filters } });
-    expect(posts).toEqual([{ id: "blogs-1" }, { id: "works-1" }]);
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries: { limit: 1000, filters } });
+    expect(posts).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
   });
 
   it("正しい年月でなければ、microCMS を呼ばずに例外を投げる", () => {
@@ -105,7 +105,7 @@ describe("getPostDates", () => {
 
     const queries = { limit: 1000, fields: "id,publishedAt" };
     expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries });
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "works", queries });
-    expect(dates).toEqual([{ id: "blogs-1" }, { id: "works-1" }]);
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries });
+    expect(dates).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
   });
 });

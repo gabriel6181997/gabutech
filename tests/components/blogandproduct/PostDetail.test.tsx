@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import { PostDetail } from "src/components/blogandwork/PostDetail";
+import { PostDetail } from "src/components/blogandproduct/PostDetail";
 import type { TableOfContentsType } from "src/types/types";
 import { describe, expect, it, vi } from "vitest";
 

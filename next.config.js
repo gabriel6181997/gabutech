@@ -6,4 +6,11 @@ module.exports = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.microcms-assets.io" }],
   },
+  // 作品ページの URL を /work から /product に変えた。SNS や検索結果に残っている古いリンクが切れないよう転送する
+  redirects: async () => {
+    return [
+      { source: "/work", destination: "/product", permanent: true },
+      { source: "/work/:path*", destination: "/product/:path*", permanent: true },
+    ];
+  },
 };

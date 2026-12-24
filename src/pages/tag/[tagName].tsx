@@ -1,9 +1,9 @@
 import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
-import { Card } from "src/components/blogandwork/Card";
+import { Card } from "src/components/blogandproduct/Card";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { getPostsByTag, getTags } from "src/libs/microcms";
-import type { Blog, Work } from "src/types/types";
+import type { Blog, Product } from "src/types/types";
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const tags = await getTags();
@@ -36,7 +36,7 @@ export const getStaticProps: GetStaticProps = async (context) => {
 };
 
 type Props = {
-  data: (Blog | Work)[];
+  data: (Blog | Product)[];
   tag: string;
 };
 
@@ -49,13 +49,13 @@ export const tagName: NextPage<Props> = (props) => {
       <ul className="mt-10 flex flex-wrap justify-center gap-10">
         {props.data.length > 0 ? (
           props.data.map((datum, index) => {
-            return datum.isWork ? (
+            return datum.isProduct ? (
               <Card
                 key={index}
                 title={datum.title}
                 publishedAt={datum.publishedAt}
                 revisedAt={datum.revisedAt}
-                href={`/work/${datum.id}`}
+                href={`/product/${datum.id}`}
                 image={datum.image.url}
               />
             ) : (
