@@ -125,6 +125,18 @@ export type DateInfoContent = {
   publishedAt: string;
 };
 
+export type SitemapPosts = {
+  contents: SitemapPost[];
+  limit: number;
+  offset: number;
+  totalCount: number;
+};
+
+export type SitemapPost = {
+  id: string;
+  revisedAt: string;
+};
+
 export type Product = {
   // 本文が空の記事では、microCMS はこのフィールドを返さない
   content?: string;

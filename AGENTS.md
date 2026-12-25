@@ -79,22 +79,24 @@ gabutech/
 
 特に書いていないページは、60秒ごとの ISR（`revalidate: 60`）です。
 
-| パス              | ファイル                       | 説明                                                                            |
-| ----------------- | ------------------------------ | ------------------------------------------------------------------------------- |
-| `/`               | `src/pages/index.tsx`          | トップページ（ブログと作品の最新3件ずつ）                                       |
-| `/about`          | `src/app/about/page.tsx`       | 自己紹介                                                                        |
-| `/blog`           | `src/pages/blog/index.tsx`     | ブログの一覧（1ページ目）                                                       |
-| `/blog/page/[id]` | `src/pages/blog/page/[id].tsx` | ブログの一覧（ページ番号つき、1ページ9件）                                      |
-| `/blog/[id]`      | `src/pages/blog/[id].tsx`      | ブログの記事                                                                    |
-| `/product` 以下   | `src/pages/product/`           | 作品。構成は `/blog` と同じ。旧 URL の `/work` 以下は `/product` 以下へ転送する |
-| `/tag`            | `src/pages/tag/index.tsx`      | タグの一覧                                                                      |
-| `/tag/[tagName]`  | `src/pages/tag/[tagName].tsx`  | タグごとの記事の一覧                                                            |
-| `/archive`        | `src/pages/archive.tsx`        | 月別の記事の一覧。ブラウザでデータを取得する                                    |
-| `/search`         | `src/pages/search/index.tsx`   | 検索ページ（見出しとサイドバーの検索ボックスのみ）                              |
-| `/search/results` | `src/pages/search/results.tsx` | 検索結果。ブラウザでデータを取得する                                            |
-| `/privacy`        | `src/app/privacy/page.tsx`     | プライバシーポリシー                                                            |
-| `/disclaimer`     | `src/app/disclaimer/page.tsx`  | 免責事項                                                                        |
-| 404               | `src/app/not-found.tsx`        | Pages Router 側の 404 でもこのページが表示される                                |
+| パス              | ファイル                       | 説明                                                                                                         |
+| ----------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `/`               | `src/pages/index.tsx`          | トップページ（ブログと作品の最新3件ずつ）                                                                    |
+| `/about`          | `src/app/about/page.tsx`       | 自己紹介                                                                                                     |
+| `/blog`           | `src/pages/blog/index.tsx`     | ブログの一覧（1ページ目）                                                                                    |
+| `/blog/page/[id]` | `src/pages/blog/page/[id].tsx` | ブログの一覧（ページ番号つき、1ページ9件）                                                                   |
+| `/blog/[id]`      | `src/pages/blog/[id].tsx`      | ブログの記事                                                                                                 |
+| `/product` 以下   | `src/pages/product/`           | 作品。構成は `/blog` と同じ。旧 URL の `/work` 以下は `/product` 以下へ転送する                              |
+| `/tag`            | `src/pages/tag/index.tsx`      | タグの一覧                                                                                                   |
+| `/tag/[tagName]`  | `src/pages/tag/[tagName].tsx`  | タグごとの記事の一覧                                                                                         |
+| `/archive`        | `src/pages/archive.tsx`        | 月別の記事の一覧。ブラウザでデータを取得する                                                                 |
+| `/search`         | `src/pages/search/index.tsx`   | 検索ページ（見出しとサイドバーの検索ボックスのみ）                                                           |
+| `/search/results` | `src/pages/search/results.tsx` | 検索結果。ブラウザでデータを取得する                                                                         |
+| `/privacy`        | `src/app/privacy/page.tsx`     | プライバシーポリシー                                                                                         |
+| `/disclaimer`     | `src/app/disclaimer/page.tsx`  | 免責事項                                                                                                     |
+| `/sitemap.xml`    | `src/app/sitemap.ts`           | 検索エンジン向けのサイトマップ。記事は microCMS から自動で載る。固定ページを増やしたら `STATIC_PATHS` に足す |
+| `/robots.txt`     | `src/app/robots.ts`            | クロールの許可と、サイトマップの場所                                                                         |
+| 404               | `src/app/not-found.tsx`        | Pages Router 側の 404 でもこのページが表示される                                                             |
 
 ## 主なコンポーネント
 
