@@ -12,6 +12,7 @@ import type {
   Product,
   Products,
   ProfileCardType,
+  SitemapPosts,
   Tags,
   Top,
 } from "src/types/types";
@@ -104,4 +105,10 @@ export const getPostDates = async (): Promise<DateInfoContent[]> => {
     client.get<DateInfo>({ endpoint: "product", queries }),
   ]);
   return [...blogs.contents, ...products.contents];
+};
+
+/** サイトマップ用に、全記事の id と更新日だけを取得する */
+export const getSitemapPosts = async (endpoint: PostEndpoint) => {
+  const data = await client.get<SitemapPosts>({ endpoint, queries: { limit: 1000, fields: "id,revisedAt" } });
+  return data.contents;
 };
