@@ -8,5 +8,8 @@ export const SITE_DESCRIPTION = "ガブリエルの自己紹介・ブログ・�
 
 export const TWITTER_HANDLE = "@gabu_ITengineer";
 
+/** Google Search Console の所有権の確認に使う値。消すと所有権が外れることがある */
+export const GOOGLE_SITE_VERIFICATION = "iczCUDC6LnB0x4YYvBXrUerL95_C0oUhu3KxiNNut08";
+
 /** サイト全体の OGP 画像。Slack や X は相対パスを読めないので、絶対 URL にする */
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}/img/logo.png`;

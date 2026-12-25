@@ -2,7 +2,14 @@ import "src/styles/globals.css";
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { DEFAULT_OG_IMAGE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TWITTER_HANDLE } from "src/utils/siteutil";
+import {
+  DEFAULT_OG_IMAGE_URL,
+  GOOGLE_SITE_VERIFICATION,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_HANDLE,
+} from "src/utils/siteutil";
 
 // App Router のページ共通の <head>。Pages Router 側は引き続き src/pages/_app.tsx の内容が使われる。
 export const metadata: Metadata = {
@@ -20,6 +27,7 @@ export const metadata: Metadata = {
     creator: TWITTER_HANDLE,
     site: TWITTER_HANDLE,
   },
+  verification: { google: GOOGLE_SITE_VERIFICATION },
 };
 
 type Props = {
