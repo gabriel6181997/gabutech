@@ -1,4 +1,3 @@
-import type { GetStaticProps, NextPage } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Card } from "src/components/blogandproduct/Card";
@@ -9,52 +8,30 @@ import { Title } from "src/components/layouts/Title";
 import { MoreButton } from "src/components/shared/MoreButton";
 import { SocialLinks } from "src/components/shared/SocialLinks";
 import { getLatestPosts, getTop } from "src/libs/microcms";
-import type { Blogs, Products, Top } from "src/types/types";
 
-export const getStaticProps: GetStaticProps = async () => {
-  const [data, blogData, productData] = await Promise.all([
+export const revalidate = 60;
+
+const HomePage = async () => {
+  const [top, blogs, products] = await Promise.all([
     getTop(),
     getLatestPosts("blogs", 3),
     getLatestPosts("product", 3),
   ]);
 
-  return {
-    props: {
-      top: data,
-      blogData: blogData,
-      productData: productData,
-    },
-    revalidate: 60,
-  };
-};
-
-type Props = {
-  top: Top;
-  blogData: Blogs;
-  productData: Products;
-};
-
-const Home: NextPage<Props> = (props) => {
   return (
     <>
       <Header />
       <main className="mx-auto mt-10 md:mt-[60px]">
         <div className="container mx-auto block items-center md:flex md:flex-row-reverse md:justify-center lg:justify-around">
-          <Image
-            src={props.top.firstviewimage.url}
-            alt="firstview"
-            width={550}
-            height={550}
-            className="mx-auto md:mx-0"
-          />
+          <Image src={top.firstviewimage.url} alt="firstview" width={550} height={550} className="mx-auto md:mx-0" />
           <div className="mt-5 md:mt-0 md:mr-5 lg:mr-0">
             <h1 className="pb-2 text-3xl font-bold sm:text-4xl lg:text-5xl">ガブリエル</h1>
-            <p className="mb-6 text-sm md:mb-16 md:text-base">{props.top.title}</p>
+            <p className="mb-6 text-sm md:mb-16 md:text-base">{top.title}</p>
 
             <article
               dangerouslySetInnerHTML={{
                 // eslint-disable-next-line @typescript-eslint/naming-convention
-                __html: `${props.top.catchcopy}`,
+                __html: `${top.catchcopy}`,
               }}
             />
           </div>
@@ -67,12 +44,12 @@ const Home: NextPage<Props> = (props) => {
               className="py-6 text-sm leading-normal md:text-base"
               dangerouslySetInnerHTML={{
                 // eslint-disable-next-line @typescript-eslint/naming-convention
-                __html: `${props.top.aboutdescription}`,
+                __html: `${top.aboutdescription}`,
               }}
             />
             <SocialLinks
-              githubUrl={props.top.githublink}
-              linkedInUrl={props.top.linkedInlink}
+              githubUrl={top.githublink}
+              linkedInUrl={top.linkedInlink}
               iconClassName="block h-6 w-6 fill-current text-gray-400"
             />
 
@@ -87,10 +64,10 @@ const Home: NextPage<Props> = (props) => {
 
           <div className="mt-8 text-center md:mt-0 md:text-left">
             <Image
-              src={props.top.selfportrait.url}
+              src={top.selfportrait.url}
               alt="self"
               width={200}
-              height={Math.round((200 * props.top.selfportrait.height) / props.top.selfportrait.width)}
+              height={Math.round((200 * top.selfportrait.height) / top.selfportrait.width)}
               className="mx-auto md:mx-0"
             />
           </div>
@@ -102,7 +79,7 @@ const Home: NextPage<Props> = (props) => {
               Blog
             </Title>
             <ul className="flex flex-col gap-6 pt-8 md:flex-row md:justify-center">
-              {props.blogData.contents.map((blog, index) => {
+              {blogs.contents.map((blog, index) => {
                 return (
                   <Card
                     key={index}
@@ -129,7 +106,7 @@ const Home: NextPage<Props> = (props) => {
             </Title>
 
             <ul className="flex flex-col gap-6 pt-8 md:flex-row md:justify-center">
-              {props.productData.contents.map((product, index) => {
+              {products.contents.map((product, index) => {
                 return (
                   <Card
                     key={index}
@@ -157,4 +134,4 @@ const Home: NextPage<Props> = (props) => {
   );
 };
 
-export default Home;
+export default HomePage;

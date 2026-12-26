@@ -1,7 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
-import type { GetStaticPropsContext } from "next";
+import HomePage from "src/app/page";
 import { getLatestPosts, getTop } from "src/libs/microcms";
-import Home, { getStaticProps } from "src/pages/index";
 import type { Blogs, Products, Top } from "src/types/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -42,33 +41,29 @@ afterEach(() => {
   vi.resetAllMocks();
 });
 
-describe("トップページの getStaticProps", () => {
-  it("トップの情報と、ブログと作品の最新3件ずつを取得する", async () => {
+describe("トップページ", () => {
+  const renderHome = async () => {
     vi.mocked(getTop).mockResolvedValue(TOP);
     vi.mocked(getLatestPosts).mockImplementation(async (endpoint) => {
       return endpoint === "blogs" ? BLOGS : PRODUCTS;
     });
+    return render(await HomePage());
+  };
 
-    const result = await getStaticProps({} as GetStaticPropsContext);
+  it("ブログと作品の最新3件ずつを取得する", async () => {
+    await renderHome();
 
     expect(getLatestPosts).toHaveBeenCalledWith("blogs", 3);
     expect(getLatestPosts).toHaveBeenCalledWith("product", 3);
-    expect(result).toEqual({ props: { top: TOP, blogData: BLOGS, productData: PRODUCTS }, revalidate: 60 });
   });
-});
-
-describe("トップページ", () => {
-  const renderHome = () => {
-    return render(<Home top={TOP} blogData={BLOGS} productData={PRODUCTS} />);
-  };
 
   /** 見出し（Blog / Product）のあるセクション */
   const getSection = (heading: string) => {
     return screen.getByRole("heading", { level: 2, name: heading }).closest("section") as HTMLElement;
   };
 
-  it("About・Blog・Product の見出しは、下線の幅を固定しない（文字が長いと下線が途中で切れるため）", () => {
-    renderHome();
+  it("About・Blog・Product の見出しは、下線の幅を固定しない（文字が長いと下線が途中で切れるため）", async () => {
+    await renderHome();
 
     for (const name of ["About", "Blog", "Product"]) {
       const heading = screen.getByRole("heading", { level: 2, name });
@@ -77,23 +72,23 @@ describe("トップページ", () => {
     }
   });
 
-  it("名前をページの見出し（h1）にし、h1 はそれだけにする", () => {
-    renderHome();
+  it("名前をページの見出し（h1）にし、h1 はそれだけにする", async () => {
+    await renderHome();
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("ガブリエル");
   });
 
-  it("肩書き・キャッチコピー・自己紹介を表示する", () => {
-    renderHome();
+  it("肩書き・キャッチコピー・自己紹介を表示する", async () => {
+    await renderHome();
 
     expect(screen.getByText("NAIST M1生・越境駆け出しエンジニア")).toBeInTheDocument();
     expect(screen.getByText("キャッチコピーです。")).toBeInTheDocument();
     expect(screen.getByText("自己紹介です。")).toBeInTheDocument();
   });
 
-  it("SNS のリンクに、トップの情報の URL を使う", () => {
-    renderHome();
+  it("SNS のリンクに、トップの情報の URL を使う", async () => {
+    await renderHome();
 
     const about = getSection("About");
     expect(within(about).getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/example");
@@ -104,8 +99,8 @@ describe("トップページ", () => {
     expect(within(about).getByRole("link", { name: /MORE/ })).toHaveAttribute("href", "/about");
   });
 
-  it("自分の写真は、幅 200 で元の縦横比を保つ", () => {
-    renderHome();
+  it("自分の写真は、幅 200 で元の縦横比を保つ", async () => {
+    await renderHome();
 
     // 元の写真は 400×600 なので、幅 200 なら高さ 300
     const photo = screen.getByRole("img", { name: "self" });
@@ -114,8 +109,8 @@ describe("トップページ", () => {
     expect(photo).toHaveAttribute("height", "300");
   });
 
-  it("ブログの最新記事を、記事ページへのリンクとして並べ、一覧へのリンクを置く", () => {
-    renderHome();
+  it("ブログの最新記事を、記事ページへのリンクとして並べ、一覧へのリンクを置く", async () => {
+    await renderHome();
 
     const blog = getSection("Blog");
     expect(within(blog).getAllByRole("listitem")).toHaveLength(3);
@@ -123,8 +118,8 @@ describe("トップページ", () => {
     expect(within(blog).getByRole("link", { name: "MORE" })).toHaveAttribute("href", "/blog");
   });
 
-  it("作品の最新記事を、作品ページへのリンクとして並べ、一覧へのリンクを置く", () => {
-    renderHome();
+  it("作品の最新記事を、作品ページへのリンクとして並べ、一覧へのリンクを置く", async () => {
+    await renderHome();
 
     const product = getSection("Product");
     expect(within(product).getAllByRole("listitem")).toHaveLength(1);
