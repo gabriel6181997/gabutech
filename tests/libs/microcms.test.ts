@@ -5,6 +5,7 @@ import {
   getPostsByMonth,
   getPostsByTag,
   getPostsPage,
+  getTags,
   searchPosts,
 } from "src/libs/microcms";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -25,6 +26,16 @@ const mockOnePostPerEndpoint = () => {
 
 afterEach(() => {
   vi.resetAllMocks();
+});
+
+describe("getTags", () => {
+  it("既定の10件で切れないように、1000件まで取得する", async () => {
+    mockedGet.mockResolvedValue({ contents: [] });
+
+    await getTags();
+
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "tags", queries: { limit: 1000 } });
+  });
 });
 
 describe("getPostsPage", () => {
@@ -57,7 +68,7 @@ describe("getPostsByTag", () => {
 
     const posts = await getPostsByTag("tag-1");
 
-    const queries = { filters: "tags[contains]tag-1" };
+    const queries = { limit: 1000, filters: "tags[contains]tag-1" };
     expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries });
     expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries });
     expect(posts).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
@@ -70,8 +81,8 @@ describe("searchPosts", () => {
 
     const posts = await searchPosts("TypeScript");
 
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { q: "TypeScript" } });
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries: { q: "TypeScript" } });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { limit: 1000, q: "TypeScript" } });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries: { limit: 1000, q: "TypeScript" } });
     expect(posts).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
   });
 });
