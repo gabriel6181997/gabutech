@@ -24,12 +24,13 @@ for (const { name, listPath } of [
       const firstCard = page.getByRole("main").getByRole("listitem").first();
       // 公開日と更新日
       await expect(firstCard.getByText(JAPANESE_DATE)).toHaveCount(2);
+      const cardDates = await firstCard.getByText(JAPANESE_DATE).allInnerTexts();
 
       await firstCard.getByRole("link").click();
       await expect(page).toHaveURL(new RegExp(`^.*${listPath}/[^/]+$`));
 
-      // 公開日と更新日
-      await expect(page.getByRole("main").getByText(JAPANESE_DATE)).toHaveCount(2);
+      // 詳細では、公開日と更新日が同じ日なら公開日だけを表示する
+      await expect(page.getByRole("main").getByText(JAPANESE_DATE)).toHaveText([...new Set(cardDates)]);
     });
 
     test("目次の各項目が、本文の見出しへのリンクになっている", async ({ page }) => {
