@@ -24,6 +24,9 @@ export type { PostEndpoint } from "src/utils/postutil";
 type PostListByEndpoint = { blogs: Blogs; product: Products };
 type PostByEndpoint = { blogs: Blog; product: Product };
 
+/** すべて取得したいときの件数。指定しないと、microCMS の既定の10件までしか返らない */
+const MAX_CONTENTS = 1000;
+
 // ---------- オブジェクト形式の API ----------
 
 export const getTop = () => {
@@ -49,7 +52,7 @@ export const getProfileCard = () => {
 // ---------- タグ ----------
 
 export const getTags = () => {
-  return client.get<Tags>({ endpoint: "tags" });
+  return client.get<Tags>({ endpoint: "tags", queries: { limit: MAX_CONTENTS } });
 };
 
 // ---------- 記事（ブログ・作品） ----------
@@ -79,7 +82,7 @@ const getBlogsAndProducts = async (queries: MicroCMSQueries): Promise<(Blog | Pr
 };
 
 export const getPostsByTag = (tagId: string) => {
-  return getBlogsAndProducts({ filters: `tags[contains]${tagId}` });
+  return getBlogsAndProducts({ limit: MAX_CONTENTS, filters: `tags[contains]${tagId}` });
 };
 
 /** publishedMonth は "2026-12" の形式。日本時間でその月に公開された記事を返す */
@@ -88,18 +91,18 @@ export const getPostsByMonth = (publishedMonth: string) => {
   // microCMS の greater_than は「より後」なので、月の始まりちょうどの記事も含めるために 1ms 前を渡す
   const justBeforeStart = new Date(Date.parse(start) - 1).toISOString();
   return getBlogsAndProducts({
-    limit: 1000,
+    limit: MAX_CONTENTS,
     filters: `publishedAt[greater_than]${justBeforeStart}[and]publishedAt[less_than]${end}`,
   });
 };
 
 export const searchPosts = (keyword: string) => {
-  return getBlogsAndProducts({ q: keyword });
+  return getBlogsAndProducts({ limit: MAX_CONTENTS, q: keyword });
 };
 
 /** アーカイブ用に、全記事の公開日だけを取得する */
 export const getPostDates = async (): Promise<DateInfoContent[]> => {
-  const queries = { limit: 1000, fields: "id,publishedAt" };
+  const queries = { limit: MAX_CONTENTS, fields: "id,publishedAt" };
   const [blogs, products] = await Promise.all([
     client.get<DateInfo>({ endpoint: "blogs", queries }),
     client.get<DateInfo>({ endpoint: "product", queries }),
@@ -109,6 +112,6 @@ export const getPostDates = async (): Promise<DateInfoContent[]> => {
 
 /** サイトマップ用に、全記事の id と更新日だけを取得する */
 export const getSitemapPosts = async (endpoint: PostEndpoint) => {
-  const data = await client.get<SitemapPosts>({ endpoint, queries: { limit: 1000, fields: "id,revisedAt" } });
+  const data = await client.get<SitemapPosts>({ endpoint, queries: { limit: MAX_CONTENTS, fields: "id,revisedAt" } });
   return data.contents;
 };

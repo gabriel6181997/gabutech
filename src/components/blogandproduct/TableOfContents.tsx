@@ -7,7 +7,7 @@ type Props = {
 
 export const TableOfContents: FC<Props> = (props) => {
   return (
-    <ul className="mx-auto w-1/2 rounded-md border border-blue-200 p-4">
+    <ul className="mx-auto rounded-md border border-blue-200 p-4 md:w-1/2">
       {props.tableOfContents.map((contents, index) => {
         return (
           <li className="ml-4 list-disc py-1" key={index}>

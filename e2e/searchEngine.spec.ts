@@ -32,7 +32,6 @@ test.describe("検索エンジン向けの設定", () => {
     }
   });
 
-  // トップページは Pages Router、/about は App Router
   for (const path of ["/", "/about"]) {
     test(`${path} に Search Console の確認用タグが1つだけある`, async ({ page }) => {
       await page.goto(path);

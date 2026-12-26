@@ -45,7 +45,7 @@ export const ProfileCard = memo(() => {
           githubUrl={info?.github}
           linkedInUrl={info?.LinkedIn}
           className="mt-5 justify-center"
-          iconClassName="block h-6 w-6 fill-current text-gray-400 dark:text-gray-200"
+          iconClassName="block h-6 w-6 fill-current text-gray-400"
         />
 
         <div className="mt-4">

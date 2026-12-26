@@ -16,13 +16,13 @@
 
 ### コア技術
 
-| パッケージ   | バージョン | 備考                                   |
-| ------------ | ---------- | -------------------------------------- |
-| Node.js      | 26.x       | `engines` で指定                       |
-| Next.js      | 16.x       | App Router と Pages Router を併用      |
-| React        | 19.x       |                                        |
-| TypeScript   | 6.x        | `strict`、`module` は `preserve`       |
-| Tailwind CSS | 4.x        | 設定は `src/styles/globals.css` に書く |
+| パッケージ   | バージョン | 備考                                            |
+| ------------ | ---------- | ----------------------------------------------- |
+| Node.js      | 26.x       | `engines` で指定                                |
+| Next.js      | 16.x       | ページは App Router、API Routes は Pages Router |
+| React        | 19.x       |                                                 |
+| TypeScript   | 6.x        | `strict`、`module` は `preserve`                |
+| Tailwind CSS | 4.x        | 設定は `src/styles/globals.css` に書く          |
 
 ### 開発ツール
 
@@ -38,15 +38,14 @@
 
 ### 依存ライブラリ
 
-| パッケージ        | 用途                                               |
-| ----------------- | -------------------------------------------------- |
-| `microcms-js-sdk` | microCMS からのデータ取得                          |
-| `cheerio`         | 記事の HTML へのクラス付けと、目次の作成           |
-| `highlight.js`    | コードブロックのシンタックスハイライト             |
-| `classcat`        | 条件付きクラス名の結合                             |
-| `next-seo`        | Pages Router 側の `<head>`（`src/pages/_app.tsx`） |
-| `react-icons`     | アイコン                                           |
-| `react-loading`   | 読み込み中の表示                                   |
+| パッケージ        | 用途                                     |
+| ----------------- | ---------------------------------------- |
+| `microcms-js-sdk` | microCMS からのデータ取得                |
+| `cheerio`         | 記事の HTML へのクラス付けと、目次の作成 |
+| `highlight.js`    | コードブロックのシンタックスハイライト   |
+| `classcat`        | 条件付きクラス名の結合                   |
+| `react-icons`     | アイコン                                 |
+| `react-loading`   | 読み込み中の表示                         |
 
 ## ディレクトリ構造
 
@@ -54,13 +53,14 @@
 gabutech/
 ├── public/img/          # 画像
 ├── src/
-│   ├── app/             # App Router（about・privacy・disclaimer・404）
-│   ├── pages/           # Pages Router（上記以外のページ）
-│   │   └── api/         # API Routes（ブラウザから呼ぶ、microCMS への窓口）
+│   ├── app/             # ページ（App Router）と、sitemap・robots・404
+│   ├── pages/api/       # API Routes（ブラウザから呼ぶ、microCMS への窓口）
 │   ├── components/
+│   │   ├── archive/     # アーカイブページの中身（ブラウザでデータを取得する）
 │   │   ├── blogandproduct/ # ブログと作品で共通の部品
 │   │   ├── icons/svg/   # SVG アイコン
 │   │   ├── layouts/     # ヘッダー・フッター・サイドバーなど
+│   │   ├── search/      # 検索結果ページの中身（ブラウザでデータを取得する）
 │   │   └── shared/      # 汎用の部品
 │   ├── libs/            # データ取得・HTML の加工・日付の処理・カスタムフック
 │   ├── styles/          # globals.css（Tailwind CSS の設定を含む）
@@ -79,24 +79,24 @@ gabutech/
 
 特に書いていないページは、60秒ごとの ISR（`revalidate: 60`）です。
 
-| パス              | ファイル                       | 説明                                                                                                         |
-| ----------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `/`               | `src/pages/index.tsx`          | トップページ（ブログと作品の最新3件ずつ）                                                                    |
-| `/about`          | `src/app/about/page.tsx`       | 自己紹介                                                                                                     |
-| `/blog`           | `src/pages/blog/index.tsx`     | ブログの一覧（1ページ目）                                                                                    |
-| `/blog/page/[id]` | `src/pages/blog/page/[id].tsx` | ブログの一覧（ページ番号つき、1ページ9件）                                                                   |
-| `/blog/[id]`      | `src/pages/blog/[id].tsx`      | ブログの記事                                                                                                 |
-| `/product` 以下   | `src/pages/product/`           | 作品。構成は `/blog` と同じ。旧 URL の `/work` 以下は `/product` 以下へ転送する                              |
-| `/tag`            | `src/pages/tag/index.tsx`      | タグの一覧                                                                                                   |
-| `/tag/[tagName]`  | `src/pages/tag/[tagName].tsx`  | タグごとの記事の一覧                                                                                         |
-| `/archive`        | `src/pages/archive.tsx`        | 月別の記事の一覧。ブラウザでデータを取得する                                                                 |
-| `/search`         | `src/pages/search/index.tsx`   | 検索ページ（見出しとサイドバーの検索ボックスのみ）                                                           |
-| `/search/results` | `src/pages/search/results.tsx` | 検索結果。ブラウザでデータを取得する                                                                         |
-| `/privacy`        | `src/app/privacy/page.tsx`     | プライバシーポリシー                                                                                         |
-| `/disclaimer`     | `src/app/disclaimer/page.tsx`  | 免責事項                                                                                                     |
-| `/sitemap.xml`    | `src/app/sitemap.ts`           | 検索エンジン向けのサイトマップ。記事は microCMS から自動で載る。固定ページを増やしたら `STATIC_PATHS` に足す |
-| `/robots.txt`     | `src/app/robots.ts`            | クロールの許可と、サイトマップの場所                                                                         |
-| 404               | `src/app/not-found.tsx`        | Pages Router 側の 404 でもこのページが表示される                                                             |
+| パス              | ファイル                          | 説明                                                                                                         |
+| ----------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `/`               | `src/app/page.tsx`                | トップページ（ブログと作品の最新3件ずつ）                                                                    |
+| `/about`          | `src/app/about/page.tsx`          | 自己紹介                                                                                                     |
+| `/blog`           | `src/app/blog/page.tsx`           | ブログの一覧（1ページ目）                                                                                    |
+| `/blog/page/[id]` | `src/app/blog/page/[id]/page.tsx` | ブログの一覧（ページ番号つき、1ページ9件）                                                                   |
+| `/blog/[id]`      | `src/app/blog/[id]/page.tsx`      | ブログの記事                                                                                                 |
+| `/product` 以下   | `src/app/product/`                | 作品。構成は `/blog` と同じ。旧 URL の `/work` 以下は `/product` 以下へ転送する                              |
+| `/tag`            | `src/app/tag/page.tsx`            | タグの一覧                                                                                                   |
+| `/tag/[tagName]`  | `src/app/tag/[tagName]/page.tsx`  | タグごとの記事の一覧                                                                                         |
+| `/archive`        | `src/app/archive/page.tsx`        | 月別の記事の一覧。ブラウザでデータを取得する                                                                 |
+| `/search`         | `src/app/search/page.tsx`         | 検索ページ（見出しとサイドバーの検索ボックスのみ）                                                           |
+| `/search/results` | `src/app/search/results/page.tsx` | 検索結果。ブラウザでデータを取得する                                                                         |
+| `/privacy`        | `src/app/privacy/page.tsx`        | プライバシーポリシー                                                                                         |
+| `/disclaimer`     | `src/app/disclaimer/page.tsx`     | 免責事項                                                                                                     |
+| `/sitemap.xml`    | `src/app/sitemap.ts`              | 検索エンジン向けのサイトマップ。記事は microCMS から自動で載る。固定ページを増やしたら `STATIC_PATHS` に足す |
+| `/robots.txt`     | `src/app/robots.ts`               | クロールの許可と、サイトマップの場所                                                                         |
+| 404               | `src/app/not-found.tsx`           | 存在しない URL と、ページで `notFound()` を呼んだときに表示される                                            |
 
 ## 主なコンポーネント
 
@@ -163,10 +163,11 @@ npx tsc --noEmit  # 型チェック
 
 - **日付は日本時間で扱う。** `getMonth()` や `getDate()` は実行環境のタイムゾーンで変わるので使いません。日付の表示は `fixDateFormat`、月の計算は `src/libs/jstMonth.ts` を使います。
 - **タグの URL は `getTagPath`（`src/utils/tagutil.ts`）で作る。** タグ名に `/` や `#` が入ってもリンクが壊れないようにするためです。
-- **`getStaticPaths` に文字列のパスを渡すときは、エンコード済みの値にする。** `{ params: { ... } }` の形で渡せば、Next.js がエンコードします。
-- **URL のパラメータは検証する。** `fallback: "blocking"` なので、ビルド時に作っていない URL でもページの処理が動きます。不正な値や存在しない記事には `notFound` を返します。
+- **App Router の `params` は、エンコードされたままの値で渡される。** 日本語や記号が入る値は、`decodeTagParam`（`src/utils/tagutil.ts`）のように元に戻してから使います。`generateStaticParams` には、エンコードしない値を渡します。
+- **URL のパラメータは検証する。** ビルド時に作っていない URL でもページの処理が動きます。不正な値や存在しない記事では `notFound()` を呼びます。
 - **`h1` は1ページに1つだけにする。** ヘッダーのロゴは `h1` にしません。
-- **404 ページは `src/app/not-found.tsx` を直す。** `src/pages/404.tsx` を作っても使われません。
+- **`metadata` の `openGraph` と `twitter` は、`src/app/layout.tsx` の内容と合成されず丸ごと置き換わる。** ページ側で指定するときは、サイト名などの共通の項目も書きます（`src/libs/postSeo.ts` を参照）。
+- **`useSearchParams` を使うコンポーネントは `<Suspense>` で囲む。** 囲まないとビルドが失敗します。
 - **`tsconfig.json` の `module` は `preserve` のままにする。** ほかの値にすると、TypeScript 6 で非推奨の `esModuleInterop` を Next.js が書き戻します。
 
 ## コーディング規約
@@ -176,7 +177,7 @@ npx tsc --noEmit  # 型チェック
 ### TypeScript と React
 
 - 関数はアロー関数で書き、`return` を省略しない
-- `export default` を使うのは、`src/pages`・`src/app`・設定ファイルだけにする。ほかは名前付き export にする
+- `export default` を使うのは、`src/app`・`src/pages/api`・設定ファイルだけにする。ほかは名前付き export にする
 - props は分割代入せず、`props.title` のように使う。型は `type Props` で定義する
 - `enum` は使わない
 - 型だけの import には `import type` を使う
@@ -228,14 +229,3 @@ export const Example: FC<Props> = (props) => {
 - PR のタイトルと本文は日本語で書く
 - PR のレビューには Pullfrog を使う（`.github/workflows/pullfrog.yml`）。このファイルは Pullfrog が生成したものなので、編集してよいと書かれている箇所以外は変更しない
 - テストと lint は CI では動かないので、手元で実行する
-
-## 既知の技術的負債
-
-1. **App Router への移行が途中**
-   - `about`・`privacy`・`disclaimer`・404 だけが移行済みです。
-   - サイト全体の `<head>` の内容が `src/app/layout.tsx` と `src/pages/_app.tsx` の両方にあります。変更するときは両方を直してください。
-2. **取得件数の上限を指定していない処理がある**
-   - `getTags`・`getPostsByTag`・`searchPosts` は `limit` を指定していないので、microCMS の既定の10件までしか取得しません。
-3. **使われていないものが残っている**
-   - `src/utils/historyutil.ts`、依存パッケージの `prop-types`、`public/` の一部の画像
-   - `dark:` のクラスは、ダークモードへの切り替えがないため効いていません。

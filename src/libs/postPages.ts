@@ -1,6 +1,6 @@
 import * as cheerio from "cheerio";
 import { isMicroCMSRequestError } from "microcms-js-sdk";
-import type { GetStaticPathsResult, GetStaticPropsResult } from "next";
+import { cache } from "react";
 import { addClassNames } from "src/libs/addClassNames";
 import { getPost, getPostList, getPostsPage } from "src/libs/microcms";
 import type { Blog, Blogs, Product, Products, TableOfContentsType } from "src/types/types";
@@ -8,14 +8,12 @@ import type { PostEndpoint } from "src/utils/postutil";
 import { POST_BASE_PATH, POSTS_PER_PAGE } from "src/utils/postutil";
 import { SITE_DESCRIPTION, SITE_URL } from "src/utils/siteutil";
 
-const REVALIDATE_SECONDS = 60;
-
 /** Slack や X のカードで説明文として表示する最大の文字数 */
 const DESCRIPTION_MAX_LENGTH = 120;
 
 // ---------- 記事の詳細ページ（/blog/[id], /product/[id]） ----------
 
-export type PostDetailProps = {
+export type PostDetailData = {
   post: Blog | Product;
   tableOfContents: TableOfContentsType;
   parsedHtml: string;
@@ -55,80 +53,63 @@ const parsePostContent = (html: string) => {
   return { tableOfContents, description, parsedHtml: addClassNames($).html() };
 };
 
-export const getPostDetailPaths = async (endpoint: PostEndpoint): Promise<GetStaticPathsResult> => {
+/** ビルド時に作る記事ページの params */
+export const getPostDetailParams = async (endpoint: PostEndpoint) => {
   const data = await getPostList(endpoint, { fields: "id" });
-  const paths = data.contents.map((content) => {
-    return `${POST_BASE_PATH[endpoint]}/${content.id}`;
+  return data.contents.map((content) => {
+    return { id: content.id };
   });
-  return { paths, fallback: "blocking" };
 };
 
-export const getPostDetailProps = async (
-  endpoint: PostEndpoint,
-  id: string,
-): Promise<GetStaticPropsResult<PostDetailProps>> => {
+/**
+ * 記事のページに必要なデータを返す。存在しない記事なら null を返す。
+ * <head> と本文の両方から呼ぶので、cache で1回の表示につき1度だけ処理する
+ */
+export const getPostDetail = cache(async (endpoint: PostEndpoint, id: string): Promise<PostDetailData | null> => {
   try {
     const post = await getPost(endpoint, id);
     return {
-      props: {
-        post,
-        url: `${SITE_URL}${POST_BASE_PATH[endpoint]}/${encodeURIComponent(post.id)}`,
-        ...parsePostContent(post.content ?? ""),
-      },
-      revalidate: REVALIDATE_SECONDS,
+      post,
+      url: `${SITE_URL}${POST_BASE_PATH[endpoint]}/${encodeURIComponent(post.id)}`,
+      ...parsePostContent(post.content ?? ""),
     };
   } catch (e) {
-    // 存在しない記事は 404 にする（それ以外のエラーはそのまま投げる）
+    // 404 以外のエラーはそのまま投げる
     if (isMicroCMSRequestError(e) && e.status === 404) {
-      return { notFound: true, revalidate: REVALIDATE_SECONDS };
+      return null;
     }
     throw e;
   }
-};
+});
 
 // ---------- 記事の一覧ページ（/blog, /blog/page/[id] など） ----------
 
-export type PostListProps = {
-  posts: Blogs | Products;
-};
-
-export const getPostListPaths = async (endpoint: PostEndpoint): Promise<GetStaticPathsResult> => {
+/** ビルド時に作る一覧ページ（/blog/page/[id] など）の params */
+export const getPostListPageParams = async (endpoint: PostEndpoint) => {
   const { totalCount } = await getPostList(endpoint, { limit: 0 });
   const pageCount = Math.ceil(totalCount / POSTS_PER_PAGE);
-  const paths = [...Array(pageCount)].map((_, i) => {
-    return `${POST_BASE_PATH[endpoint]}/page/${i + 1}`;
+  return [...Array(pageCount)].map((_, i) => {
+    return { id: String(i + 1) };
   });
-  return { paths, fallback: "blocking" };
 };
 
 /** URL のページ番号（"1" や "2"）を数値にする。正しいページ番号でなければ null を返す */
-const parsePageNumber = (pageParam: string | string[] | undefined) => {
+const parsePageNumber = (pageParam: string) => {
   // "0" "01" "1.5" "abc" などは、同じ内容のページが複数できたり microCMS がエラーを返したりするので受け付けない
-  if (typeof pageParam !== "string" || !/^[1-9]\d*$/.test(pageParam)) {
+  if (!/^[1-9]\d*$/.test(pageParam)) {
     return null;
   }
   return Number(pageParam);
 };
 
-export const getPostListProps = async (
-  endpoint: PostEndpoint,
-  pageParam: string | string[] | undefined,
-): Promise<GetStaticPropsResult<PostListProps>> => {
+/** URL のページ番号のページに出す記事を返す。存在しないページなら null を返す */
+export const getPostListPage = async (endpoint: PostEndpoint, pageParam: string): Promise<Blogs | Products | null> => {
   const page = parsePageNumber(pageParam);
-  if (page === null) {
-    return { notFound: true, revalidate: REVALIDATE_SECONDS };
-  }
+  if (page === null) return null;
 
   const posts = await getPostsPage(endpoint, page);
 
-  // 記事がない範囲のページは 404 にする（記事が0件でも1ページ目は空の一覧として表示する）
+  // 記事が0件でも、1ページ目は空の一覧として表示する
   const pageCount = Math.max(1, Math.ceil(posts.totalCount / POSTS_PER_PAGE));
-  if (page > pageCount) {
-    return { notFound: true, revalidate: REVALIDATE_SECONDS };
-  }
-
-  return {
-    props: { posts },
-    revalidate: REVALIDATE_SECONDS,
-  };
+  return page > pageCount ? null : posts;
 };
