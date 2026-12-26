@@ -226,7 +226,8 @@ export const Example: FC<Props> = (props) => {
 - ブランチ名は `feature/`・`fix/`・`refactor/`・`test/`・`docs/`・`chore/`・`ci/` で始める
 - コミットメッセージは、[gitmoji](https://gitmoji.dev/) の絵文字と英語の要約で書く（例: `🐛 Show dates in JST regardless of the server time zone`）
 - PR のタイトルと本文は日本語で書く
-- `develop` か `master` に PR を出すと、Claude Code が自動でレビューする（`.github/workflows/claude-code-review.yml`）。テストと lint は CI では動かないので、手元で実行する
+- PR のレビューには Pullfrog を使う（`.github/workflows/pullfrog.yml`）。このファイルは Pullfrog が生成したものなので、編集してよいと書かれている箇所以外は変更しない
+- テストと lint は CI では動かないので、手元で実行する
 
 ## 既知の技術的負債
 
