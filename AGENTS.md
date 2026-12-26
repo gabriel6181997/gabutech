@@ -236,6 +236,3 @@ export const Example: FC<Props> = (props) => {
    - サイト全体の `<head>` の内容が `src/app/layout.tsx` と `src/pages/_app.tsx` の両方にあります。変更するときは両方を直してください。
 2. **取得件数の上限を指定していない処理がある**
    - `getTags`・`getPostsByTag`・`searchPosts` は `limit` を指定していないので、microCMS の既定の10件までしか取得しません。
-3. **使われていないものが残っている**
-   - `src/utils/historyutil.ts`、依存パッケージの `prop-types`、`public/` の一部の画像
-   - `dark:` のクラスは、ダークモードへの切り替えがないため効いていません。

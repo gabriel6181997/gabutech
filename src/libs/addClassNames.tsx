@@ -44,9 +44,7 @@ export const addClassNames = ($: CheerioAPI) => {
   $("ul")
     .not("li ul")
     .each((_, element) => {
-      $(element).addClass(
-        "py-4 px-8 m-4 bg-blue-50 border border-black border-dashed list-disc dark:bg-gray-800 dark:border-white",
-      );
+      $(element).addClass("py-4 px-8 m-4 bg-blue-50 border border-black border-dashed list-disc");
     });
 
   $("li ul").each((_, element) => {
