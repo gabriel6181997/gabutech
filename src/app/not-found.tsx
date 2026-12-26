@@ -1,7 +1,6 @@
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 
-// src/app があると、存在しないページの表示は App Router の not-found が受け持つ（src/pages/404.tsx は使われない）
 const NotFound = () => {
   return (
     <Layout>

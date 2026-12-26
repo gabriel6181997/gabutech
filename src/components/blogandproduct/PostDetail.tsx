@@ -1,22 +1,17 @@
-import Head from "next/head";
 import Image from "next/image";
-import { generateNextSeo } from "next-seo/pages";
 import type { FC } from "react";
 import { PostDates } from "src/components/blogandproduct/PostDates";
 import { TableOfContents } from "src/components/blogandproduct/TableOfContents";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { Tag } from "src/components/shared/Tag";
-import type { PostDetailProps } from "src/libs/postPages";
-import { createPostSeo } from "src/libs/postSeo";
+import type { PostDetailData } from "src/libs/postPages";
 
-export const PostDetail: FC<PostDetailProps> = (props) => {
+type Props = Pick<PostDetailData, "post" | "tableOfContents" | "parsedHtml">;
+
+export const PostDetail: FC<Props> = (props) => {
   return (
     <Layout>
-      {/* _app.tsx のサイト共通の内容を、記事の内容で上書きする（next-seo のタグは key で重複を除かれる） */}
-      <Head>
-        {generateNextSeo(createPostSeo({ post: props.post, url: props.url, description: props.description }))}
-      </Head>
       {/* margin だと親の margin と重なって余白が出ないので、padding で空ける */}
       <div className="pt-6 md:pt-3">
         <Title bigTitle variant="box" className="mb-6 text-2xl md:text-4xl">

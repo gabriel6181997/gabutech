@@ -11,7 +11,7 @@ import {
   TWITTER_HANDLE,
 } from "src/utils/siteutil";
 
-// App Router のページ共通の <head>。Pages Router 側は引き続き src/pages/_app.tsx の内容が使われる。
+// 全ページ共通の <head>。記事のページは generateMetadata で上書きする
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_NAME,
@@ -36,7 +36,8 @@ type Props = {
 
 const RootLayout = (props: Props) => {
   return (
-    <html lang="ja">
+    // globals.css の scroll-behavior: smooth を、ページの移動時だけ無効にする（付けないと、移動のたびに上まで流れるように動く）
+    <html lang="ja" data-scroll-behavior="smooth">
       <body className="h-screen md:h-full">{props.children}</body>
     </html>
   );

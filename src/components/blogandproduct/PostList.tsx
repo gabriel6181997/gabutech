@@ -3,12 +3,13 @@ import { Card } from "src/components/blogandproduct/Card";
 import { Pagination } from "src/components/blogandproduct/Pagination";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
-import type { PostListProps } from "src/libs/postPages";
+import type { Blogs, Products } from "src/types/types";
 import type { PostEndpoint } from "src/utils/postutil";
 import { POSTS_PER_PAGE } from "src/utils/postutil";
 import { POST_BASE_PATH } from "src/utils/postutil";
 
-type Props = PostListProps & {
+type Props = {
+  posts: Blogs | Products;
   endpoint: PostEndpoint;
   title: string;
 };

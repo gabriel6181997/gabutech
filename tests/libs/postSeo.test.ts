@@ -1,4 +1,4 @@
-import { createPostSeo, toOgImageUrl } from "src/libs/postSeo";
+import { createPostMetadata, toOgImageUrl } from "src/libs/postSeo";
 import { describe, expect, it } from "vitest";
 
 import { createPost } from "../helpers/posts";
@@ -19,37 +19,45 @@ describe("toOgImageUrl", () => {
   });
 });
 
-describe("createPostSeo", () => {
+describe("createPostMetadata", () => {
   const post = createPost("a", {
     title: "Vitest 入門",
     tags: [{ tagName: "TypeScript" }] as ReturnType<typeof createPost>["tags"],
   });
 
   it("ページのタイトルは「記事のタイトル | Gabutech」、OGP のタイトルは記事のタイトルにする", () => {
-    const seo = createPostSeo({ post, url: URL, description: "説明" });
+    const metadata = createPostMetadata({ post, url: URL, description: "説明" });
 
-    expect(seo.title).toBe("Vitest 入門 | Gabutech");
-    expect(seo.openGraph?.title).toBe("Vitest 入門");
+    expect(metadata.title).toBe("Vitest 入門 | Gabutech");
+    expect(metadata.openGraph?.title).toBe("Vitest 入門");
   });
 
   it("記事の URL・説明・サムネイルを OGP に使い、大きい画像のカードにする", () => {
-    const seo = createPostSeo({ post, url: URL, description: "説明" });
+    const metadata = createPostMetadata({ post, url: URL, description: "説明" });
 
-    expect(seo.canonical).toBe(URL);
-    expect(seo.openGraph).toMatchObject({ type: "article", url: URL, description: "説明" });
-    expect(seo.openGraph?.images).toEqual([
+    expect(metadata.alternates?.canonical).toBe(URL);
+    expect(metadata.openGraph).toMatchObject({ type: "article", url: URL, description: "説明" });
+    expect(metadata.openGraph?.images).toEqual([
       { url: "https://images.example.com/a.png?w=1200&h=630&fit=crop", width: 1200, height: 630, alt: "Vitest 入門" },
     ]);
-    expect(seo.twitter?.cardType).toBe("summary_large_image");
+    expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
   });
 
   it("公開日・更新日・タグを記事の情報として入れる", () => {
-    const seo = createPostSeo({ post, url: URL, description: "説明" });
+    const metadata = createPostMetadata({ post, url: URL, description: "説明" });
 
-    expect(seo.openGraph?.article).toEqual({
+    expect(metadata.openGraph).toMatchObject({
       publishedTime: post.publishedAt,
       modifiedTime: post.revisedAt,
       tags: ["TypeScript"],
     });
+  });
+
+  // openGraph と twitter は、layout の内容と合成されず丸ごと置き換わる
+  it("サイト共通の項目（サイト名・X のアカウント）も入れる", () => {
+    const metadata = createPostMetadata({ post, url: URL, description: "説明" });
+
+    expect(metadata.openGraph?.siteName).toBe("Gabutech");
+    expect(metadata.twitter).toMatchObject({ site: "@gabu_ITengineer", creator: "@gabu_ITengineer" });
   });
 });
