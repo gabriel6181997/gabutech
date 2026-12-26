@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { FC } from "react";
-import { BiTime } from "react-icons/bi";
-import { MdOutlineAutorenew } from "react-icons/md";
-import { fixDateFormat } from "src/libs/fixDateFormat";
+import { PostDates } from "src/components/blogandproduct/PostDates";
 
 type Props = {
   href: string;
@@ -27,13 +25,8 @@ export const Card: FC<Props> = (props) => {
         />
         <div className="pb-2 pl-3">
           <h3 className="font-bold">{props.title}</h3>
-          <div className="flex items-center pt-1">
-            <BiTime className="pr-1 text-gray-600" />
-            <p className="text-sm">{fixDateFormat(props.publishedAt)}</p>
-          </div>
-          <div className="flex items-center pt-1">
-            <MdOutlineAutorenew className="pr-1 text-gray-600" />
-            <p className="text-sm">{fixDateFormat(props.revisedAt)}</p>
+          <div className="mt-1">
+            <PostDates publishedAt={props.publishedAt} revisedAt={props.revisedAt} />
           </div>
         </div>
       </Link>
