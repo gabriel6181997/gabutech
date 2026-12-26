@@ -48,12 +48,12 @@ describe("PostList", () => {
     expect(within(getCardList()).getByRole("link")).toHaveAttribute("href", href);
   });
 
-  it("カードには、公開日と更新日を日本時間で表示する", () => {
+  it("カードには、公開日と更新日を、文字のラベル付きで日本時間で表示する", () => {
     render(<PostList endpoint="blogs" title="Blog" posts={createPosts(["a"])} />);
 
     // 公開日は UTC 2025年12月31日 20:00 = 日本時間 2026年1月1日 5:00
-    expect(screen.getByText("2026年1月1日")).toBeInTheDocument();
-    expect(screen.getByText("2026年1月2日")).toBeInTheDocument();
+    expect(screen.getByText("公開").nextElementSibling).toHaveTextContent("2026年1月1日");
+    expect(screen.getByText("更新").nextElementSibling).toHaveTextContent("2026年1月2日");
   });
 
   it("記事が9件以下のときは、ページ送りを表示しない", () => {
