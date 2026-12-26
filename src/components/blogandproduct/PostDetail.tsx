@@ -36,7 +36,9 @@ export const PostDetail: FC<Props> = (props) => {
           );
         })}
       </ul>
-      <PostDates publishedAt={props.post.publishedAt} revisedAt={props.post.revisedAt} />
+      <div className="mt-3">
+        <PostDates publishedAt={props.post.publishedAt} revisedAt={props.post.revisedAt} />
+      </div>
       {props.tableOfContents.length > 0 ? (
         <div className="my-4">
           <h3 className="pb-2 text-center font-bold">目次</h3>

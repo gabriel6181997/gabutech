@@ -22,15 +22,14 @@ for (const { name, listPath } of [
     test("一覧と詳細の日付が「YYYY年M月D日」の形で表示される", async ({ page }) => {
       await page.goto(listPath);
       const firstCard = page.getByRole("main").getByRole("listitem").first();
-      // 公開日と更新日
-      await expect(firstCard.getByText(JAPANESE_DATE)).toHaveCount(2);
+      // 公開日と、更新日（公開日と同じ日なら表示しない）
+      await expect(firstCard.getByText(JAPANESE_DATE).first()).toBeVisible();
       const cardDates = await firstCard.getByText(JAPANESE_DATE).allInnerTexts();
 
       await firstCard.getByRole("link").click();
       await expect(page).toHaveURL(new RegExp(`^.*${listPath}/[^/]+$`));
 
-      // 詳細では、公開日と更新日が同じ日なら公開日だけを表示する
-      await expect(page.getByRole("main").getByText(JAPANESE_DATE)).toHaveText([...new Set(cardDates)]);
+      await expect(page.getByRole("main").getByText(JAPANESE_DATE)).toHaveText(cardDates);
     });
 
     test("目次の各項目が、本文の見出しへのリンクになっている", async ({ page }) => {
