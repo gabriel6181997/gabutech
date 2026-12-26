@@ -4,11 +4,11 @@ import hljs from "highlight.js";
 
 export const addClassNames = ($: CheerioAPI) => {
   $("h2").each((_, element) => {
-    $(element).addClass("text-2xl p-3 bg-blue-200 border-l-4 border-blue-900 font-bold mb-4");
+    $(element).addClass("text-xl md:text-2xl p-3 bg-blue-200 border-l-4 border-blue-900 font-bold mb-4");
   });
 
   $("h3").each((_, element) => {
-    $(element).addClass("text-blue-900 text-xl border-b-2 border-blue-900 font-bold mb-4");
+    $(element).addClass("text-blue-900 text-lg md:text-xl border-b-2 border-blue-900 font-bold mb-4");
   });
 
   $("h4").each((_, element) => {
