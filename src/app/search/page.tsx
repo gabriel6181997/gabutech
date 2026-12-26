@@ -1,8 +1,7 @@
-import type { NextPage } from "next";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 
-const SearchIndexPage: NextPage = () => {
+const SearchPage = () => {
   return (
     <Layout>
       <Title className="text-3xl md:text-4xl" variant="box" bigTitle>
@@ -12,4 +11,4 @@ const SearchIndexPage: NextPage = () => {
   );
 };
 
-export default SearchIndexPage;
+export default SearchPage;

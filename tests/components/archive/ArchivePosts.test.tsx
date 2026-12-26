@@ -1,40 +1,38 @@
 import { act, render, screen } from "@testing-library/react";
-import { useRouter } from "next/router";
+import { useSearchParams } from "next/navigation";
+import { ArchivePosts } from "src/components/archive/ArchivePosts";
 import { fetchPostsByMonth } from "src/libs/apiClient";
-import Archive from "src/pages/archive";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createPost } from "../helpers/posts";
+import { createPost } from "../../helpers/posts";
 
-vi.mock("next/router", () => {
-  return { useRouter: vi.fn() };
+vi.mock("next/navigation", () => {
+  return { useSearchParams: vi.fn() };
 });
 vi.mock("src/libs/apiClient", () => {
   return { fetchPostsByMonth: vi.fn() };
 });
-vi.mock("src/components/layouts/Layout", () => {
-  return import("../helpers/mocks/Layout");
-});
 vi.mock("next/image", () => {
-  return import("../helpers/mocks/nextImage");
+  return import("../../helpers/mocks/nextImage");
 });
 
 const mockedFetchPostsByMonth = vi.mocked(fetchPostsByMonth);
 
-const mockRouter = (router: { isReady: boolean; query: Record<string, string | string[]> }) => {
-  vi.mocked(useRouter).mockReturnValue(router as unknown as ReturnType<typeof useRouter>);
+/** URL の "?" 以降の値を決める */
+const mockQuery = (query: Record<string, string>) => {
+  vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams(query) as ReturnType<typeof useSearchParams>);
 };
 
 afterEach(() => {
   vi.resetAllMocks();
 });
 
-describe("アーカイブのページ", () => {
+describe("ArchivePosts", () => {
   it("指定した月の記事を取得し、ブログと作品をそれぞれのページへのリンクとして表示する", async () => {
-    mockRouter({ isReady: true, query: { publishedAt: "2026-01" } });
+    mockQuery({ publishedAt: "2026-01" });
     mockedFetchPostsByMonth.mockResolvedValue([createPost("a"), createPost("b", { isProduct: true })]);
 
-    render(<Archive />);
+    render(<ArchivePosts />);
 
     expect(screen.getByRole("heading", { level: 1, name: "2026-01" })).toBeInTheDocument();
     expect(await screen.findByRole("link", { name: /記事 a/ })).toHaveAttribute("href", "/blog/a");
@@ -43,26 +41,18 @@ describe("アーカイブのページ", () => {
   });
 
   it("記事が届くまでは、記事を表示しない", () => {
-    mockRouter({ isReady: true, query: { publishedAt: "2026-01" } });
+    mockQuery({ publishedAt: "2026-01" });
     mockedFetchPostsByMonth.mockReturnValue(new Promise(() => {}));
 
-    render(<Archive />);
+    render(<ArchivePosts />);
 
     expect(screen.queryAllByRole("link")).toHaveLength(0);
   });
 
-  it("ルーターの準備ができるまでは取得しない", () => {
-    mockRouter({ isReady: false, query: {} });
-
-    render(<Archive />);
-
-    expect(mockedFetchPostsByMonth).not.toHaveBeenCalled();
-  });
-
   it("月の指定がなければ取得しない", () => {
-    mockRouter({ isReady: true, query: {} });
+    mockQuery({});
 
-    render(<Archive />);
+    render(<ArchivePosts />);
 
     expect(mockedFetchPostsByMonth).not.toHaveBeenCalled();
   });
@@ -73,11 +63,11 @@ describe("アーカイブのページ", () => {
       return month === "2026-01" ? first.promise : Promise.resolve([createPost("feb")]);
     });
 
-    mockRouter({ isReady: true, query: { publishedAt: "2026-01" } });
-    const { rerender } = render(<Archive />);
+    mockQuery({ publishedAt: "2026-01" });
+    const { rerender } = render(<ArchivePosts />);
 
-    mockRouter({ isReady: true, query: { publishedAt: "2026-02" } });
-    rerender(<Archive />);
+    mockQuery({ publishedAt: "2026-02" });
+    rerender(<ArchivePosts />);
     expect(await screen.findByRole("link", { name: /記事 feb/ })).toBeInTheDocument();
 
     // 遅れて1月の記事を届け、画面の更新が終わるまで待つ
@@ -93,10 +83,10 @@ describe("アーカイブのページ", () => {
   it("取得に失敗したら、エラーをログに出す", async () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     const error = new Error("/api/posts-by-month の取得に失敗しました（500）");
-    mockRouter({ isReady: true, query: { publishedAt: "2026-01" } });
+    mockQuery({ publishedAt: "2026-01" });
     mockedFetchPostsByMonth.mockRejectedValue(error);
 
-    render(<Archive />);
+    render(<ArchivePosts />);
 
     await vi.waitFor(() => {
       expect(consoleError).toHaveBeenCalledWith("記事の情報を取得できませんでした！", error);
