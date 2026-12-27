@@ -7,12 +7,12 @@ import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandproduct/Card";
 import { Title } from "src/components/layouts/Title";
 import { fetchSearchResults } from "src/libs/apiClient";
-import type { Blog, Product } from "src/types/types";
+import type { PostSummary } from "src/types/types";
 
 type ViewProps = {
   keyword: string;
   isLoading: boolean;
-  results: (Blog | Product)[];
+  results: PostSummary[];
 };
 
 /** 検索結果の画面。URL のキーワードを読み取る前の表示（Suspense の fallback）にも使う */
@@ -57,7 +57,7 @@ export const SearchResultsView: FC<ViewProps> = (props) => {
 
 type FetchedResults = {
   keyword: string;
-  results: (Blog | Product)[];
+  results: PostSummary[];
 };
 
 export const SearchResults = () => {
