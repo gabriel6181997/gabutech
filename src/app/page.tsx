@@ -8,6 +8,7 @@ import { Title } from "src/components/layouts/Title";
 import { MoreButton } from "src/components/shared/MoreButton";
 import { SocialLinks } from "src/components/shared/SocialLinks";
 import { getLatestPosts, getTop } from "src/libs/microcms";
+import { sanitizeHtml } from "src/libs/sanitizeHtml";
 
 export const revalidate = 60;
 
@@ -31,7 +32,7 @@ const HomePage = async () => {
             <article
               dangerouslySetInnerHTML={{
                 // eslint-disable-next-line @typescript-eslint/naming-convention
-                __html: `${top.catchcopy}`,
+                __html: sanitizeHtml(top.catchcopy),
               }}
             />
           </div>
@@ -44,7 +45,7 @@ const HomePage = async () => {
               className="py-6 text-sm leading-normal md:text-base"
               dangerouslySetInnerHTML={{
                 // eslint-disable-next-line @typescript-eslint/naming-convention
-                __html: `${top.aboutdescription}`,
+                __html: sanitizeHtml(top.aboutdescription),
               }}
             />
             <SocialLinks

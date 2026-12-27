@@ -44,6 +44,25 @@ describe("About ページ", () => {
     expect(screen.getByText("よろしくお願いします。")).toBeInTheDocument();
   });
 
+  it("microCMS の HTML に危険なものがあれば、消して表示する", async () => {
+    const createDangerousHtml = (text: string) => {
+      return `<p>${text}<img src="x" onerror="alert(1)"></p>`;
+    };
+    vi.mocked(getAbout).mockResolvedValue({
+      ...ABOUT,
+      shortdescription: createDangerousHtml("自己紹介"),
+      skill: createDangerousHtml("使える技術"),
+      conclusion: createDangerousHtml("結び"),
+    });
+
+    await renderAboutPage();
+
+    for (const text of ["自己紹介", "使える技術", "結び"]) {
+      expect(screen.getByText(text)).toBeInTheDocument();
+    }
+    expect(document.querySelector("[onerror]")).toBeNull();
+  });
+
   it("サムネイルは、幅 400 で元の縦横比を保つ", async () => {
     vi.mocked(getAbout).mockResolvedValue(ABOUT);
 

@@ -15,6 +15,14 @@ describe("toStyledHtml", () => {
     expect($("p").hasClass("mb-4")).toBe(true);
   });
 
+  it("危険な HTML を消してから、表示用のクラスを付ける", () => {
+    const $ = render('<p onclick="alert(1)">本文<img src="x" onerror="alert(1)"></p><script>alert(1)</script>');
+
+    expect($.html()).not.toMatch(/alert|<script|onerror|onclick/);
+    expect($("p").text()).toBe("本文");
+    expect($("p").hasClass("mb-4")).toBe(true);
+  });
+
   it("元の属性とテキストを残す", () => {
     const $ = render('<h2 id="intro">はじめに</h2>');
 

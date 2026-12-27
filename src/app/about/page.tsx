@@ -3,6 +3,7 @@ import { CareerTimeline } from "src/components/about/CareerTimeline";
 import { Layout } from "src/components/layouts/Layout";
 import { Title } from "src/components/layouts/Title";
 import { getAbout } from "src/libs/microcms";
+import { sanitizeHtml } from "src/libs/sanitizeHtml";
 
 export const revalidate = 60;
 
@@ -27,7 +28,7 @@ const AboutPage = async () => {
         className="my-6"
         dangerouslySetInnerHTML={{
           // eslint-disable-next-line @typescript-eslint/naming-convention
-          __html: `${about.shortdescription}`,
+          __html: sanitizeHtml(about.shortdescription),
         }}
       />
 
@@ -46,7 +47,7 @@ const AboutPage = async () => {
         className="my-7"
         dangerouslySetInnerHTML={{
           // eslint-disable-next-line @typescript-eslint/naming-convention
-          __html: `${about.skill}`,
+          __html: sanitizeHtml(about.skill),
         }}
       />
 
@@ -58,7 +59,7 @@ const AboutPage = async () => {
         className="mt-7"
         dangerouslySetInnerHTML={{
           // eslint-disable-next-line @typescript-eslint/naming-convention
-          __html: `${about.conclusion}`,
+          __html: sanitizeHtml(about.conclusion),
         }}
       />
     </Layout>
