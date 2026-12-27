@@ -8,6 +8,8 @@ import type {
   DateInfo,
   DateInfoContent,
   DisclaimerType,
+  PostSummaries,
+  PostSummary,
   PrivacyType,
   Product,
   Products,
@@ -75,14 +77,21 @@ export const getPostsPage = <E extends PostEndpoint>(endpoint: E, page: number) 
   return getPostList(endpoint, { offset: (page - 1) * POSTS_PER_PAGE, limit: POSTS_PER_PAGE });
 };
 
-/** ブログと作品の両方から、同じ条件で記事を取得してまとめる */
-const getBlogsAndProducts = async (queries: MicroCMSQueries): Promise<(Blog | Product)[]> => {
-  const [blogs, products] = await Promise.all([getPostList("blogs", queries), getPostList("product", queries)]);
+/** 本文は大きく、API Routes からブラウザにもそのまま返るので、カードに出す項目だけを取得する */
+const POST_SUMMARY_FIELDS: (keyof PostSummary)[] = ["id", "title", "image", "publishedAt", "revisedAt", "isProduct"];
+
+/** ブログと作品の両方から、同じ条件で、記事のカードに必要な項目だけを取得してまとめる */
+const getPostSummaries = async (conditions: Pick<MicroCMSQueries, "filters" | "q">): Promise<PostSummary[]> => {
+  const queries = { ...conditions, limit: MAX_CONTENTS, fields: POST_SUMMARY_FIELDS.join(",") };
+  const [blogs, products] = await Promise.all([
+    client.get<PostSummaries>({ endpoint: "blogs", queries }),
+    client.get<PostSummaries>({ endpoint: "product", queries }),
+  ]);
   return [...blogs.contents, ...products.contents];
 };
 
 export const getPostsByTag = (tagId: string) => {
-  return getBlogsAndProducts({ limit: MAX_CONTENTS, filters: `tags[contains]${tagId}` });
+  return getPostSummaries({ filters: `tags[contains]${tagId}` });
 };
 
 /** publishedMonth は "2026-12" の形式。日本時間でその月に公開された記事を返す */
@@ -90,14 +99,13 @@ export const getPostsByMonth = (publishedMonth: string) => {
   const { start, end } = getJstMonthRange(publishedMonth);
   // microCMS の greater_than は「より後」なので、月の始まりちょうどの記事も含めるために 1ms 前を渡す
   const justBeforeStart = new Date(Date.parse(start) - 1).toISOString();
-  return getBlogsAndProducts({
-    limit: MAX_CONTENTS,
+  return getPostSummaries({
     filters: `publishedAt[greater_than]${justBeforeStart}[and]publishedAt[less_than]${end}`,
   });
 };
 
 export const searchPosts = (keyword: string) => {
-  return getBlogsAndProducts({ limit: MAX_CONTENTS, q: keyword });
+  return getPostSummaries({ q: keyword });
 };
 
 /** アーカイブ用に、全記事の公開日だけを取得する */

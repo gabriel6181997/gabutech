@@ -33,6 +33,16 @@ export type Blogs = {
   totalCount: number;
 };
 
+/** 記事のカードに出す項目だけの記事。検索結果・月別・タグ別の一覧で使う */
+export type PostSummary = Pick<Blog, "id" | "title" | "image" | "publishedAt" | "revisedAt" | "isProduct">;
+
+export type PostSummaries = {
+  contents: PostSummary[];
+  limit: number;
+  offset: number;
+  totalCount: number;
+};
+
 export type Top = {
   createdAt: string;
   publishedAt: string;
