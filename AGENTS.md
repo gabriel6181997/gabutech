@@ -167,6 +167,7 @@ npx tsc --noEmit  # 型チェック
 - **URL のパラメータは検証する。** ビルド時に作っていない URL でもページの処理が動きます。不正な値や存在しない記事では `notFound()` を呼びます。
 - **`h1` は1ページに1つだけにする。** ヘッダーのロゴは `h1` にしません。
 - **`metadata` の `openGraph` と `twitter` は、`src/app/layout.tsx` の内容と合成されず丸ごと置き換わる。** ページ側で指定するときは、サイト名などの共通の項目も書きます（`src/libs/postSeo.ts` を参照）。
+- **microCMS の HTML は `src/libs/sanitizeHtml.ts` の許可リストで無害化している。** 記事で使った書式や埋め込みが表示されないときは、まずここを確認する。
 - **`useSearchParams` を使うコンポーネントは `<Suspense>` で囲む。** 囲まないとビルドが失敗します。
 - **`tsconfig.json` の `module` は `preserve` のままにする。** ほかの値にすると、TypeScript 6 で非推奨の `esModuleInterop` を Next.js が書き戻します。
 

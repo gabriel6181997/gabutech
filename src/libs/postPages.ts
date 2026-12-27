@@ -3,6 +3,7 @@ import { isMicroCMSRequestError } from "microcms-js-sdk";
 import { cache } from "react";
 import { addClassNames } from "src/libs/addClassNames";
 import { getPost, getPostList, getPostsPage } from "src/libs/microcms";
+import { sanitizeHtml } from "src/libs/sanitizeHtml";
 import type { Blog, Blogs, Product, Products, TableOfContentsType } from "src/types/types";
 import type { PostEndpoint } from "src/utils/postutil";
 import { POST_BASE_PATH, POSTS_PER_PAGE } from "src/utils/postutil";
@@ -23,9 +24,9 @@ export type PostDetailData = {
   description: string;
 };
 
-/** 本文の h2 から目次を作り、表示用のクラスを付けた HTML を返す */
+/** 本文を無害化してから、h2 で目次を作り、表示用のクラスを付けた HTML を返す */
 const parsePostContent = (html: string) => {
-  const $ = cheerio.load(html);
+  const $ = cheerio.load(sanitizeHtml(html));
 
   const tableOfContents = $("h2")
     .toArray()
@@ -61,11 +62,17 @@ export const getPostDetailParams = async (endpoint: PostEndpoint) => {
   });
 };
 
+// id は microCMS の URL にそのまま入るので、"../tags" や "abc?fields=id" を渡すと、別の API や条件で問い合わせてしまう。
+// microCMS の記事の id に使える文字だけを受け付ける
+const POST_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
+
 /**
- * 記事のページに必要なデータを返す。存在しない記事なら null を返す。
+ * 記事のページに必要なデータを返す。存在しない記事や、記事の id として正しくない値なら null を返す。
  * <head> と本文の両方から呼ぶので、cache で1回の表示につき1度だけ処理する
  */
 export const getPostDetail = cache(async (endpoint: PostEndpoint, id: string): Promise<PostDetailData | null> => {
+  if (!POST_ID_PATTERN.test(id)) return null;
+
   try {
     const post = await getPost(endpoint, id);
     return {

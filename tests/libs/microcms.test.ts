@@ -24,6 +24,9 @@ const mockOnePostPerEndpoint = () => {
   });
 };
 
+/** 記事のカードに必要な項目。本文（content）とタグ（tags）は画面で使わないので含めない */
+const CARD_FIELDS = "id,title,image,publishedAt,revisedAt,isProduct";
+
 afterEach(() => {
   vi.resetAllMocks();
 });
@@ -68,7 +71,7 @@ describe("getPostsByTag", () => {
 
     const posts = await getPostsByTag("tag-1");
 
-    const queries = { limit: 1000, filters: "tags[contains]tag-1" };
+    const queries = { limit: 1000, filters: "tags[contains]tag-1", fields: CARD_FIELDS };
     expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries });
     expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries });
     expect(posts).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
@@ -81,8 +84,9 @@ describe("searchPosts", () => {
 
     const posts = await searchPosts("TypeScript");
 
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { limit: 1000, q: "TypeScript" } });
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries: { limit: 1000, q: "TypeScript" } });
+    const queries = { limit: 1000, q: "TypeScript", fields: CARD_FIELDS };
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries });
     expect(posts).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
   });
 });
@@ -95,8 +99,9 @@ describe("getPostsByMonth", () => {
 
     const filters =
       "publishedAt[greater_than]2025-12-31T14:59:59.999Z[and]publishedAt[less_than]2026-01-31T15:00:00.000Z";
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries: { limit: 1000, filters } });
-    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries: { limit: 1000, filters } });
+    const queries = { limit: 1000, filters, fields: CARD_FIELDS };
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "blogs", queries });
+    expect(mockedGet).toHaveBeenCalledWith({ endpoint: "product", queries });
     expect(posts).toEqual([{ id: "blogs-1" }, { id: "product-1" }]);
   });
 
@@ -105,6 +110,41 @@ describe("getPostsByMonth", () => {
       return getPostsByMonth("2026-13");
     }).toThrow();
     expect(mockedGet).not.toHaveBeenCalled();
+  });
+});
+
+describe("記事のカード用に取得する項目", () => {
+  it.each([
+    {
+      name: "searchPosts",
+      fetchPosts: () => {
+        return searchPosts("TypeScript");
+      },
+    },
+    {
+      name: "getPostsByMonth",
+      fetchPosts: () => {
+        return getPostsByMonth("2026-01");
+      },
+    },
+    {
+      name: "getPostsByTag",
+      fetchPosts: () => {
+        return getPostsByTag("tag-1");
+      },
+    },
+  ])("$name は、画面で使わない本文とタグを取得しない", async ({ fetchPosts }) => {
+    mockOnePostPerEndpoint();
+
+    await fetchPosts();
+
+    expect(mockedGet).toHaveBeenCalledTimes(2);
+    for (const [request] of mockedGet.mock.calls) {
+      const fields = String(request.queries?.fields).split(",");
+      expect(fields).toContain("id");
+      expect(fields).not.toContain("content");
+      expect(fields).not.toContain("tags");
+    }
   });
 });
 

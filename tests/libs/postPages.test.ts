@@ -48,6 +48,25 @@ describe("getPostDetail", () => {
     });
   });
 
+  it.each(["../tags", "..%2Ftags", "abc?draftKey=x", "abc%3FdraftKey%3Dx", "abc#x", "a.b", "日本語", "abc\n", ""])(
+    "id が %j のときは、microCMS に問い合わせずに null を返す",
+    async (id) => {
+      mockedGetPost.mockResolvedValue(createPost("<p>本文</p>"));
+
+      expect(await getPostDetail("blogs", id)).toBeNull();
+      expect(await getPostDetail("product", id)).toBeNull();
+      expect(mockedGetPost).not.toHaveBeenCalled();
+    },
+  );
+
+  // 公開中の記事と同じ形の id（大文字は、microCMS で id を自分で決めたときのため）
+  it.each(["trnlrbvud-0", "ndosc97v_97", "ct19voeulaf", "My-Post_1"])("id が %j の記事を返す", async (id) => {
+    mockedGetPost.mockResolvedValue(createPost("<p>本文</p>"));
+
+    expect(await getPostDetail("blogs", id)).toMatchObject({ post: { title: "記事" } });
+    expect(mockedGetPost).toHaveBeenCalledWith("blogs", id);
+  });
+
   it("本文に表示用のクラスを付ける", async () => {
     mockedGetPost.mockResolvedValue(createPost('<h2 id="intro">はじめに</h2>'));
 
@@ -95,6 +114,20 @@ describe("getPostDetail", () => {
 
     expect(result).toHaveProperty("tableOfContents", []);
     expect(result).toHaveProperty("parsedHtml");
+  });
+
+  it("本文・目次・説明文のどれにも、危険な HTML を残さない", async () => {
+    mockedGetPost.mockResolvedValue(
+      createPost(
+        '<h2 id="intro" onclick="alert(1)">はじめに<script>alert(1)</script></h2><p>本文<img src="x" onerror="alert(1)"></p>',
+      ),
+    );
+
+    const result = await getPostDetail("blogs", "post-1");
+
+    expect(result?.parsedHtml).not.toMatch(/alert|<script|onerror|onclick/);
+    expect(result?.tableOfContents).toEqual([{ text: "はじめに", id: "intro", level: "h2" }]);
+    expect(result?.description).toBe("本文");
   });
 
   it("ブログと作品で、それぞれの記事の絶対 URL を返す", async () => {

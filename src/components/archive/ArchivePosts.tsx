@@ -7,12 +7,12 @@ import ReactLoading from "react-loading";
 import { Card } from "src/components/blogandproduct/Card";
 import { Title } from "src/components/layouts/Title";
 import { fetchPostsByMonth } from "src/libs/apiClient";
-import type { Blog, Product } from "src/types/types";
+import type { PostSummary } from "src/types/types";
 
 type ViewProps = {
   month: string;
   isLoading: boolean;
-  posts: (Blog | Product)[];
+  posts: PostSummary[];
 };
 
 /** 月別の記事の画面。URL の年月を読み取る前の表示（Suspense の fallback）にも使う */
@@ -55,7 +55,7 @@ export const ArchivePostsView: FC<ViewProps> = (props) => {
 
 type FetchedPosts = {
   month: string;
-  posts: (Blog | Product)[];
+  posts: PostSummary[];
 };
 
 export const ArchivePosts = () => {
