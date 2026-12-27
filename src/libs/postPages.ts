@@ -3,6 +3,7 @@ import { isMicroCMSRequestError } from "microcms-js-sdk";
 import { cache } from "react";
 import { addClassNames } from "src/libs/addClassNames";
 import { getPost, getPostList, getPostsPage } from "src/libs/microcms";
+import { sanitizeHtml } from "src/libs/sanitizeHtml";
 import type { Blog, Blogs, Product, Products, TableOfContentsType } from "src/types/types";
 import type { PostEndpoint } from "src/utils/postutil";
 import { POST_BASE_PATH, POSTS_PER_PAGE } from "src/utils/postutil";
@@ -23,9 +24,9 @@ export type PostDetailData = {
   description: string;
 };
 
-/** 本文の h2 から目次を作り、表示用のクラスを付けた HTML を返す */
+/** 本文を無害化してから、h2 で目次を作り、表示用のクラスを付けた HTML を返す */
 const parsePostContent = (html: string) => {
-  const $ = cheerio.load(html);
+  const $ = cheerio.load(sanitizeHtml(html));
 
   const tableOfContents = $("h2")
     .toArray()

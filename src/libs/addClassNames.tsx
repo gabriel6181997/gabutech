@@ -1,6 +1,7 @@
 import type { CheerioAPI } from "cheerio";
 import * as cheerio from "cheerio";
 import hljs from "highlight.js";
+import { sanitizeHtml } from "src/libs/sanitizeHtml";
 
 export const addClassNames = ($: CheerioAPI) => {
   $("h2").each((_, element) => {
@@ -95,7 +96,7 @@ export const addClassNames = ($: CheerioAPI) => {
   return $;
 };
 
-/** microCMS のリッチエディタの HTML に表示用のクラスを付けて返す */
+/** microCMS のリッチエディタの HTML を無害化し、表示用のクラスを付けて返す */
 export const toStyledHtml = (html: string) => {
-  return addClassNames(cheerio.load(html)).html();
+  return addClassNames(cheerio.load(sanitizeHtml(html))).html();
 };

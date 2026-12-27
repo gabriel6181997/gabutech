@@ -42,8 +42,8 @@ afterEach(() => {
 });
 
 describe("トップページ", () => {
-  const renderHome = async () => {
-    vi.mocked(getTop).mockResolvedValue(TOP);
+  const renderHome = async (top = TOP) => {
+    vi.mocked(getTop).mockResolvedValue(top);
     vi.mocked(getLatestPosts).mockImplementation(async (endpoint) => {
       return endpoint === "blogs" ? BLOGS : PRODUCTS;
     });
@@ -85,6 +85,18 @@ describe("トップページ", () => {
     expect(screen.getByText("NAIST M1生・越境駆け出しエンジニア")).toBeInTheDocument();
     expect(screen.getByText("キャッチコピーです。")).toBeInTheDocument();
     expect(screen.getByText("自己紹介です。")).toBeInTheDocument();
+  });
+
+  it("microCMS の HTML に危険なものがあれば、消して表示する", async () => {
+    await renderHome({
+      ...TOP,
+      catchcopy: '<p>キャッチコピー<img src="x" onerror="alert(1)"></p>',
+      aboutdescription: '<p>自己紹介<img src="x" onerror="alert(1)"></p>',
+    });
+
+    expect(screen.getByText("キャッチコピー")).toBeInTheDocument();
+    expect(screen.getByText("自己紹介")).toBeInTheDocument();
+    expect(document.querySelector("[onerror]")).toBeNull();
   });
 
   it("SNS のリンクに、トップの情報の URL を使う", async () => {

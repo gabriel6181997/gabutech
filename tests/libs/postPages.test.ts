@@ -97,6 +97,20 @@ describe("getPostDetail", () => {
     expect(result).toHaveProperty("parsedHtml");
   });
 
+  it("本文・目次・説明文のどれにも、危険な HTML を残さない", async () => {
+    mockedGetPost.mockResolvedValue(
+      createPost(
+        '<h2 id="intro" onclick="alert(1)">はじめに<script>alert(1)</script></h2><p>本文<img src="x" onerror="alert(1)"></p>',
+      ),
+    );
+
+    const result = await getPostDetail("blogs", "post-1");
+
+    expect(result?.parsedHtml).not.toMatch(/alert|<script|onerror|onclick/);
+    expect(result?.tableOfContents).toEqual([{ text: "はじめに", id: "intro", level: "h2" }]);
+    expect(result?.description).toBe("本文");
+  });
+
   it("ブログと作品で、それぞれの記事の絶対 URL を返す", async () => {
     mockedGetPost.mockResolvedValue(createPost("<p>本文</p>"));
 
