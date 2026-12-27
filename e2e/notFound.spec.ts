@@ -8,6 +8,9 @@ test.describe("存在しないページ", () => {
     "/product/page/999",
     "/blog/this-post-does-not-exist",
     "/product/this-post-does-not-exist",
+    // microCMS の別の API を指す URL
+    "/blog/..%2Ftags",
+    "/product/..%2Ftags",
     "/tag/this-tag-does-not-exist",
     "/no-such-page",
   ]) {

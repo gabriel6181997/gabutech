@@ -62,11 +62,17 @@ export const getPostDetailParams = async (endpoint: PostEndpoint) => {
   });
 };
 
+// id は microCMS の URL にそのまま入るので、"../tags" や "abc?fields=id" を渡すと、別の API や条件で問い合わせてしまう。
+// microCMS の記事の id に使える文字だけを受け付ける
+const POST_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
+
 /**
- * 記事のページに必要なデータを返す。存在しない記事なら null を返す。
+ * 記事のページに必要なデータを返す。存在しない記事や、記事の id として正しくない値なら null を返す。
  * <head> と本文の両方から呼ぶので、cache で1回の表示につき1度だけ処理する
  */
 export const getPostDetail = cache(async (endpoint: PostEndpoint, id: string): Promise<PostDetailData | null> => {
+  if (!POST_ID_PATTERN.test(id)) return null;
+
   try {
     const post = await getPost(endpoint, id);
     return {
