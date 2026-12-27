@@ -33,6 +33,44 @@ describe("sanitizeHtml", () => {
     });
   });
 
+  describe("style は、色だけを残す", () => {
+    it.each(["color:#5d639e", "color:#fff", "color:rgb(93, 99, 158)", "background-color:rgba(255, 255, 255, 0.5)"])(
+      "%s を残す",
+      (style) => {
+        expect(sanitizeHtml(`<p style="${style}">本文</p>`)).toBe(`<p style="${style}">本文</p>`);
+      },
+    );
+
+    it.each([
+      ["画面を覆う指定", "position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999"],
+      ["表示を隠す指定", "display:none;opacity:0"],
+      ["background-image の url()", "background-image:url(https://example.com/a.png)"],
+      ["background の url()", "background:url(https://example.com/a.png)"],
+      ["background-color の url()", "background-color:url(https://example.com/a.png)"],
+      ["color の url()", "color:url(https://example.com/a.png)"],
+      ["色のあとに続けた url()", "color:#fff url(https://example.com/a.png)"],
+      ["エスケープで隠した url()", "background-color:\\75rl(https://example.com/a.png)"],
+      ["色の名前", "color:red"],
+      ["var() と expression()", "color:var(--a);background-color:expression(alert(1))"],
+      ["文字揃え", "text-align:center"],
+    ])("%s を消す", (_, style) => {
+      expect(sanitizeHtml(`<p style="${style}">本文</p>`)).toBe("<p>本文</p>");
+    });
+
+    it("許可したものと混ざっていても、許可したものだけを残す", () => {
+      expect(
+        sanitizeHtml(
+          '<span style="color:#444444;position:fixed;background:url(https://example.com/a.png)">文字</span>',
+        ),
+      ).toBe('<span style="color:#444444">文字</span>');
+    });
+
+    it("p・span・strong 以外のタグでは、色の指定も消す", () => {
+      expect(sanitizeHtml('<div style="color:#444444">文字</div>')).toBe("<div>文字</div>");
+      expect(sanitizeHtml('<h2 style="color:#444444">見出し</h2>')).toBe("<h2>見出し</h2>");
+    });
+  });
+
   describe("記事で使う表示を残す", () => {
     it.each([
       ["見出しの id", '<h2 id="h3e6d6ef6ff">はじめに</h2><h3 id="hde2aa76d63">背景</h3>'],

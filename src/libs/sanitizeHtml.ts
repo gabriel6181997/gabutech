@@ -32,7 +32,6 @@ const OPTIONS: sanitize.IOptions = {
     "*": {
       color: [/^#[0-9a-f]{3,8}$/i, /^rgba?\([\d\s,.%]+\)$/i],
       "background-color": [/^#[0-9a-f]{3,8}$/i, /^rgba?\([\d\s,.%]+\)$/i],
-      "text-align": [/^(left|center|right)$/],
     },
   },
   allowedSchemes: ["https", "http", "mailto"],
