@@ -9,8 +9,20 @@ import { MoreButton } from "src/components/shared/MoreButton";
 import { SocialLinks } from "src/components/shared/SocialLinks";
 import { getLatestPosts, getTop } from "src/libs/microcms";
 import { sanitizeHtml } from "src/libs/sanitizeHtml";
+import { SITE_NAME, SITE_URL } from "src/utils/siteutil";
 
 export const revalidate = 60;
+
+// Google の検索結果に出るサイト名の希望を伝える。ないと、ドメインの持ち主の「Vercel」と表示されることがある。
+// Google はトップページのものだけを読むので、layout.tsx ではなくここに置く
+const WEB_SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  // サイト名が採用されないときの候補
+  alternateName: new URL(SITE_URL).host,
+  url: `${SITE_URL}/`,
+};
 
 const HomePage = async () => {
   const [top, blogs, products] = await Promise.all([
@@ -21,6 +33,14 @@ const HomePage = async () => {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          // microCMS の値を含まない固定の JSON なので、sanitizeHtml は通さない
+          // eslint-disable-next-line @typescript-eslint/naming-convention
+          __html: JSON.stringify(WEB_SITE_JSON_LD),
+        }}
+      />
       <Header />
       <main className="mx-auto mt-10 md:mt-[60px]">
         <div className="container mx-auto block items-center md:flex md:flex-row-reverse md:justify-center lg:justify-around">
