@@ -99,6 +99,20 @@ describe("トップページ", () => {
     expect(document.querySelector("[onerror]")).toBeNull();
   });
 
+  it("Google の検索結果に出すサイト名を、構造化データで伝える", async () => {
+    await renderHome();
+
+    const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+    expect(scripts).toHaveLength(1);
+    expect(JSON.parse(scripts[0].innerHTML)).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Gabutech",
+      alternateName: "gabutech.vercel.app",
+      url: "https://gabutech.vercel.app/",
+    });
+  });
+
   it("SNS のリンクに、トップの情報の URL を使う", async () => {
     await renderHome();
 
